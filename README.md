@@ -9,16 +9,13 @@ Regenbogen-Nametag und optionale Mod-Erkennung (Features 101-104).
 
 ## Status
 
-| Phase | Inhalt | Stand |
-|---|---|---|
-| 0 | Setup, Feature-Registry, Config, Profile, Theme, Logging | Code geschrieben, **Build noch nicht geprüft** |
-| 1 | Texture-Mixer (Features 1-15) | offen |
-| 2 | HUD und Menüs (16-30, 81-90) | offen |
-| 3 | Kampf, Partikel, Welt (31-55) | offen |
-| 4 | Items, Kamera, Post-Processing, Profile (56-80, 91-100) | offen |
-| 5 | Nametag und Mod-Erkennung inkl. Backend (101-104) | offen |
+Alles in einem Durchlauf geschrieben, **ohne Build und ohne Spieltest**. Von den 100 geplanten
+Features sind 46 umgesetzt, 13 genähert und 41 nicht umgesetzt (sie brauchen Mixins oder Shader,
+die ohne Compiler nicht sicher zu schreiben sind). Details und Tests: [TESTLISTE.md](TESTLISTE.md).
 
-## Wichtig: Phase 0 wurde nie kompiliert
+Zusätzlich: `backend/` (Node.js, Mod-Erkennung, 10 Tests grün: `cd backend && npm test`).
+
+## Wichtig: Der Mod-Code wurde nie kompiliert
 
 Der Code wurde in einer Umgebung ohne Zugriff auf `maven.fabricmc.net` und Mojang-Server
 geschrieben. Weder `./gradlew build` noch ein Abgleich mit den Yarn-Mappings war möglich.
@@ -37,9 +34,12 @@ gradle wrapper --gradle-version <laut fabricmc.net/develop>   # erzeugt gradlew 
 ./gradlew runClient                      # Dev-Client starten
 ```
 
-Zu den Stellen, die am ehesten angepasst werden müssen (alles ab 1.21.6 stark verändert):
-`HudElementRegistry.addLast`, `KeyMapping.Category.register`, `KeyMappingHelper`,
-`DeltaTracker.getGameTimeDeltaPartialTick` und `Mth.hsvToRgb`.
+Stellen, die am ehesten Compile-Fehler machen (ab 1.21.6 vieles umbenannt):
+`HudElementRegistry` (addLast, replaceElement), `KeyMapping.Category.register`, `KeyMappingHelper`,
+`DeltaTracker.getGameTimeDeltaPartialTick`, `GuiGraphics.renderItem/fillGradient`,
+`Inventory.getSelectedSlot`, `mc.services().sessionService().joinServer`, `mc.getFps`,
+`PackRepository.setSelected`, `Options.updateResourcePacks`, `LivingEntity.getLastDamageSource`.
+Die Screens fragen die Maus über GLFW ab (statt über die geänderten Input-Event-Signaturen).
 
 ## Aufbau
 

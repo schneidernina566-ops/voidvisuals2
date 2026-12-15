@@ -1,4 +1,9 @@
 {
-  "key.voidvisuals.next_profile": "Next profile",
-  "key.category.voidvisuals.main": "VoidVisuals"
+  "key.category.voidvisuals.main": "VoidVisuals",
+  "key.voidvisuals.open_config": "Open menu",
+  "key.voidvisuals.open_mixer": "Open Texture Mixer",
+  "key.voidvisuals.open_hud_editor": "Open HUD editor",
+  "key.voidvisuals.zoom": "Zoom (hold)",
+  "key.voidvisuals.screenshot_mode": "Toggle screenshot mode",
+  "key.voidvisuals.next_profile": "Next profile"
 }

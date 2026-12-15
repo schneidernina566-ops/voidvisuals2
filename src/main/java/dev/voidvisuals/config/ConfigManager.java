@@ -64,12 +64,20 @@ public final class ConfigManager {
         if (json.has("theme") && json.get("theme").isJsonObject()) {
             Theme.get().fromJson(json.getAsJsonObject("theme"));
         }
+        if (json.has("mixer") && json.get("mixer").isJsonPrimitive()) {
+            try {
+                dev.voidvisuals.mixer.TextureMixer.I.fromJsonString(json.get("mixer").getAsString());
+            } catch (RuntimeException e) {
+                VoidVisualsClient.LOGGER.warn("Mixer-Zustand konnte nicht geladen werden: {}", e.toString());
+            }
+        }
     }
 
     public void saveMain() {
         JsonObject json = new JsonObject();
         json.addProperty("activeProfile", activeProfile);
         json.add("theme", Theme.get().toJson());
+        json.addProperty("mixer", dev.voidvisuals.mixer.TextureMixer.I.toJsonString());
         writeObject(mainFile, json);
     }
 

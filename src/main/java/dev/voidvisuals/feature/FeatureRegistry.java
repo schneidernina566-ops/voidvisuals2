@@ -54,6 +54,11 @@ public final class FeatureRegistry {
     }
 
     private void tick(Minecraft client) {
+        try {
+            dev.voidvisuals.fx.PlayerState.I.update(client);
+        } catch (Throwable t) {
+            VoidVisualsClient.LOGGER.error("PlayerState-Update fehlgeschlagen", t);
+        }
         for (Feature feature : features.values()) {
             if (!feature.isEnabled()) {
                 continue;

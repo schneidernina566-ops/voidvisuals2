@@ -1,17 +1,16 @@
 package dev.voidvisuals;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import dev.voidvisuals.config.ConfigManager;
 import dev.voidvisuals.config.ProfileManager;
+import dev.voidvisuals.feature.Feature;
 import dev.voidvisuals.feature.FeatureRegistry;
+import dev.voidvisuals.feature.Features;
+import dev.voidvisuals.gui.ConfigScreen;
+import dev.voidvisuals.hud.HudEditorScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,8 +21,6 @@ public final class VoidVisualsClient implements ClientModInitializer {
     private static FeatureRegistry registry;
     private static ConfigManager config;
     private static ProfileManager profiles;
-
-    private static KeyMapping nextProfileKey;
 
     public static FeatureRegistry registry() {
         return registry;
@@ -43,28 +40,35 @@ public final class VoidVisualsClient implements ClientModInitializer {
         config = new ConfigManager();
         profiles = new ProfileManager(config, registry);
 
-        // Phase 1 ff.: hier werden die Feature-Module registriert (Features.registerAll(registry)).
-
+        Keys.register();
+        Features.registerAll(registry);
+        Features.crosshair.installVanillaHide();
         registry.hookEvents();
 
         config.loadMain();
         if (!config.loadProfile(config.getActiveProfile(), registry)) {
-            // Erster Start: Standardprofil anlegen.
+            // Erster Start: ein paar Features sind von Anfang an an, den Rest schaltest du im Menue (Rechts-Shift).
+            for (String id : new String[]{"texture_mixer", "fps", "vitals", "hotbar_highlight", "damage_flash"}) {
+                Feature f = registry.get(id);
+                if (f != null) {
+                    f.setEnabled(true);
+                }
+            }
             profiles.save(ConfigManager.DEFAULT_PROFILE);
         }
 
-        // Ab 1.21.9 gehoert jede Taste zu einem KeyMapping.Category-Objekt.
-        // Uebersetzungsschluessel: key.category.voidvisuals.main
-        KeyMapping.Category category = KeyMapping.Category.register(
-                Identifier.fromNamespaceAndPath(MOD_ID, "main"));
-        nextProfileKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.voidvisuals.next_profile",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
-                category));
-
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (nextProfileKey.consumeClick()) {
+            while (Keys.openConfig.consumeClick()) {
+                if (client.screen == null) {
+                    client.setScreen(new ConfigScreen());
+                }
+            }
+            while (Keys.openHudEditor.consumeClick()) {
+                if (client.screen == null) {
+                    client.setScreen(new HudEditorScreen());
+                }
+            }
+            while (Keys.nextProfile.consumeClick()) {
                 String loaded = profiles.cycleNext();
                 if (loaded != null && client.player != null) {
                     client.player.displayClientMessage(

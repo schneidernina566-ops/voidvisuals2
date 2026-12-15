@@ -92,6 +92,29 @@ public final class Theme {
         return 0xFF000000 | Mth.hsvToRgb(hue, Mth.clamp(saturation, 0.0f, 1.0f), 1.0f);
     }
 
+    // ---- Feature 30: HUD-Themes ----
+    public static final String[] PRESET_NAMES = {"Violett", "Ozean", "Sonnenuntergang", "Mono", "Wald"};
+    private static final int[][] PRESETS = {
+            {0xFF7C4DFF, 0xFF00E5FF, 0xAA1C1C28},
+            {0xFF1E88E5, 0xFF4DD0E1, 0xAA0D1B2A},
+            {0xFFFF7043, 0xFFFFCA28, 0xAA2A1410},
+            {0xFFBDBDBD, 0xFFFFFFFF, 0xAA181818},
+            {0xFF43A047, 0xFFC0CA33, 0xAA10200F},
+    };
+    private int presetIndex;
+
+    public int presetIndex() {
+        return presetIndex;
+    }
+
+    public String cyclePreset() {
+        presetIndex = (presetIndex + 1) % PRESETS.length;
+        primary = PRESETS[presetIndex][0];
+        accent = PRESETS[presetIndex][1];
+        panel = PRESETS[presetIndex][2];
+        return PRESET_NAMES[presetIndex];
+    }
+
     public JsonObject toJson() {
         JsonObject o = new JsonObject();
         o.addProperty("primary", hex(primary));
@@ -102,6 +125,7 @@ public final class Theme {
         o.addProperty("textMuted", hex(textMuted));
         o.addProperty("cornerRadius", cornerRadius);
         o.addProperty("animationSpeed", animationSpeed);
+        o.addProperty("preset", presetIndex);
         return o;
     }
 
@@ -120,6 +144,9 @@ public final class Theme {
         }
         if (o.has("animationSpeed") && o.get("animationSpeed").isJsonPrimitive()) {
             setAnimationSpeed(o.get("animationSpeed").getAsFloat());
+        }
+        if (o.has("preset") && o.get("preset").isJsonPrimitive()) {
+            presetIndex = Mth.clamp(o.get("preset").getAsInt(), 0, PRESETS.length - 1);
         }
     }
 

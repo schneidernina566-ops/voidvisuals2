@@ -1,16 +1,91 @@
 # Testliste
 
-Jedes Feature wird hier eingetragen, sobald es gebaut wurde: wie aktiviere ich es, was muss
-ich im Spiel sehen. Abhaken, wenn es im Dev-Client (`./gradlew runClient`) funktioniert.
+Status je Feature, ehrlich: **✅ umgesetzt**, **◐ Näherung** (macht etwas Ähnliches, nicht exakt das Verlangte),
+**❌ nicht umgesetzt** (braucht Mixins oder Shader, die ohne Build nicht sicher geschrieben werden können).
 
-## Phase 0: Grundgerüst
+**Wichtig:** Nichts davon wurde kompiliert oder im Spiel getestet. Erst `./gradlew build`, dann `./gradlew runClient`.
+Menü im Spiel: **Rechts-Shift**. Texture-Mixer: **M**. Zoom: **C** (halten).
+Beim ersten Start sind nur Texture-Mixer, FPS, Leben/Hunger, Hotbar-Hervorhebung und Schaden-Flash an.
 
-- [ ] `./gradlew build` läuft ohne Fehler durch
-- [ ] Spiel startet mit der Mod, im Log steht "VoidVisuals gestartet: 0 Features registriert"
-- [ ] Beim ersten Start entstehen `config/voidvisuals/config.json` und `profiles/default.json`
-- [ ] In den Steuerung-Einstellungen gibt es die Kategorie "VoidVisuals" mit "Nächstes Profil"
-- [ ] Nach dem Beenden und Neustart bleibt das aktive Profil erhalten
+Stand: 46 ✅, 13 ◐, 41 ❌ von 100, plus Features 101-104.
 
-## Phase 1: Texture-Mixer (1-15)
+## A) Texture-Mixer (1-15), Menü: Taste M
 
-Wird mit Phase 1 ausgefüllt.
+| Nr | Feature | Status | Test |
+|---|---|---|---|
+| 1 | Mixer-GUI per Hotkey | ✅ | M drücken, Fenster erscheint (Feature "Texture-Mixer" muss an sein) |
+| 2 | Mehrere Packs als Ebenen | ✅ | Pack wählen, "Ebene hinzufügen", zweites Pack ebenso |
+| 3 | Deckkraft pro Ebene | ✅ | Regler ziehen, Vorschau ändert sich |
+| 4 | Blend-Modi (6) | ✅ | "Modus" durchklicken |
+| 5 | Override pro Asset | ✅ | Asset-Pfad eintragen, Ebene wählen, "Override" klicken |
+| 6 | Live-Vorschau | ◐ | 2D-Vorschau (nicht 3D drehbar) |
+| 7 | Ebenen sortieren | ◐ | per Buttons "hoch/runter", kein Drag&Drop |
+| 8 | Masken | ✅ | "Maske" durchklicken (Hälfte, Verlauf, Kanten) |
+| 9 | Farbanpassung | ✅ | Hue, Sättigung, Helligkeit, Kontrast |
+| 10 | Presets | ✅ | Namen eintippen, "Preset speichern", dann wählen und "Laden" |
+| 11 | Export als Pack | ✅ | "Als Pack exportieren", ZIP erscheint in resourcepacks/ |
+| 12 | Drag&Drop-Import | ✅ | ZIP oder Ordner ins offene Mixer-Fenster ziehen |
+| 13 | Zufalls-Mix | ◐ | funktioniert, Seed wird aber nicht angezeigt (zeitbasiert) |
+| 14 | Undo/Redo | ✅ | nach Änderungen "Undo" |
+| 15 | Reload ohne Neustart | ✅ | "Anwenden (live)": Mix-Pack wird aktiv, Ressourcen laden neu |
+
+## B) HUD (16-30), Positionen im HUD-Editor (Config-Menü)
+
+| Nr | Feature | Status |
+|---|---|---|
+| 16 | Hotbar | ◐ leuchtender Rahmen um den gewählten Slot statt eigener Hotbar |
+| 17 | Leben/Hunger-Leisten | ✅ |
+| 18 | Rüstung mit Haltbarkeit | ✅ |
+| 19 | Koordinaten + Biom | ✅ (zwei Elemente) |
+| 20 | FPS/Ping | ✅ (zwei Elemente) |
+| 21 | Effekt-Panel | ✅ |
+| 22 | Keystrokes + CPS | ✅ |
+| 23 | Item-Counter | ✅ |
+| 24 | Kompass-Leiste | ✅ |
+| 25 | Uhrzeit | ✅ |
+| 26 | Geschwindigkeit | ✅ |
+| 27 | XP-Leiste | ✅ (zusätzlich zur Vanilla-Leiste) |
+| 28 | Boss-Bar-Design | ❌ |
+| 29 | HUD-Editor | ✅ Ziehen mit der Maus |
+| 30 | HUD-Themes | ✅ 5 Presets im Config-Menü |
+
+## C) Kampf (31-40)
+
+31 ✅ Treffer-Partikel · 32 ✅ Schadenszahlen (steigen am Fadenkreuz auf, nicht am Mob) · 33 ✅ Screen-Flash ·
+34 ✅ Low-Health-Vignette · 35 ✅ Kill-Burst · 36 ✅ Combo-Zähler · 37 ✅ Crit-Partikel · 38 ❌ Farb-Overlay auf Mobs ·
+39 ◐ Swing-Trail als Partikel · 40 ✅ Schadensrichtung
+
+## D) Partikel und Welt (41-55)
+
+41 ✅ Lauf · 42 ✅ Sprung · 43 ✅ Landung · 44 ✅ Blockabbau · 45 ✅ Platzieren · 46 ◐ Splash (Partikel beim Eintauchen) ·
+47 ❌ Regen/Schnee · 48 ◐ Fackel-Flammen (nur Fackel in der Hand) · 49 ◐ Schwebe-Partikel (nicht biomabhängig) ·
+50 ❌ Sternenhimmel · 51 ❌ Himmelsfarbe · 52 ❌ Sonne/Mond · 53 ❌ Wolken · 54 ❌ Nebel · 55 ❌ Blitz
+
+## E) Items und Rendering (56-70)
+
+56-63 ❌ (Item-Glow, Glint-Farben, Viewmodel, Swing-Animation, Feuer-Overlay, Schild, Umhang) ·
+64 ◐ Eigener Nametag als HUD-Element (Regenbogen), **nicht** über dem Kopf · 65-70 ❌
+
+## F) Kamera (71-80)
+
+71 ✅ Zoom mit Easing (C halten) · 72 ❌ Sway · 73 ❌ Cinematic · 74 ✅ FOV-Dynamik · 75 ❌ Third-Person-Abstand ·
+76 ✅ Screenshot-Modus (Taste unter Steuerung belegen) · 77 ❌ Shake · 78 ◐ Bobbing nur an/aus · 79 ❌ · 80 ❌
+
+## G) Menüs (81-90)
+
+81-86 ❌ · 87 ✅ Config-Screen mit Suche (Rechts-Shift) · 88 ❌ · 89 ✅ Crosshair-Editor · 90 ❌
+
+## H) Post-Processing und System (91-100)
+
+91 ❌ Bloom · 92 ✅ Vignette · 93 ◐ Farb-Overlay/Helligkeit (keine echte Farbkorrektur) · 94 ❌ · 95 ❌ ·
+96 ◐ Filter-Presets (Warm, Kalt, Noir, Retro als Overlay) · 97 ◐ nur Scanlines, kein Pixelate · 98 ✅ Tageszeit-Stimmung ·
+99 ❌ Performance-Profile · 100 ✅ Profil-System mit Hotkey (Taste unter Steuerung belegen)
+
+## 101-104: Nametag und Mod-Erkennung
+
+| Nr | Status | Hinweis |
+|---|---|---|
+| 101 | ◐ | Regenbogen-Name als HUD-Liste, nicht als Nametag über dem Kopf (dafür bräuchte es einen Mixin) |
+| 102 | ◐ | Backend ist getestet (10 Tests grün). Die Mojang-Anmeldung im Client (`joinServer`) ist ungeprüft |
+| 103 | ✅ | Stil, Farbe, Abzeichen einstellbar, andere Mod-Nutzer sehen sie in der Liste |
+| 104 | ✅ | Opt-in (Feature einschalten), Ausschalten löscht Daten, "Unsichtbar"-Option, Rate-Limit, keine IP-Speicherung |
