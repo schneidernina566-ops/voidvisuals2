@@ -1,6 +1,6 @@
 # VoidVisuals
 
-Client-seitige Fabric-Mod für Minecraft 1.21.4. Reine Kosmetik: kein ESP, kein X-Ray,
+Client-seitige Fabric-Mod für Minecraft 1.21.11 (Mojang-Mappings). Reine Kosmetik: kein ESP, kein X-Ray,
 kein Wallhack, keine Gameplay-Vorteile.
 
 Geplant sind 100 Features in 8 Kategorien (Texture-Mixer, HUD, Kampf-Optik, Partikel &
@@ -22,21 +22,24 @@ Regenbogen-Nametag und optionale Mod-Erkennung (Features 101-104).
 
 Der Code wurde in einer Umgebung ohne Zugriff auf `maven.fabricmc.net` und Mojang-Server
 geschrieben. Weder `./gradlew build` noch ein Abgleich mit den Yarn-Mappings war möglich.
-Die Versionen in `gradle.properties` (Yarn, Loader, Fabric API, Loom) stammen aus dem
-Gedächtnis. Aktuelle Werte stehen auf <https://fabricmc.net/develop>.
+Die Versionen in `gradle.properties` (Loader, Fabric API, Loom) stammen aus Web-Suchergebnissen,
+nicht vom Fabric-Server. Aktuelle Werte stehen auf <https://fabricmc.net/develop>. Yarn gibt
+es nur bis 1.21.11, deshalb nutzt das Projekt `loom.officialMojangMappings()`. Die Gradle-Version
+muss zu Loom 1.14 passen (siehe fabricmc.net/develop).
 
 Erste Schritte lokal:
 
 ```bash
 git clone https://github.com/schneidernina566-ops/voidvisuals2.git
 cd voidvisuals2
-gradle wrapper --gradle-version 8.11.1   # erzeugt gradlew (fehlt im Repo)
+gradle wrapper --gradle-version <laut fabricmc.net/develop>   # erzeugt gradlew (fehlt im Repo)
 ./gradlew build                          # Fehler hier bitte melden/beheben
 ./gradlew runClient                      # Dev-Client starten
 ```
 
-Zu den Stellen, die am ehesten angepasst werden müssen: `RenderTickCounter.getTickDelta`,
-`HudRenderCallback`, der `KeyBinding`-Konstruktor und `MathHelper.hsvToRgb`.
+Zu den Stellen, die am ehesten angepasst werden müssen (alles ab 1.21.6 stark verändert):
+`HudElementRegistry.addLast`, `KeyMapping.Category.register`, `KeyMappingHelper`,
+`DeltaTracker.getGameTimeDeltaPartialTick` und `Mth.hsvToRgb`.
 
 ## Aufbau
 

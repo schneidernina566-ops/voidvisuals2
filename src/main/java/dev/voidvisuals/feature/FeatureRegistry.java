@@ -3,10 +3,11 @@ package dev.voidvisuals.feature;
 import com.google.gson.JsonObject;
 import dev.voidvisuals.VoidVisualsClient;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.render.RenderTickCounter;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -49,10 +50,10 @@ public final class FeatureRegistry {
     /** Haengt die Tick- und HUD-Hooks ein. Einmal beim Start aufrufen. */
     public void hookEvents() {
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
-        HudRenderCallback.EVENT.register(this::renderHud);
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(VoidVisualsClient.MOD_ID, "features"), this::renderHud);
     }
 
-    private void tick(MinecraftClient client) {
+    private void tick(Minecraft client) {
         for (Feature feature : features.values()) {
             if (!feature.isEnabled()) {
                 continue;
@@ -65,8 +66,8 @@ public final class FeatureRegistry {
         }
     }
 
-    private void renderHud(DrawContext context, RenderTickCounter tickCounter) {
-        float tickDelta = tickCounter.getTickDelta(false);
+    private void renderHud(GuiGraphics context, DeltaTracker tickCounter) {
+        float tickDelta = tickCounter.getGameTimeDeltaPartialTick(false);
         for (Feature feature : features.values()) {
             if (!feature.isEnabled()) {
                 continue;

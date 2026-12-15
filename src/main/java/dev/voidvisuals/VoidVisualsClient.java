@@ -1,15 +1,16 @@
 package dev.voidvisuals;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.voidvisuals.config.ConfigManager;
 import dev.voidvisuals.config.ProfileManager;
 import dev.voidvisuals.feature.FeatureRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.InputUtil;
-import net.minecraft.text.Text;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,7 +23,7 @@ public final class VoidVisualsClient implements ClientModInitializer {
     private static ConfigManager config;
     private static ProfileManager profiles;
 
-    private static KeyBinding nextProfileKey;
+    private static KeyMapping nextProfileKey;
 
     public static FeatureRegistry registry() {
         return registry;
@@ -52,17 +53,22 @@ public final class VoidVisualsClient implements ClientModInitializer {
             profiles.save(ConfigManager.DEFAULT_PROFILE);
         }
 
-        nextProfileKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+        // Ab 1.21.9 gehoert jede Taste zu einem KeyMapping.Category-Objekt.
+        // Uebersetzungsschluessel: key.category.voidvisuals.main
+        KeyMapping.Category category = KeyMapping.Category.register(
+                Identifier.fromNamespaceAndPath(MOD_ID, "main"));
+        nextProfileKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.voidvisuals.next_profile",
-                InputUtil.Type.KEYSYM,
+                InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_UNKNOWN,
-                "key.categories.voidvisuals"));
+                category));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (nextProfileKey.wasPressed()) {
+            while (nextProfileKey.consumeClick()) {
                 String loaded = profiles.cycleNext();
                 if (loaded != null && client.player != null) {
-                    client.player.sendMessage(Text.literal("VoidVisuals: Profil \"" + loaded + "\""), true);
+                    client.player.displayClientMessage(
+                            Component.literal("VoidVisuals: Profil \"" + loaded + "\""), true);
                 }
             }
         });

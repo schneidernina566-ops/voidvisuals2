@@ -1,7 +1,7 @@
 package dev.voidvisuals.theme;
 
 import com.google.gson.JsonObject;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.Mth;
 
 /**
  * Zentrales Theme: alle Farben, Rundungen und Animationsgeschwindigkeiten an einer Stelle.
@@ -79,17 +79,17 @@ public final class Theme {
     }
 
     public void setCornerRadius(float radius) {
-        this.cornerRadius = MathHelper.clamp(radius, 0.0f, 16.0f);
+        this.cornerRadius = Mth.clamp(radius, 0.0f, 16.0f);
     }
 
     public void setAnimationSpeed(float speed) {
-        this.animationSpeed = MathHelper.clamp(speed, 0.1f, 4.0f);
+        this.animationSpeed = Mth.clamp(speed, 0.1f, 4.0f);
     }
 
     /** Animierter Regenbogen-Farbwert (ARGB, deckend). {@code phase} in Sekunden mal Tempo. */
     public static int rainbow(float phase, float saturation) {
         float hue = phase - (float) Math.floor(phase);
-        return 0xFF000000 | MathHelper.hsvToRgb(hue, MathHelper.clamp(saturation, 0.0f, 1.0f), 1.0f);
+        return 0xFF000000 | Mth.hsvToRgb(hue, Mth.clamp(saturation, 0.0f, 1.0f), 1.0f);
     }
 
     public JsonObject toJson() {

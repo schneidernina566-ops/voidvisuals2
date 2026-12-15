@@ -2,8 +2,8 @@ package dev.voidvisuals.feature;
 
 import com.google.gson.JsonObject;
 import dev.voidvisuals.VoidVisualsClient;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -114,17 +114,17 @@ public abstract class Feature {
     protected void onDisable() {
     }
 
-    protected void onTick(MinecraftClient client) {
+    protected void onTick(Minecraft client) {
     }
 
-    protected void onRender(DrawContext context, float tickDelta) {
+    protected void onRender(GuiGraphics context, float tickDelta) {
     }
 
-    final void runTick(MinecraftClient client) {
+    final void runTick(Minecraft client) {
         onTick(client);
     }
 
-    final void runRender(DrawContext context, float tickDelta) {
+    final void runRender(GuiGraphics context, float tickDelta) {
         onRender(context, tickDelta);
     }
 
