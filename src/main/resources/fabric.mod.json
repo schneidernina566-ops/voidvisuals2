@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "voidvisuals",
+  "version": "${version}",
+  "name": "VoidVisuals",
+  "description": "Client-seitige Kosmetik-Mod: Texture-Mixer, HUD, Partikel, Kamera und Post-Processing.",
+  "authors": ["VoidVisuals"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.voidvisuals.VoidVisualsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
