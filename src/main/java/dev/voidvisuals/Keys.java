@@ -1,7 +1,7 @@
 package dev.voidvisuals;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -32,7 +32,7 @@ public final class Keys {
     }
 
     private static KeyMapping make(String name, int key, KeyMapping.Category category) {
-        return KeyMappingHelper.registerKeyMapping(
+        return KeyBindingHelper.registerKeyBinding(
                 new KeyMapping("key.voidvisuals." + name, InputConstants.Type.KEYSYM, key, category));
     }
 }

@@ -3,7 +3,7 @@
 Status je Feature, ehrlich: **✅ umgesetzt**, **◐ Näherung** (macht etwas Ähnliches, nicht exakt das Verlangte),
 **❌ nicht umgesetzt** (braucht Mixins oder Shader, die ohne Build nicht sicher geschrieben werden können).
 
-**Wichtig:** Nichts davon wurde kompiliert oder im Spiel getestet. Erst `./gradlew build`, dann `./gradlew runClient`.
+**Wichtig:** Der Build ist grün (alles kompiliert), aber nichts davon wurde im Spiel getestet. Starte mit `./gradlew runClient` und hake ab.
 Menü im Spiel: **Rechts-Shift**. Texture-Mixer: **M**. Zoom: **C** (halten).
 Beim ersten Start sind nur Texture-Mixer, FPS, Leben/Hunger, Hotbar-Hervorhebung und Schaden-Flash an.
 
