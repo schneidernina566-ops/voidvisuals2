@@ -62,3 +62,9 @@ veroeffentlicht sie als Release. Im Spiel: Menue (Rechts-Shift), oben rechts auf
 - In der Entwicklungsumgebung (`runClient`) gibt es kein Self-Update.
 - Getestet gegen einen lokalen Server (8 Tests: Suche, Versionsvergleich, Download, falsche Pruefsumme,
   Austausch nach Prozessende). Nicht getestet: echter GitHub-Download und Windows-PowerShell-Helfer.
+
+## Menue-Design und Tasten
+
+- Das Menue (Rechts-Shift) hat links eine lila Kategorie-Leiste (Alle plus 8 Kategorien mit Anzahl), rechts die Feature-Liste mit Suche.
+- Alle Knoepfe sind einheitlich in der Theme-Farbe gehalten (Standard Violett, per Theme-Knopf aenderbar).
+- Unten im Menue: **Tasten** oeffnet einen Bildschirm, in dem man alle Mod-Tasten aendert: Knopf anklicken, neue Taste druecken (Esc bricht ab, Entf loescht die Belegung, "Standard" setzt zurueck). Die Belegung steht auch unter Optionen > Steuerung > VoidVisuals und wird in `options.txt` gespeichert.
