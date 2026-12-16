@@ -47,3 +47,18 @@ dev.voidvisuals
   wird nur dieses Feature deaktiviert und im Log gemeldet.
 * Einstellungen liegen in `config/voidvisuals/` (`config.json`, `profiles/NAME.json`).
 * Neue Features werden in `VoidVisualsClient.onInitializeClient()` registriert.
+
+## Auto-Updater
+
+Bei jedem Push auf `main` baut GitHub Actions die Mod mit der Version `0.1.<Build-Nummer>` und
+veroeffentlicht sie als Release. Im Spiel: Menue (Rechts-Shift), oben rechts auf den Update-Knopf klicken.
+
+- Die Mod prueft beim Betreten einer Welt (danach alle 6 Stunden) auf neue Versionen und meldet sie im Chat.
+- Der Knopf laedt die neue Jar als `voidvisuals-update.pending` in den `mods`-Ordner, prueft sie
+  (Jar-Format, Mindestgroesse, SHA-256 von GitHub) und tauscht sie aus, sobald Minecraft beendet ist.
+  Danach Minecraft neu starten.
+- Es wird nie ohne Klick installiert.
+- **Das Repo muss oeffentlich sein.** Bei einem privaten Repo bekommt das Spiel von GitHub ein 404.
+- In der Entwicklungsumgebung (`runClient`) gibt es kein Self-Update.
+- Getestet gegen einen lokalen Server (8 Tests: Suche, Versionsvergleich, Download, falsche Pruefsumme,
+  Austausch nach Prozessende). Nicht getestet: echter GitHub-Download und Windows-PowerShell-Helfer.

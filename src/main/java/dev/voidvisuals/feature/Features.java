@@ -8,6 +8,7 @@ import dev.voidvisuals.hud.HudTextWidget;
 import dev.voidvisuals.hud.HudWidgets;
 import dev.voidvisuals.mixer.MixerFeature;
 import dev.voidvisuals.net.ModUsersFeature;
+import dev.voidvisuals.update.AutoUpdateFeature;
 import net.minecraft.client.player.LocalPlayer;
 
 import java.time.LocalTime;
@@ -100,6 +101,9 @@ public final class Features {
         r.register(new ScreenEffects.FovDynamics());                        // 74
         r.register(new ScreenEffects.ScreenshotMode());                     // 76
         r.register(new ScreenEffects.NoBobbing());                          // 78
+
+        // ---- Auto-Update ----
+        r.register(new AutoUpdateFeature());
 
         // ---- Menues und UI (89) ----
         crosshair = new CrosshairFeature();

@@ -6,6 +6,7 @@ import dev.voidvisuals.fx.Draw;
 import dev.voidvisuals.hud.HudEditorScreen;
 import dev.voidvisuals.mixer.MixerScreen;
 import dev.voidvisuals.theme.Theme;
+import dev.voidvisuals.update.UpdateChecker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -25,6 +26,7 @@ public final class ConfigScreen extends Screen {
     private EditBox search;
     private int page;
     private String message = "";
+    private String shownUpdateLabel = "";
 
     public ConfigScreen() {
         super(Component.literal("VoidVisuals"));
@@ -68,6 +70,20 @@ public final class ConfigScreen extends Screen {
         });
         addRenderableWidget(search);
         setInitialFocus(search);
+
+        shownUpdateLabel = updateLabel();
+        addRenderableWidget(Button.builder(Component.literal(shownUpdateLabel), b -> {
+            if (UpdateChecker.isReady()) {
+                message = "Update ist geladen: Minecraft neu starten";
+            } else if (UpdateChecker.updateAvailable()) {
+                UpdateChecker.install();
+            } else {
+                UpdateChecker.check();
+            }
+        }).bounds(left + rowW - 150, 3, 150, 14).build());
+        if (!UpdateChecker.hasChecked() && !UpdateChecker.isBusy()) {
+            UpdateChecker.check();
+        }
 
         List<Feature> list = filtered();
         int perPage = Math.max(4, (height - 110) / 16);
@@ -129,13 +145,38 @@ public final class ConfigScreen extends Screen {
                 .bounds(left + 2 * (bw + 4), by3, bw, 14).build());
     }
 
+    private static String updateLabel() {
+        if (UpdateChecker.isBusy()) {
+            return "Update: bitte warten...";
+        }
+        if (UpdateChecker.isReady()) {
+            return "Update geladen: Neustart";
+        }
+        if (UpdateChecker.updateAvailable()) {
+            return "Update " + UpdateChecker.latestVersion() + " installieren";
+        }
+        return "Nach Update suchen (" + UpdateChecker.currentVersion() + ")";
+    }
+
+    @Override
+    public void tick() {
+        // Beschriftung des Update-Knopfs aktuell halten, wenn sich der Zustand im Hintergrund aendert.
+        if (!updateLabel().equals(shownUpdateLabel)) {
+            rebuildWidgets();
+        }
+    }
+
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         g.fill(0, 0, width, height, 0xCC0B0B12);
         Draw.rainbowText(g, "VoidVisuals", width / 2 - 28, 6, Draw.seconds() * 0.4f, 0.08f, 0.8f);
         List<Feature> list = filtered();
+        String upd = UpdateChecker.status();
         Draw.text(g, list.size() + " Features" + (message.isEmpty() ? "" : "  |  " + message),
                 width / 2 - Math.min(180, (width - 20) / 2), height - 78, Theme.get().textMuted());
+        if (!upd.isEmpty()) {
+            Draw.text(g, upd, width / 2 - Math.min(180, (width - 20) / 2), height - 90, Theme.get().accent());
+        }
         super.render(g, mouseX, mouseY, delta);
     }
 

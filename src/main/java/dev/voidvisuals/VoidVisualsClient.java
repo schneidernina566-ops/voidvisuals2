@@ -7,6 +7,7 @@ import dev.voidvisuals.feature.FeatureRegistry;
 import dev.voidvisuals.feature.Features;
 import dev.voidvisuals.gui.ConfigScreen;
 import dev.voidvisuals.hud.HudEditorScreen;
+import dev.voidvisuals.update.UpdateChecker;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -48,7 +49,7 @@ public final class VoidVisualsClient implements ClientModInitializer {
         config.loadMain();
         if (!config.loadProfile(config.getActiveProfile(), registry)) {
             // Erster Start: ein paar Features sind von Anfang an an, den Rest schaltest du im Menue (Rechts-Shift).
-            for (String id : new String[]{"texture_mixer", "fps", "vitals", "hotbar_highlight", "damage_flash"}) {
+            for (String id : new String[]{"texture_mixer", "fps", "vitals", "hotbar_highlight", "damage_flash", "auto_update"}) {
                 Feature f = registry.get(id);
                 if (f != null) {
                     f.setEnabled(true);
@@ -56,6 +57,8 @@ public final class VoidVisualsClient implements ClientModInitializer {
             }
             profiles.save(ConfigManager.DEFAULT_PROFILE);
         }
+
+        UpdateChecker.resumePending();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (Keys.openConfig.consumeClick()) {

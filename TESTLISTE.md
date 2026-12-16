@@ -89,3 +89,11 @@ Stand: 46 ✅, 13 ◐, 41 ❌ von 100, plus Features 101-104.
 | 102 | ◐ | Backend ist getestet (10 Tests grün). Die Mojang-Anmeldung im Client (`joinServer`) ist ungeprüft |
 | 103 | ✅ | Stil, Farbe, Abzeichen einstellbar, andere Mod-Nutzer sehen sie in der Liste |
 | 104 | ✅ | Opt-in (Feature einschalten), Ausschalten löscht Daten, "Unsichtbar"-Option, Rate-Limit, keine IP-Speicherung |
+
+## Auto-Updater
+| Teil | Status |
+|---|---|
+| Versionsvergleich, Release-Suche, Download, Pruefsumme, Austausch (Linux-Helfer) | ✅ Unit-Tests gegen lokalen Server |
+| Echter Download von GitHub | ◐ erst moeglich, wenn das Repo oeffentlich ist |
+| Windows-Helfer (PowerShell) | ◐ Befehl getestet, nicht ausgefuehrt |
+| Knopf im Menue | ◐ kompiliert, im Spiel nicht angesehen |
