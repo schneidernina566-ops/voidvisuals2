@@ -74,3 +74,11 @@ veroeffentlicht sie als Release. Im Spiel: Menue (Rechts-Shift), oben rechts auf
 Rechts-Shift oeffnet jetzt eine Startseite: Spielervorschau links (in einer Welt), Titel mit "Weiter", "Texture-Mixer" und "HUD-Editor" in der Mitte,
 rechts Karten (Features, Texturen, Tasten, Look, Update, Hilfe), oben Reiter START/TEXTUREN/EXTRAS, Suche (Enter) und Schneefall im Hintergrund.
 "EXTRAS" bzw. die Karte "Features" oeffnet die Kategorie-Liste. Nur kompiliert, im Spiel nicht angesehen.
+
+## Texturen-Ansicht
+
+Start > TEXTUREN (oder Taste M): links Kategorien in Abschnitten (KAMPF, BLOECKE, WELT, OBERFLAECHE, MEHR) mit Zaehler "geaendert/gesamt",
+in der Mitte die Vorschau und ein Raster mit allen Packs, die das gewaehlte Asset enthalten (plus "Vanilla"). Mit `<` `>` wechselt man das Asset,
+Klick waehlt ein Pack, **Anwenden** schreibt die Auswahl als Override ins Mix-Pack und laedt die Ressourcen neu. "Verwerfen" nimmt die Auswahl zurueck.
+Das Mausrad scrollt die Kategorien bzw. das Raster. Die Ebenen-Ansicht (Deckkraft, Blend-Modi, Farben) bleibt ueber "Ebenen (erweitert)" erreichbar.
+Packs kommen aus dem Ordner `resourcepacks`. Nur kompiliert, im Spiel nicht angesehen. Die Kategorisierung und die Mischlogik sind in Unit-Tests abgedeckt.

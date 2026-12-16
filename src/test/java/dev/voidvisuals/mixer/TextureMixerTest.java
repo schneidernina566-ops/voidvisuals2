@@ -193,6 +193,26 @@ class TextureMixerTest {
     }
 
     @Test
+    void vanillaOverrideSkipsLayersAndExport() throws IOException {
+        layers("a.zip", "b.zip");
+        mixer.overrides.put(STONE, TextureMixer.VANILLA);
+        assertNull(mixer.compose(STONE));
+        Path out = root.resolve("out.zip");
+        mixer.export(out);
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(out.toFile())) {
+            assertNull(zip.getEntry(STONE));
+            assertTrue(zip.getEntry(EXTRA) != null);
+        }
+    }
+
+    @Test
+    void loadImageReadsSinglePackWithoutMixing() {
+        BufferedImage img = TextureMixer.loadImage("b.zip", STONE);
+        assertEquals(100, r(img.getRGB(0, 0)));
+        assertNull(TextureMixer.loadImage("a.zip", EXTRA));
+    }
+
+    @Test
     void missingAssetGivesNull() {
         layers("a.zip");
         assertNull(mixer.compose("assets/minecraft/textures/block/nope.png"));

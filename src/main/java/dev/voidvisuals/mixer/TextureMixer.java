@@ -46,6 +46,8 @@ import java.util.zip.ZipOutputStream;
 public final class TextureMixer {
     public static final TextureMixer I = new TextureMixer();
     public static final String OUTPUT_NAME = "voidvisuals_mix.zip";
+    /** Override-Wert: fuer dieses Asset gilt die Original-Textur von Minecraft (kein Pack, keine Ebenen). */
+    public static final String VANILLA = "@vanilla";
 
     public enum Blend { NORMAL, MULTIPLY, SCREEN, OVERLAY, ADD, DIFFERENCE }
 
@@ -258,6 +260,11 @@ public final class TextureMixer {
         }
     }
 
+    /** Liest die Textur eines einzelnen Packs (oder null). Fuer Vorschauen. */
+    public static BufferedImage loadImage(String pack, String asset) {
+        return readImage(pack, asset);
+    }
+
     private static BufferedImage readImage(String pack, String entry) {
         byte[] data = readBytes(pack, entry);
         if (data == null) {
@@ -297,6 +304,9 @@ public final class TextureMixer {
     /** Feature 4/5/8/9: das gemischte Bild eines einzelnen Assets (fuer Vorschau und Export). */
     public BufferedImage compose(String asset) {
         String ov = overrides.get(asset);
+        if (VANILLA.equals(ov)) {
+            return null;
+        }
         if (ov != null) {
             BufferedImage only = readImage(ov, asset);
             if (only != null) {

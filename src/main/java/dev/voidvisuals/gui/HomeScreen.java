@@ -65,7 +65,7 @@ public final class HomeScreen extends Screen {
         int tx = cx - tabW * 3 / 2;
         addRenderableWidget(VButton.tab(tx, 6, tabW, 16, "START", true, b -> { }));
         addRenderableWidget(VButton.tab(tx + tabW, 6, tabW, 16, "TEXTUREN", false, b ->
-                Minecraft.getInstance().setScreen(new MixerScreen())));
+                Minecraft.getInstance().setScreen(new TexturesScreen())));
         addRenderableWidget(VButton.tab(tx + 2 * tabW, 6, tabW, 16, "EXTRAS", false, b ->
                 Minecraft.getInstance().setScreen(new ConfigScreen())));
 
@@ -80,8 +80,8 @@ public final class HomeScreen extends Screen {
         int bw = Math.min(200, width / 3);
         int by = height / 2 - 20;
         addRenderableWidget(VButton.normal(cx - bw / 2, by, bw, 22, "Weiter", b -> onClose()));
-        addRenderableWidget(VButton.normal(cx - bw / 2, by + 28, bw, 22, "Texture-Mixer", b ->
-                Minecraft.getInstance().setScreen(new MixerScreen())));
+        addRenderableWidget(VButton.normal(cx - bw / 2, by + 28, bw, 22, "Texturen", b ->
+                Minecraft.getInstance().setScreen(new TexturesScreen())));
         addRenderableWidget(VButton.normal(cx - bw / 2, by + 56, bw, 22, "HUD-Editor", b ->
                 Minecraft.getInstance().setScreen(new HudEditorScreen())));
 
@@ -117,7 +117,7 @@ public final class HomeScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         switch (idx) {
             case 0 -> mc.setScreen(new ConfigScreen());
-            case 1 -> mc.setScreen(new MixerScreen());
+            case 1 -> mc.setScreen(new TexturesScreen());
             case 2 -> mc.setScreen(new KeybindScreen(this));
             case 3 -> {
                 Theme.get().cyclePreset();

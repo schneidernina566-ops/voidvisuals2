@@ -175,8 +175,8 @@ public final class ConfigScreen extends Screen {
         int by2 = height - 44;
         addRenderableWidget(VButton.normal(left, by2, bw, 14, "HUD-Editor", b ->
                 Minecraft.getInstance().setScreen(new HudEditorScreen())));
-        addRenderableWidget(VButton.normal(left + bw + 4, by2, bw, 14, "Texture-Mixer", b ->
-                Minecraft.getInstance().setScreen(new MixerScreen())));
+        addRenderableWidget(VButton.normal(left + bw + 4, by2, bw, 14, "Texturen", b ->
+                Minecraft.getInstance().setScreen(new TexturesScreen())));
         addRenderableWidget(VButton.normal(left + 2 * (bw + 4), by2, bw, 14,
                 "Profil: " + VoidVisualsClient.config().getActiveProfile(), b -> {
             String next = VoidVisualsClient.profiles().cycleNext();

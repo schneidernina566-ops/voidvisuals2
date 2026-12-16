@@ -22,7 +22,7 @@ public final class MixerFeature extends Feature {
     protected void onTick(Minecraft mc) {
         while (Keys.openMixer != null && Keys.openMixer.consumeClick()) {
             if (mc.screen == null) {
-                mc.setScreen(new MixerScreen());
+                mc.setScreen(new dev.voidvisuals.gui.TexturesScreen());
             }
         }
         if (applyOnJoin.get() && !applied && mc.player != null && !TextureMixer.I.layers.isEmpty()) {
