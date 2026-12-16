@@ -97,3 +97,13 @@ Stand: 46 ✅, 13 ◐, 41 ❌ von 100, plus Features 101-104.
 | Echter Download von GitHub | ◐ erst moeglich, wenn das Repo oeffentlich ist |
 | Windows-Helfer (PowerShell) | ◐ Befehl getestet, nicht ausgefuehrt |
 | Knopf im Menue | ◐ kompiliert, im Spiel nicht angesehen |
+
+## Kill-Effekte (neu, im Spiel noch ungeprüft)
+- [ ] Gegner töten: Kill-Effekt erscheint am Gegner (nicht vor dir)
+- [ ] Muster und Stile im Feature-Menü wechseln, jeweils testen
+- [ ] Zwei Kills in unter 4 s: Banner zeigt DOUBLE KILL, Sound wird höher
+- [ ] Kill-Flash und Hit-Marker bei Treffer und Kill
+- [ ] Kill-Zähler: nach eigenem Tod Serie 0, Kills bleiben
+- [ ] Aura nur in 3. Person sichtbar (Einstellung "In 1. Person zeigen" aus)
+- [ ] Farbspur beim Rennen, Level-Up-Effekt bei XP-Level, Respawn-Effekt nach Tod
+- [ ] Prüfen, ob die Cosmetics-Ebene und der Stern am Nametag nach der Mixin-Änderung (ohne @Shadow) noch erscheinen

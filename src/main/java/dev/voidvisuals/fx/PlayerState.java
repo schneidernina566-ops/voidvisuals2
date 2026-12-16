@@ -34,6 +34,15 @@ public final class PlayerState {
     public boolean hitThisTick;
     public boolean killThisTick;
     public boolean targetWasFalling;
+    /** Das Ziel, das in diesem Tick getroffen wurde (auch wenn der Treffer toedlich war). */
+    public LivingEntity hitEntity;
+    /** Das Ziel, das in diesem Tick getoetet wurde. */
+    public LivingEntity killed;
+    /** Multi-Kill-Stufe des Kills in diesem Tick (1 = einzelner Kill). */
+    public int killMulti;
+    public boolean respawned;
+    public boolean leveledUp;
+    public final KillStreak kills = new KillStreak();
 
     public final ArrayDeque<Long> leftClicks = new ArrayDeque<>();
     public final ArrayDeque<Long> rightClicks = new ArrayDeque<>();
@@ -46,6 +55,7 @@ public final class PlayerState {
     private double lastX;
     private double lastZ;
     private float targetLastHealth;
+    private int level;
 
     private PlayerState() {
     }
@@ -65,6 +75,10 @@ public final class PlayerState {
             target = null;
             leftClicks.clear();
             rightClicks.clear();
+            respawned = false;
+            leveledUp = false;
+            hitEntity = null;
+            killed = null;
             return;
         }
         boolean first = tick == 0;
@@ -73,6 +87,13 @@ public final class PlayerState {
         lastHealth = first ? p.getHealth() : health;
         health = p.getHealth();
         damageTaken = Math.max(0f, lastHealth - health);
+        respawned = !first && lastHealth <= 0f && health > 0f;
+        if (health <= 0f && lastHealth > 0f) {
+            kills.onDeath();
+        }
+        int lvl = p.experienceLevel;
+        leveledUp = !first && lvl > level;
+        level = lvl;
         if (damageTaken > 0f) {
             DamageSource src = p.getLastDamageSource();
             damageSource = src == null ? null : src.getSourcePosition();
@@ -117,6 +138,8 @@ public final class PlayerState {
     private void updateTarget(Minecraft mc, LocalPlayer p) {
         hitThisTick = false;
         killThisTick = false;
+        hitEntity = null;
+        killed = null;
         lastDealt = 0f;
 
         if (target != null) {
@@ -124,10 +147,15 @@ public final class PlayerState {
             if (h < targetLastHealth) {
                 lastDealt = targetLastHealth - h;
                 hitThisTick = true;
+                hitEntity = target;
                 targetWasFalling = p.fallDistance > 0f && !p.onGround();
             }
             if (h <= 0f || !target.isAlive()) {
                 killThisTick = hitThisTick;
+                if (killThisTick) {
+                    killed = target;
+                    killMulti = kills.onKill(System.currentTimeMillis());
+                }
                 target = null;
             } else {
                 targetLastHealth = h;

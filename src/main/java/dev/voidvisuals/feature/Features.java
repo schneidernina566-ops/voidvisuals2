@@ -1,5 +1,6 @@
 package dev.voidvisuals.feature;
 
+import dev.voidvisuals.fx.KillEffects;
 import dev.voidvisuals.fx.ParticleFeature;
 import dev.voidvisuals.fx.ParticleFeature.Trigger;
 import dev.voidvisuals.fx.ScreenEffects;
@@ -75,6 +76,21 @@ public final class Features {
         r.register(new ParticleFeature("swing_trail", "Waffen-Swing-Trail", "Partikelspur beim Schwingen",
                 Category.COMBAT, Trigger.SWING, "ELECTRIC_SPARK"));         // 39
         r.register(new ScreenEffects.DamageDirection());                    // 40
+
+        // ---- Kill-Effekte und weitere Effekte (105+) ----
+        r.register(new KillEffects.KillEffect());                           // 105
+        r.register(new KillEffects.KillBanner());                           // 106
+        r.register(new KillEffects.KillFlash());                            // 107
+        r.register(new KillEffects.KillSound());                            // 108
+        r.register(new KillEffects.HitMarker());                            // 109
+        r.register(new HudTextWidget("kill_counter", "Kill-Zaehler",        // 110
+                "Kills, Serie ohne Tod und Multi-Kill", 0.01f, 0.4f, mc ->
+                "Kills " + dev.voidvisuals.fx.PlayerState.I.kills.total()
+                        + " | Serie " + dev.voidvisuals.fx.PlayerState.I.kills.streak()));
+        r.register(new KillEffects.Aura());                                 // 111
+        r.register(new KillEffects.RainbowTrail());                         // 112
+        r.register(new KillEffects.LevelUpEffect());                        // 113
+        r.register(new KillEffects.RespawnEffect());                        // 114
 
         // ---- Partikel und Welt (41-49) ----
         r.register(new ParticleFeature("walk_particles", "Lauf-Partikel", "Partikel unter deinen Fuessen beim Laufen",

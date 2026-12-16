@@ -8,12 +8,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.entity.Avatar;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -24,9 +23,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Alle Injects haben require = 0: passt ein Ziel nicht, passiert nichts statt eines Absturzes.
  */
 @Mixin(AvatarRenderer.class)
-public abstract class AvatarRendererMixin {
-    @Shadow
-    protected abstract boolean addLayer(RenderLayer<AvatarRenderState, PlayerModel> layer);
+public abstract class AvatarRendererMixin extends LivingEntityRenderer<Avatar, AvatarRenderState, PlayerModel> {
+    // Erbt von der Oberklasse des Ziels, damit addLayer ein normaler Methodenaufruf ist. Den uebersetzt
+    // Loom beim Remappen selbst; ein @Shadow bräuchte einen Refmap-Eintrag fuer den Methodennamen.
+    protected AvatarRendererMixin(EntityRendererProvider.Context context, PlayerModel model, float shadow) {
+        super(context, model, shadow);
+    }
 
     @SuppressWarnings("unchecked")
     @Inject(method = "<init>(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Z)V",

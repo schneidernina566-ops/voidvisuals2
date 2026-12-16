@@ -103,3 +103,23 @@ Die Modelle sind aus einfarbigen Quadern gebaut (`CosmeticModels`), gezeichnet v
 Andere Mod-Nutzer sehen deine Auswahl ueber das Backend (Feld `style.cosmetics`, serverseitig gegen eine feste id-Form geprueft, im Client gegen den Katalog).
 Nicht im Spiel gesehen: Position, Groesse und die Schlagrichtung der Fluegel sind nach den Modell-Koordinaten gesetzt und muessen im Spiel kontrolliert werden.
 Mit Elytra oder Cape ueberlagern sich Fluegel und Rucksack.
+
+## Kill-Effekte und weitere Effekte
+
+Alles rein optisch oder akustisch und nur für dich sichtbar bzw. hörbar. Nichts davon ändert Spielwerte.
+
+| Feature | Was es tut |
+|---|---|
+| Kill-Effekt | Partikel-Muster am besiegten Gegner. 10 Stile (Seelen, Feuerwerk, Blitz-Funken, Totem, Herzen, Flammen, Eis, Kirschblüten, Konfetti, Explosion) und 5 Muster (Säule, Ring, Spirale, Burst, Fontäne). Bei Multi-Kills verstärkt. |
+| Kill-Banner | Großer Schriftzug mit Titel (KILL, DOUBLE KILL, TRIPLE KILL ... RAMPAGE) und Name des Gegners. |
+| Kill-Flash | Kurzer Farbblitz über den Bildschirm. |
+| Kill-Sound | Eigener Ton, wird bei Multi-Kills höher. |
+| Hit-Marker | Kleines X am Fadenkreuz, rot bei Kills. |
+| Kill-Zähler | HUD-Zeile: Kills gesamt und Serie ohne Tod. |
+| Aura | Umlaufende Partikel um deinen Spieler. |
+| Farbspur | Regenbogen- oder Einfarb-Spur beim Laufen. |
+| Level-Up-Effekt | Funken-Spirale beim XP-Level-Aufstieg. |
+| Respawn-Effekt | Totem-Säule beim Respawn. |
+
+Ein Multi-Kill ist eine Serie von Kills mit höchstens 4 Sekunden Abstand. Ein eigener Tod setzt die Serie zurück.
+Standardmäßig an: Kill-Effekt, Kill-Banner, Hit-Marker.
