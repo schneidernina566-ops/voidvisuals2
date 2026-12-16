@@ -152,11 +152,24 @@ public final class TextureMixer {
 
     // ---------------- Pfade und Packs ----------------
 
+    private static Path testRoot;
+
+    /** Nur fuer Tests: ersetzt Spiel- und Konfigurationsordner durch einen Temp-Ordner. */
+    public static void useTestRoot(Path root) {
+        testRoot = root;
+    }
+
     public static Path packsDir() {
+        if (testRoot != null) {
+            return testRoot.resolve("resourcepacks");
+        }
         return FabricLoader.getInstance().getGameDir().resolve("resourcepacks");
     }
 
     private static Path mixerDir() {
+        if (testRoot != null) {
+            return testRoot.resolve("config-mixer");
+        }
         return FabricLoader.getInstance().getConfigDir().resolve("voidvisuals").resolve("mixer");
     }
 

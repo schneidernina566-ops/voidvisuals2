@@ -16,6 +16,10 @@ Ob Effekte, Screens und der Texture-Mixer zur Laufzeit funktionieren, zeigt erst
 Von den 100 geplanten Features sind 46 umgesetzt, 13 genähert und 41 nicht umgesetzt (sie brauchen
 Mixins oder Shader). Details und Tests: [TESTLISTE.md](TESTLISTE.md).
 
+Der Texture-Mixer hat 20 Unit-Tests (`./gradlew test`, alle grün): Blend-Modi, Masken, Farbanpassung,
+Override, Export als gültiges Pack, Cache, Undo/Redo, Presets, Import. Das Pack-Format 75 wurde gegen
+die Minecraft-1.21.11-Jar geprüft.
+
 Zusätzlich: `backend/` (Node.js, Mod-Erkennung, 10 Tests grün: `cd backend && npm test`).
 
 ## Bauen und starten
@@ -26,8 +30,7 @@ Zusätzlich: `backend/` (Node.js, Mod-Erkennung, 10 Tests grün: `cd backend && 
 ```
 
 Bekannte Laufzeit-Risiken (kompilieren, aber ungetestet): `HudElementRegistry.replaceElement` fürs
-Crosshair, `mc.services().sessionService().joinServer` in der Mod-Erkennung, Resource-Pack-Format 75 im
-exportierten Mix-Pack und der Pack-Reload (`PackRepository.setSelected`, `Options.updateResourcePacks`).
+Crosshair, `mc.services().sessionService().joinServer` in der Mod-Erkennung, und der Pack-Reload (`PackRepository.setSelected`, `Options.updateResourcePacks`).
 Die Screens fragen die Maus über GLFW ab, nicht über die Input-Event-Klassen.
 
 ## Aufbau
