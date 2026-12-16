@@ -6,6 +6,7 @@ public enum Category {
     COMBAT("Kampf-Optik"),
     WORLD("Partikel & Welt"),
     ITEMS("Items & Rendering"),
+    COSMETICS("Cosmetics"),
     CAMERA("Kamera"),
     MENUS("Menüs & UI"),
     POST("Post-Processing & System");

@@ -41,7 +41,8 @@ import java.util.Map;
  * Der Nametag ueber dem Kopf selbst braeuchte einen Mixin und ist hier nicht enthalten.
  */
 public final class ModUsersFeature extends HudWidget {
-    private record Remote(String uuid, String name, String nametag, String badge, int color) {
+    private record Remote(String uuid, String name, String nametag, String badge, int color,
+                          Map<String, String> cosmetics) {
     }
 
     private final StringSetting backend = add(new StringSetting("Backend-URL", "", 200));
@@ -64,6 +65,16 @@ public final class ModUsersFeature extends HudWidget {
         instance = this;
     }
 
+    /** Cosmetics, die dieser Spieler laut Backend traegt (leer, wenn unbekannt). Werte werden vom Aufrufer geprueft. */
+    public static Map<String, String> cosmeticsOf(UUID uuid) {
+        ModUsersFeature f = instance;
+        if (f == null || !f.isEnabled() || uuid == null) {
+            return Map.of();
+        }
+        Remote r = f.nearby.get(backendUuid(uuid));
+        return r == null ? Map.of() : r.cosmetics();
+    }
+
     /** True, wenn das Backend diesen Spieler als VoidVisuals-Nutzer in der Naehe kennt. */
     public static boolean isModUser(UUID uuid) {
         ModUsersFeature f = instance;
@@ -83,6 +94,10 @@ public final class ModUsersFeature extends HudWidget {
         s.addProperty("nametag", nametag.selected());
         s.addProperty("badge", badge.selected());
         s.addProperty("color", String.format("#%06X", styleColor.get() & 0xFFFFFF));
+        dev.voidvisuals.cosmetics.CosmeticsFeature cos = dev.voidvisuals.cosmetics.CosmeticsFeature.instance;
+        if (cos != null && cos.isEnabled()) {
+            s.add("cosmetics", cos.selectionJson());
+        }
         return s;
     }
 
@@ -208,8 +223,16 @@ public final class ModUsersFeature extends HudWidget {
             for (JsonElement e : arr) {
                 JsonObject u = e.getAsJsonObject();
                 JsonObject st = u.getAsJsonObject("style");
+                Map<String, String> cos = new java.util.HashMap<>();
+                if (st.has("cosmetics") && st.get("cosmetics").isJsonObject()) {
+                    st.getAsJsonObject("cosmetics").entrySet().forEach(en -> {
+                        if (en.getValue().isJsonPrimitive()) {
+                            cos.put(en.getKey(), en.getValue().getAsString());
+                        }
+                    });
+                }
                 nearby.put(u.get("uuid").getAsString().replace("-", "").toLowerCase(java.util.Locale.ROOT), new Remote(u.get("uuid").getAsString(), u.get("name").getAsString(),
-                        st.get("nametag").getAsString(), st.get("badge").getAsString(), parseColor(st.get("color").getAsString())));
+                        st.get("nametag").getAsString(), st.get("badge").getAsString(), parseColor(st.get("color").getAsString()), cos));
             }
         });
     }

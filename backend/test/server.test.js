@@ -30,7 +30,7 @@ test('normalizeUuid akzeptiert Bindestriche und lehnt Muell ab', () => {
 
 test('sanitizeStyle ersetzt ungueltige Werte durch Standardwerte', () => {
   const s = sanitizeStyle({ nametag: 'evil', badge: '<script>', color: 'red' });
-  assert.deepEqual(s, { nametag: 'rainbow', badge: 'void', color: '#FFFFFF' });
+  assert.deepEqual(s, { nametag: 'rainbow', badge: 'void', color: '#FFFFFF', cosmetics: {} });
   assert.equal(sanitizeStyle({ nametag: 'glow', color: '#00FF00' }).nametag, 'glow');
 });
 
@@ -94,6 +94,19 @@ test('Heartbeat, Stil-Update und Loeschen brauchen ein gueltiges Token', async (
   assert.equal((await t.call('DELETE', '/v1/me', null, reg.token)).status, 200);
   const after = await t.call('GET', '/v1/users?uuids=' + UUID);
   assert.equal(after.json.users.length, 0);
+  t.close();
+});
+
+test('Cosmetics werden gespeichert und ungueltige Werte verworfen', async () => {
+  const t = await start({ verifyJoin: async () => UUID });
+  const { json: ch } = await t.call('POST', '/v1/challenge');
+  const { json: reg } = await t.call('POST', '/v1/register', { uuid: UUID, name: 'Notch', serverId: ch.serverId });
+  await t.call('POST', '/v1/style', {
+    style: { nametag: 'glow', badge: 'void', color: '#112233',
+      cosmetics: { wings: 'angel_wings', head: 'Halo<script>', face: 5, back: 'jetpack', evil: 'x' } },
+  }, reg.token);
+  const users = await t.call('GET', '/v1/users?uuids=' + UUID);
+  assert.deepEqual(users.json.users[0].style.cosmetics, { wings: 'angel_wings', back: 'jetpack' });
   t.close();
 });
 

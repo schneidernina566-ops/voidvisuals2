@@ -26,7 +26,7 @@ import org.lwjgl.glfw.GLFW;
 public final class HomeScreen extends Screen {
     private static final ItemStack[] ICONS = {
             new ItemStack(Items.NETHER_STAR), new ItemStack(Items.PAINTING), new ItemStack(Items.COMPARATOR),
-            new ItemStack(Items.AMETHYST_SHARD), new ItemStack(Items.BOOK), new ItemStack(Items.KNOWLEDGE_BOOK)
+            new ItemStack(Items.ELYTRA), new ItemStack(Items.AMETHYST_SHARD), new ItemStack(Items.BOOK), new ItemStack(Items.KNOWLEDGE_BOOK)
     };
 
     private EditBox search;
@@ -88,13 +88,15 @@ public final class HomeScreen extends Screen {
         // ---- Kartenliste rechts ----
         int cw = Math.min(180, width / 4 + 20);
         int cl = width - cw - 14;
-        int cy = height / 2 - 3 * 29;
+        int cy = height / 2 - ICONS.length * 29 / 2;
         int ch = 26;
         Theme t = Theme.get();
         String[][] cards = {
                 {"Features", enabledCount() + " an"},
                 {"Texturen", TextureMixer.I.layers.size() + " Ebenen"},
                 {"Tasten", "Belegung"},
+                {"Cosmetics", dev.voidvisuals.cosmetics.CosmeticsFeature.instance != null
+                        && dev.voidvisuals.cosmetics.CosmeticsFeature.instance.isEnabled() ? "an" : "aus"},
                 {"Look", Theme.PRESET_NAMES[t.presetIndex()]},
                 {"Update", UpdateChecker.updateAvailable() ? "NEU " + UpdateChecker.latestVersion() : version()},
                 {"Hilfe", "So geht's"},
@@ -119,11 +121,12 @@ public final class HomeScreen extends Screen {
             case 0 -> mc.setScreen(new ConfigScreen());
             case 1 -> mc.setScreen(new TexturesScreen());
             case 2 -> mc.setScreen(new KeybindScreen(this));
-            case 3 -> {
+            case 3 -> mc.setScreen(new CosmeticsScreen());
+            case 4 -> {
                 Theme.get().cyclePreset();
                 rebuildWidgets();
             }
-            case 4 -> {
+            case 5 -> {
                 if (UpdateChecker.isReady()) {
                     showHelp = false;
                 } else if (UpdateChecker.updateAvailable()) {
@@ -219,7 +222,7 @@ public final class HomeScreen extends Screen {
         // Symbole auf den Karten (nach den Knoepfen zeichnen)
         int cw = Math.min(180, width / 4 + 20);
         int cl = width - cw - 14;
-        int cy = height / 2 - 3 * 29;
+        int cy = height / 2 - ICONS.length * 29 / 2;
         for (int i = 0; i < ICONS.length; i++) {
             g.renderItem(ICONS[i], cl + 6, cy + i * 29 + 5);
         }

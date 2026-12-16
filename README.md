@@ -90,3 +90,16 @@ bei anderen nur, wenn die Mod-Erkennung sie als VoidVisuals-Nutzer kennt. **Dafu
 Nutzern unter "Mod-Nutzer & Nametag" die Backend-URL eingetragen sein. Ohne Backend gibt es in Minecraft keinen Weg, dass sich Mod-Nutzer gegenseitig erkennen.
 Das Zeichnen laeuft ueber einen Mixin (`AvatarRendererMixin`, `require = 0`). Die Mixin-Ziele sind ueber die Refmap gegen die echten Intermediary-Namen aufgeloest
 (build.gradle: `loom.mixin.useLegacyMixinAp = true`). Im Spiel noch nicht gesehen.
+
+## Cosmetics
+
+Start > Cosmetics: 18 Stuecke in vier Plaetzen (je eines aktiv), mit Live-Vorschau der Figur.
+- **Fluegel:** Engel, Daemon, Schmetterling, Drache, Void (leuchtend, schlagen)
+- **Kopf:** Heiligenschein, Krone, Teufelshoerner, Katzenohren, Hasenohren, Weihnachtsmuetze, Zylinder, schwebender Stern
+- **Gesicht:** Sonnenbrille, Schnurrbart, Augenklappe
+- **Ruecken:** Rucksack, Jetpack
+
+Die Modelle sind aus einfarbigen Quadern gebaut (`CosmeticModels`), gezeichnet von einem Render-Layer (`CosmeticLayer`), der per Mixin am Avatar-Renderer haengt.
+Andere Mod-Nutzer sehen deine Auswahl ueber das Backend (Feld `style.cosmetics`, serverseitig gegen eine feste id-Form geprueft, im Client gegen den Katalog).
+Nicht im Spiel gesehen: Position, Groesse und die Schlagrichtung der Fluegel sind nach den Modell-Koordinaten gesetzt und muessen im Spiel kontrolliert werden.
+Mit Elytra oder Cape ueberlagern sich Fluegel und Rucksack.

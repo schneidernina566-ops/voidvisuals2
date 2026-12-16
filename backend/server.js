@@ -22,9 +22,23 @@ function normalizeUuid(raw) {
   return UUID_RE.test(u) ? u : null;
 }
 
+const COSMETIC_SLOTS = ['wings', 'head', 'face', 'back'];
+const COSMETIC_ID_RE = /^[a-z_]{1,24}$/;
+
+function sanitizeCosmetics(input) {
+  const out = {};
+  if (input && typeof input === 'object') {
+    for (const slot of COSMETIC_SLOTS) {
+      if (typeof input[slot] === 'string' && COSMETIC_ID_RE.test(input[slot])) out[slot] = input[slot];
+    }
+  }
+  return out;
+}
+
 function sanitizeStyle(input) {
   const s = input && typeof input === 'object' ? input : {};
   return {
+    cosmetics: sanitizeCosmetics(s.cosmetics),
     nametag: NAMETAGS.includes(s.nametag) ? s.nametag : 'rainbow',
     badge: BADGES.includes(s.badge) ? s.badge : 'void',
     color: typeof s.color === 'string' && COLOR_RE.test(s.color) ? s.color : '#FFFFFF',
