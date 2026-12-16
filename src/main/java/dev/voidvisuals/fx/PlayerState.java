@@ -44,6 +44,23 @@ public final class PlayerState {
     public boolean leveledUp;
     public final KillStreak kills = new KillStreak();
 
+    // ---- Simulierte Ereignisse fuer die Vorschau im Spiel ----
+    public static final int SIM_HIT = 1;
+    public static final int SIM_KILL = 2;
+    public static final int SIM_DAMAGE = 4;
+    public static final int SIM_JUMP = 8;
+    public static final int SIM_LAND = 16;
+    public static final int SIM_SPLASH = 32;
+    public static final int SIM_LEVEL = 64;
+    public static final int SIM_RESPAWN = 128;
+    /** true in dem Tick, in dem ein simuliertes Ereignis laeuft (Statistiken ignorieren ihn). */
+    public boolean simulated;
+    public boolean simMove;
+    public Vec3 eventPos;
+    public String eventName = "";
+    private int simMask;
+    private int simMulti = 1;
+
     public final ArrayDeque<Long> leftClicks = new ArrayDeque<>();
     public final ArrayDeque<Long> rightClicks = new ArrayDeque<>();
 
@@ -60,6 +77,66 @@ public final class PlayerState {
     private PlayerState() {
     }
 
+    /** Merkt ein simuliertes Ereignis fuer das naechste Update vor. */
+    public void simulate(int mask, Vec3 pos, String name, int multi) {
+        simMask |= mask;
+        eventPos = pos;
+        eventName = name == null ? "" : name;
+        simMulti = Math.max(1, multi);
+    }
+
+    /** Trefferpunkt: am echten Ziel oder, in der Vorschau, am simulierten Ort. null, wenn es keinen gibt. */
+    public Vec3 hitPoint(double heightFactor) {
+        if (hitEntity != null) {
+            return hitEntity.position().add(0, hitEntity.getBbHeight() * heightFactor, 0);
+        }
+        return simulated && eventPos != null ? eventPos.add(0, 1.8 * heightFactor, 0) : null;
+    }
+
+    public Vec3 killPos() {
+        if (killed != null) {
+            return killed.position();
+        }
+        return simulated ? eventPos : null;
+    }
+
+    public String killName() {
+        if (killed != null) {
+            return killed.getName().getString();
+        }
+        return simulated ? eventName : "";
+    }
+
+    private void applySimulation(LocalPlayer p) {
+        if (simMove) {
+            speed = 6.0;
+        }
+        int m = simMask;
+        simMask = 0;
+        if (m == 0) {
+            return;
+        }
+        simulated = true;
+        if ((m & (SIM_HIT | SIM_KILL)) != 0) {
+            hitThisTick = true;
+            lastDealt = 7.5f;
+            targetWasFalling = true;
+        }
+        if ((m & SIM_KILL) != 0) {
+            killThisTick = true;
+            killMulti = simMulti;
+        }
+        if ((m & SIM_DAMAGE) != 0) {
+            damageTaken = 4f;
+            damageSource = p.position().subtract(p.getLookAngle().multiply(3, 0, 3));
+        }
+        jumped |= (m & SIM_JUMP) != 0;
+        landed |= (m & SIM_LAND) != 0;
+        enteredWater |= (m & SIM_SPLASH) != 0;
+        leveledUp |= (m & SIM_LEVEL) != 0;
+        respawned |= (m & SIM_RESPAWN) != 0;
+    }
+
     public int cpsLeft() {
         return leftClicks.size();
     }
@@ -69,6 +146,7 @@ public final class PlayerState {
     }
 
     public void update(Minecraft mc) {
+        simulated = false;
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) {
             tick = 0;
@@ -133,6 +211,7 @@ public final class PlayerState {
         }
 
         updateTarget(mc, p);
+        applySimulation(p);
     }
 
     private void updateTarget(Minecraft mc, LocalPlayer p) {

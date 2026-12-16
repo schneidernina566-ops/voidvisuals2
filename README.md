@@ -157,6 +157,9 @@ Alles ist clientseitig und ändert keine Spielwerte. Es gibt kein ESP, kein X-Ra
 Die Mixins (`SoundManagerMixin`, `ParticleEngineMixin`, `ScreenEffectRendererMixin`, `GuiOverlayMixin`, `ClientPacketListenerMixin`) haben `require = 0`
 und sind gegen die echten Namen aufgelöst (Refmap geprüft). Zusammen mit Sodium ungeprüft.
 
+## Vorschau im Spiel
+Jedes Modul hat in der Modul-Liste einen Knopf "Test" und in seinen Einstellungen "Vorschau im Spiel". Das Menü schließt sich für ca. 7 Sekunden, das Modul wird bei Bedarf kurz eingeschaltet und mit simulierten Treffern, Kills, Schaden oder Bewegung vorgeführt. Danach ist alles wieder wie vorher. Simulierte Ereignisse zählen nicht in die Statistik und gehen nicht an den Server.
+
 ## Noch nicht gebaut (Vorgabe vom Spec)
 
 Eigener Himmel (Sterne, Aurora, schwarzes Loch ...), Block-Umrandung, Verzauberungs-Glanz in Farbe oder Regenbogen, Item-Markierungen,

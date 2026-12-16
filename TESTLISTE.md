@@ -132,3 +132,14 @@ Stand: 46 ✅, 13 ◐, 41 ❌ von 100, plus Features 101-104.
 - [ ] Auren Void, Glut, Frost, Nebel
 - [ ] Eigener Umhang: Generator-Muster, PNG aus config/voidvisuals/capes/, Umhang weg bei Chestplate?
 
+
+## Vorschau im Spiel (neu, im Spiel ungeprüft)
+- [ ] Modul-Liste: Knopf "Test" neben "Optionen" startet die Vorschau, Menü schließt sich, Hinweisleiste unten mit Fortschritt.
+- [ ] Einstellungen eines Moduls: Knopf "Vorschau im Spiel" startet dieselbe Vorschau.
+- [ ] Nach 7 Sekunden oder mit Esc öffnet sich das Menü wieder; ein vorher ausgeschaltetes Modul ist wieder aus.
+- [ ] Kill-Effekte: drei simulierte Kills (1, 2, 3 in Folge) 4 Blöcke vor dir; Kill-Statistik zählt nicht mit.
+- [ ] Treffer-Module (Damage-Zahlen, Combo, Treffer-Partikel, Hit-Sounds): simulierte Treffer.
+- [ ] Schaden-Module (Flash, Richtung): simulierter Schaden von hinten.
+- [ ] Cosmetics/Aura/Cape: Kamera wechselt in 3. Person und danach zurück.
+- [ ] Texturen-Mixer, Auto-Update und Menü-Look: Hinweis "Keine Vorschau".
+- [ ] Ohne Welt (Hauptmenü): Hinweis "Die Vorschau geht nur in einer Welt".

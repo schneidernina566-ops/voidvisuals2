@@ -148,11 +148,15 @@ public final class ConfigScreen extends VScreen {
             Feature f = shown.get(fi);
             int y = listTop + i * ROW_STEP;
             String name = f.hasFailed() ? "Fehler: " + f.getName() : f.getName();
-            addRenderableWidget(VButton.toggle(listLeft, y, listW - 74, ROW_H, name, f.isEnabled() && !f.hasFailed(), b -> {
+            addRenderableWidget(VButton.toggle(listLeft, y, listW - 108, ROW_H, name, f.isEnabled() && !f.hasFailed(), b -> {
                 f.setEnabled(!f.isEnabled());
                 Ui.toast(f.getName() + (f.isEnabled() ? " eingeschaltet" : " ausgeschaltet"), f.isEnabled() ? Ui.OK : Ui.MUTED);
                 rebuildWidgets();
             }).intro(i + 8));
+            if (dev.voidvisuals.fx.PreviewRunner.canPreview(f)) {
+                addRenderableWidget(VButton.normal(listLeft + listW - 104, y, 32, ROW_H, "Test", b ->
+                        dev.voidvisuals.fx.PreviewRunner.start(f, this)).intro(i + 8));
+            }
             addRenderableWidget(VButton.normal(listLeft + listW - 70, y, 70, ROW_H, "Optionen", b ->
                     Minecraft.getInstance().setScreen(new FeatureSettingsScreen(this, f))).intro(i + 8));
         }

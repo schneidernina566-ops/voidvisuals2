@@ -68,8 +68,8 @@ public final class KillEffectsPlus extends Feature {
             spawn(mc, at, "Vorschau");
         }
         PlayerState s = PlayerState.I;
-        if (s.killThisTick && s.killed != null && (mobs.get() || s.killed instanceof Player)) {
-            spawn(mc, s.killed.position(), s.killed.getName().getString());
+        if (s.killThisTick && s.killPos() != null && (mobs.get() || s.killed == null || s.killed instanceof Player)) {
+            spawn(mc, s.killPos(), s.killName());
         }
         for (Iterator<Active> it = active.iterator(); it.hasNext(); ) {
             Active a = it.next();

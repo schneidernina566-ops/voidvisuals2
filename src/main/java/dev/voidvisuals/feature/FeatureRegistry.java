@@ -55,6 +55,11 @@ public final class FeatureRegistry {
 
     private void tick(Minecraft client) {
         try {
+            dev.voidvisuals.fx.PreviewRunner.tick(client);
+        } catch (Throwable t) {
+            VoidVisualsClient.LOGGER.error("Vorschau fehlgeschlagen", t);
+        }
+        try {
             dev.voidvisuals.fx.PlayerState.I.update(client);
         } catch (Throwable t) {
             VoidVisualsClient.LOGGER.error("PlayerState-Update fehlgeschlagen", t);
@@ -82,6 +87,11 @@ public final class FeatureRegistry {
             } catch (Throwable t) {
                 feature.fail("onRender", t);
             }
+        }
+        try {
+            dev.voidvisuals.fx.PreviewRunner.render(context);
+        } catch (Throwable t) {
+            VoidVisualsClient.LOGGER.error("Vorschau-Anzeige fehlgeschlagen", t);
         }
     }
 

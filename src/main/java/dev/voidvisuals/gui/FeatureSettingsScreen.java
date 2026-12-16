@@ -55,7 +55,7 @@ public final class FeatureSettingsScreen extends VScreen {
         y += 22;
 
         for (Setting<?> s : feature.getSettings()) {
-            if (y > height - 50) {
+            if (y > height - 74) {
                 break;
             }
             if (s instanceof BoolSetting b) {
@@ -95,6 +95,13 @@ public final class FeatureSettingsScreen extends VScreen {
         }
         cardBottom = y + 4;
 
+        boolean canPreview = dev.voidvisuals.fx.PreviewRunner.canPreview(feature);
+        addRenderableWidget(VButton.normal(left, height - 48, rowW, 18,
+                canPreview ? "Vorschau im Spiel" : "Keine Vorschau für dieses Modul", b -> {
+            if (canPreview) {
+                dev.voidvisuals.fx.PreviewRunner.start(feature, this);
+            }
+        }).intro(idx));
         addRenderableWidget(VButton.normal(left, height - 26, rowW / 2 - 2, 16, "Zurücksetzen", b -> {
             feature.resetSettings();
             Ui.toast("Einstellungen zurückgesetzt");
@@ -114,7 +121,7 @@ public final class FeatureSettingsScreen extends VScreen {
         Draw.text(g, clip(feature.getDescription(), rowW), left, 26, Ui.MUTED);
         Draw.text(g, feature.getCategory().getDisplayName(), left, 36 - 1, Ui.accentSoft());
         if (feature.hasFailed()) {
-            Draw.text(g, clip("Fehler: " + feature.getFailureReason(), rowW), left, height - 40, Ui.BAD);
+            Draw.text(g, clip("Fehler: " + feature.getFailureReason(), rowW - 90), left + 90, 35, Ui.BAD);
         }
         super.render(g, mouseX, mouseY, delta);
         for (Swatch s : swatches) {

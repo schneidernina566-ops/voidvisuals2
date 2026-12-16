@@ -107,19 +107,20 @@ public final class ParticleFeature extends Feature {
                 }
             }
             case HIT -> {
-                if (s.hitThisTick && s.hitEntity != null) {
-                    burst(mc, s.hitEntity.position().add(0, s.hitEntity.getBbHeight() * 0.6, 0), n, 0.05);
+                Vec3 hp = s.hitThisTick ? s.hitPoint(0.6) : null;
+                if (hp != null) {
+                    burst(mc, hp, n, 0.05);
                 }
             }
             case CRIT_HIT -> {
-                if (s.hitThisTick && s.targetWasFalling && s.hitEntity != null) {
-                    burst(mc, s.hitEntity.position().add(0, s.hitEntity.getBbHeight() * 0.7, 0), n * 2, 0.1);
+                Vec3 cp = s.hitThisTick && s.targetWasFalling ? s.hitPoint(0.7) : null;
+                if (cp != null) {
+                    burst(mc, cp, n * 2, 0.1);
                 }
             }
             case KILL -> {
                 if (s.killThisTick) {
-                    LivingEntity last = s.killed;
-                    Vec3 at = last != null ? last.position() : p.position().add(p.getLookAngle().scale(2));
+                    Vec3 at = s.killPos() != null ? s.killPos() : p.position().add(p.getLookAngle().scale(2));
                     burst(mc, at.add(0, 0.8, 0), n * 3, 0.12);
                 }
             }

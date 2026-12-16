@@ -82,7 +82,7 @@ public final class KillEffects {
         @Override
         protected void onTick(Minecraft mc) {
             PlayerState s = PlayerState.I;
-            if (!s.killThisTick || s.killed == null) {
+            if (!s.killThisTick || s.killPos() == null) {
                 return;
             }
             int n = (int) amount.get().floatValue();
@@ -91,7 +91,7 @@ public final class KillEffects {
             }
             String st = style.selected();
             Shape sh = Shape.values()[pattern.get()];
-            shape(mc, s.killed.position(), sh, n, () -> killParticle(st));
+            shape(mc, s.killPos(), sh, n, () -> killParticle(st));
         }
     }
 
@@ -112,9 +112,9 @@ public final class KillEffects {
         @Override
         protected void onTick(Minecraft mc) {
             PlayerState s = PlayerState.I;
-            if (s.killThisTick && s.killed != null) {
+            if (s.killThisTick && s.killPos() != null) {
                 title = KillStreak.title(s.killMulti);
-                victim = s.killed.getName().getString();
+                victim = s.killName();
                 born = System.currentTimeMillis();
             }
         }

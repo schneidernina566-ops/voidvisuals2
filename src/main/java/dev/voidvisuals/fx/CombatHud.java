@@ -128,6 +128,9 @@ public final class CombatHud {
             if (p.isCreative() || p.isSpectator()) {
                 now = false;
             }
+            if (PreviewRunner.isPreviewing(this)) {
+                now = true;
+            }
             if (now && !missing && beep.get()) {
                 beepsLeft = 2;
                 beepDelay = 0;
@@ -169,6 +172,16 @@ public final class CombatHud {
         public ArmorBreakAlert() {
             super("armor_alert", "Rüstungs-Alarm", "Warnt, wenn ein Rüstungsteil unter die Haltbarkeits-Schwelle fällt",
                     Category.HUD);
+        }
+
+        /** Zeigt die Warnung einmal zur Vorschau. */
+        public void demo() {
+            text = "Helm fast kaputt: 8 %";
+            born = System.currentTimeMillis();
+            if (sound.get()) {
+                Minecraft.getInstance().getSoundManager().play(
+                        SimpleSoundInstance.forUI(SoundEvents.ITEM_BREAK.value(), 0.8f, 0.7f));
+            }
         }
 
         @Override
@@ -341,7 +354,8 @@ public final class CombatHud {
                 last = t;
                 seen = now;
             }
-            boolean editing = Minecraft.getInstance().screen instanceof dev.voidvisuals.hud.HudEditorScreen;
+            boolean editing = Minecraft.getInstance().screen instanceof dev.voidvisuals.hud.HudEditorScreen
+                    || PreviewRunner.isPreviewing(this);
             if (!editing && (last == null || now - seen > 2500 || !last.isAlive())) {
                 // Platz behalten, damit der HUD-Editor das Element greifen kann.
                 w = 110;
@@ -423,7 +437,7 @@ public final class CombatHud {
                 return;
             }
             PlayerState s = PlayerState.I;
-            if (s.killThisTick) {
+            if (s.killThisTick && !s.simulated) {
                 stats().onKill(s.kills.streak());
                 dirty = true;
             }
