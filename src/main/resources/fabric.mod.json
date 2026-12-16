@@ -6,7 +6,14 @@
   "description": "Client-seitige Kosmetik-Mod: Texture-Mixer, HUD, Partikel, Kamera und Post-Processing.",
   "authors": ["VoidVisuals"],
   "license": "MIT",
+  "icon": "assets/voidvisuals/icon.png",
   "environment": "client",
+  "mixins": [
+    {
+      "config": "voidvisuals.mixins.json",
+      "environment": "client"
+    }
+  ],
   "entrypoints": {
     "client": ["dev.voidvisuals.VoidVisualsClient"]
   },

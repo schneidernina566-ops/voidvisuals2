@@ -14,11 +14,19 @@ repositories {
     // Weitere Repos (z. B. Mod Menu) werden in der Phase eingetragen, die sie braucht.
 }
 
+loom {
+    mixin {
+        useLegacyMixinAp = true
+        defaultRefmapName = "voidvisuals-refmap.json"
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
 
     testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.11.4"

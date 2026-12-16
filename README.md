@@ -82,3 +82,11 @@ in der Mitte die Vorschau und ein Raster mit allen Packs, die das gewaehlte Asse
 Klick waehlt ein Pack, **Anwenden** schreibt die Auswahl als Override ins Mix-Pack und laedt die Ressourcen neu. "Verwerfen" nimmt die Auswahl zurueck.
 Das Mausrad scrollt die Kategorien bzw. das Raster. Die Ebenen-Ansicht (Deckkraft, Blend-Modi, Farben) bleibt ueber "Ebenen (erweitert)" erreichbar.
 Packs kommen aus dem Ordner `resourcepacks`. Nur kompiliert, im Spiel nicht angesehen. Die Kategorisierung und die Mischlogik sind in Unit-Tests abgedeckt.
+
+## Stern am Nametag (Logo)
+
+Das VoidVisuals-Logo (Stern, Bitmap-Schrift `assets/voidvisuals/font/logo.json`) steht vor dem Nametag. Bei dir selbst immer (auch dein eigener Name in der 3. Person),
+bei anderen nur, wenn die Mod-Erkennung sie als VoidVisuals-Nutzer kennt. **Dafuer muss ein Backend laufen** (`backend/`, Node 22, README dort) und bei allen
+Nutzern unter "Mod-Nutzer & Nametag" die Backend-URL eingetragen sein. Ohne Backend gibt es in Minecraft keinen Weg, dass sich Mod-Nutzer gegenseitig erkennen.
+Das Zeichnen laeuft ueber einen Mixin (`AvatarRendererMixin`, `require = 0`). Die Mixin-Ziele sind ueber die Refmap gegen die echten Intermediary-Namen aufgeloest
+(build.gradle: `loom.mixin.useLegacyMixinAp = true`). Im Spiel noch nicht gesehen.

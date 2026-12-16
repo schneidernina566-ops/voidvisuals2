@@ -52,6 +52,7 @@ public final class ModUsersFeature extends HudWidget {
 
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
     private final Map<String, Remote> nearby = new ConcurrentHashMap<>();
+    private static volatile ModUsersFeature instance;
     private volatile String token;
     private volatile boolean connecting;
     private volatile String status = "";
@@ -60,6 +61,13 @@ public final class ModUsersFeature extends HudWidget {
     public ModUsersFeature() {
         super("mod_users", "Mod-Nutzer & Nametag", "Regenbogen-Nametag und Anzeige anderer VoidVisuals-Nutzer (opt-in, Backend noetig)",
                 Category.ITEMS, 0.8f, 0.3f);
+        instance = this;
+    }
+
+    /** True, wenn das Backend diesen Spieler als VoidVisuals-Nutzer in der Naehe kennt. */
+    public static boolean isModUser(UUID uuid) {
+        ModUsersFeature f = instance;
+        return f != null && f.isEnabled() && uuid != null && f.nearby.containsKey(backendUuid(uuid));
     }
 
     private String base() {
@@ -200,7 +208,7 @@ public final class ModUsersFeature extends HudWidget {
             for (JsonElement e : arr) {
                 JsonObject u = e.getAsJsonObject();
                 JsonObject st = u.getAsJsonObject("style");
-                nearby.put(u.get("uuid").getAsString(), new Remote(u.get("uuid").getAsString(), u.get("name").getAsString(),
+                nearby.put(u.get("uuid").getAsString().replace("-", "").toLowerCase(java.util.Locale.ROOT), new Remote(u.get("uuid").getAsString(), u.get("name").getAsString(),
                         st.get("nametag").getAsString(), st.get("badge").getAsString(), parseColor(st.get("color").getAsString())));
             }
         });
@@ -287,6 +295,6 @@ public final class ModUsersFeature extends HudWidget {
 
     /** Nur fuer Tests und Diagnose: eigene UUID im Backend-Format. */
     public static String backendUuid(UUID uuid) {
-        return uuid.toString().replace("-", "");
+        return uuid.toString().replace("-", "").toLowerCase(java.util.Locale.ROOT);
     }
 }

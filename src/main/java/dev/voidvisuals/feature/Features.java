@@ -8,6 +8,7 @@ import dev.voidvisuals.hud.HudTextWidget;
 import dev.voidvisuals.hud.HudWidgets;
 import dev.voidvisuals.mixer.MixerFeature;
 import dev.voidvisuals.net.ModUsersFeature;
+import dev.voidvisuals.net.NameBadgeFeature;
 import dev.voidvisuals.update.AutoUpdateFeature;
 import net.minecraft.client.player.LocalPlayer;
 
@@ -104,6 +105,7 @@ public final class Features {
 
         // ---- Auto-Update ----
         r.register(new AutoUpdateFeature());
+        r.register(new NameBadgeFeature());
 
         // ---- Menues und UI (89) ----
         crosshair = new CrosshairFeature();
