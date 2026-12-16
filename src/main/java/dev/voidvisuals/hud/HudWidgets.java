@@ -260,7 +260,7 @@ public final class HudWidgets {
     // ---- 27: XP-Leiste ----
     public static final class XpBar extends HudWidget {
         public XpBar() {
-            super("xp_bar", "XP-Leiste", "Eigene Erfahrungsleiste", Category.HUD, 0.35f, 0.9f);
+            super("xp_bar", "XP-Leiste", "Eigene Erfahrungsleiste", Category.HUD, 0.35f, 0.79f);
         }
 
         @Override
@@ -284,7 +284,7 @@ public final class HudWidgets {
 
         public OwnNameTag() {
             super("own_nametag", "Eigener Nametag (HUD)", "Dein Name als Regenbogen-Tag im HUD",
-                    Category.ITEMS, 0.45f, 0.95f);
+                    Category.ITEMS, 0.45f, 0.73f);
         }
 
         @Override
