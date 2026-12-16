@@ -143,3 +143,16 @@ Stand: 46 ✅, 13 ◐, 41 ❌ von 100, plus Features 101-104.
 - [ ] Cosmetics/Aura/Cape: Kamera wechselt in 3. Person und danach zurück.
 - [ ] Texturen-Mixer, Auto-Update und Menü-Look: Hinweis "Keine Vorschau".
 - [ ] Ohne Welt (Hauptmenü): Hinweis "Die Vorschau geht nur in einer Welt".
+
+## HUD-Design "Void-Glas" (neu, im Spiel ungeprüft)
+- [ ] Alle HUD-Elemente haben abgerundete Glas-Karten mit Akzentlinie oben; Farben folgen dem gewählten Theme-Preset.
+- [ ] Leben & Hunger: Leiste fällt schnell, blasse Nachzieh-Anzeige folgt langsam; unter 30 % Leben pulsiert die Leiste; Absorption als gelbe Linie, Sättigung als helle Linie.
+- [ ] Rüstung: Haltbarkeitsbalken grün/gelb/rot mit Prozent, leere Slots als schwacher Rahmen, unter 15 % blinkt der Balken.
+- [ ] Effekt-Panel: Farbpunkt, Name mit römischer Stufe, Restzeit, Fortschrittslinie; unter 10 s blinkt die Zeit rot.
+- [ ] Keystrokes: Tasten leuchten weich auf und aus, Leertaste als Strich, L/R mit CPS.
+- [ ] Hotbar-Hervorhebung gleitet beim Slot-Wechsel; Kompass blendet zum Rand aus; XP-Leiste mit Stern und Level.
+- [ ] FPS und Ping: Symbol färbt sich grün/gelb/rot; Ping-Balken leuchten je nach Qualität.
+- [ ] Gegner-HUD mit Rüstungswert, Herz und Nachzieh-Leiste; Kill-Tracker mit K/D-Farbe und drei Kennzahlen.
+- [ ] PvP-HUD: leere Vorräte abgedunkelt; Totem-Zähler mit Totem-Symbol; NO TOTEM und Rüstungs-Alarm als Karten.
+- [ ] Combo-Zähler als Karte mit Restzeit-Balken, Kill-Banner mit Schein und Opfer-Karte, HUD-Editor mit Raster.
+- [ ] Alles liest sich bei GUI-Skalierung 2, 3 und 4 sauber, nichts überlappt.

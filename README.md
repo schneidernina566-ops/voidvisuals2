@@ -157,6 +157,9 @@ Alles ist clientseitig und ändert keine Spielwerte. Es gibt kein ESP, kein X-Ra
 Die Mixins (`SoundManagerMixin`, `ParticleEngineMixin`, `ScreenEffectRendererMixin`, `GuiOverlayMixin`, `ClientPacketListenerMixin`) haben `require = 0`
 und sind gegen die echten Namen aufgelöst (Refmap geprüft). Zusammen mit Sodium ungeprüft.
 
+## HUD-Design "Void-Glas"
+Alle HUD-Elemente teilen sich einen Stil (`HudStyle`): abgerundete Glas-Karten mit weichem Schatten und Akzentlinie, Leisten mit Nachzieh-Anzeige, kleine Pixel-Symbole und weiche Animationen. Statusfarben zeigen Zustände (FPS, Ping, Haltbarkeit, K/D). Die Farben folgen dem Theme-Preset.
+
 ## Vorschau im Spiel
 Jedes Modul hat in der Modul-Liste einen Knopf "Test" und in seinen Einstellungen "Vorschau im Spiel". Das Menü schließt sich für ca. 7 Sekunden, das Modul wird bei Bedarf kurz eingeschaltet und mit simulierten Treffern, Kills, Schaden oder Bewegung vorgeführt. Danach ist alles wieder wie vorher. Simulierte Ereignisse zählen nicht in die Statistik und gehen nicht an den Server.
 

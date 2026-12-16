@@ -135,6 +135,12 @@ public final class KillEffects {
             int cx = g.guiWidth() / 2;
             int y = (int) (g.guiHeight() * 0.2f);
 
+            int tone = rainbow.get() ? Theme.rainbow(Draw.seconds() * 0.8f, 0.8f) : color.get();
+            // Schein hinter dem Titel und eine Linie, die aufgeht
+            dev.voidvisuals.gui.Ui.halo(g, cx, y + 4 * scale, 18f * scale, tone, 0.22f * alpha);
+            int line = (int) (w * scale * 0.9f * dev.voidvisuals.gui.Ui.outCubic(age / 0.3f));
+            int ly = y + (int) (10 * scale) + 1;
+            g.fillGradient(cx - line / 2, ly, cx + line / 2, ly + 1, Draw.alpha(tone, alpha), Draw.alpha(tone, alpha * 0.4f));
             g.pose().pushMatrix();
             g.pose().translate(cx, y);
             g.pose().scale(scale, scale);
@@ -152,8 +158,15 @@ public final class KillEffects {
             }
             g.pose().popMatrix();
 
-            String sub = "» " + victim;
-            Draw.text(g, sub, cx - Draw.width(sub) / 2, y + (int) (10 * scale) + 4, Draw.alpha(0xFFFFFFFF, alpha * 0.9f));
+            if (!victim.isEmpty()) {
+                int sw = Draw.width(victim) + dev.voidvisuals.hud.HudStyle.Icon.SWORD.width() + 20;
+                int sy = y + (int) (10 * scale) + 6;
+                dev.voidvisuals.hud.HudStyle.card(g, cx - sw / 2, sy, sw, 16, tone, alpha);
+                dev.voidvisuals.hud.HudStyle.icon(g, dev.voidvisuals.hud.HudStyle.Icon.SWORD, cx - sw / 2 + 7, sy + 4,
+                        Draw.alpha(tone, alpha));
+                Draw.text(g, victim, cx - sw / 2 + 7 + dev.voidvisuals.hud.HudStyle.Icon.SWORD.width() + 5, sy + 4,
+                        Draw.alpha(0xFFFFFFFF, alpha));
+            }
         }
     }
 

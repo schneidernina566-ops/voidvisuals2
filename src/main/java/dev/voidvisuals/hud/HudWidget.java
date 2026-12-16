@@ -18,6 +18,21 @@ public abstract class HudWidget extends Feature {
     /** Letzte gezeichnete Groesse, damit der Editor eine Box darum legen kann. */
     protected int w = 60;
     protected int h = 12;
+    private long lastNanos = System.nanoTime();
+
+    /** Sekunden seit dem letzten Zeichnen dieses Elements (hoechstens 0,1), fuer weiche Animationen. */
+    protected final float dt() {
+        long now = System.nanoTime();
+        float d = Math.min(0.1f, (now - lastNanos) / 1_000_000_000f);
+        lastNanos = now;
+        return d;
+    }
+
+    /** true im HUD-Editor und in der Vorschau: dann zeigen leere Elemente Beispieldaten. */
+    protected final boolean demo() {
+        return net.minecraft.client.Minecraft.getInstance().screen instanceof HudEditorScreen
+                || dev.voidvisuals.fx.PreviewRunner.isPreviewing(this);
+    }
 
     protected HudWidget(String id, String name, String description, Category category, float x, float y) {
         super(id, name, description, category);

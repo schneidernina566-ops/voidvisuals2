@@ -8,6 +8,7 @@ import dev.voidvisuals.feature.Category;
 import dev.voidvisuals.feature.ChoiceSetting;
 import dev.voidvisuals.feature.Feature;
 import dev.voidvisuals.feature.FloatSetting;
+import dev.voidvisuals.hud.HudStyle;
 import dev.voidvisuals.hud.HudWidget;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
@@ -88,15 +89,22 @@ public final class CombatHud {
                 return;
             }
             boolean vertical = layout.get() == 0;
-            w = vertical ? 40 : GROUPS.length * 38 + 4;
-            h = vertical ? GROUPS.length * 18 + 4 : 24;
-            Draw.panel(g, x, y, w, h);
+            w = vertical ? 50 : GROUPS.length * 42 + 6;
+            h = vertical ? GROUPS.length * 19 + 6 : 26;
+            HudStyle.card(g, x, y, w, h);
             for (int i = 0; i < GROUPS.length; i++) {
                 int n = count(p, GROUPS[i]);
-                int ix = vertical ? x + 4 : x + 4 + i * 38;
-                int iy = vertical ? y + 2 + i * 18 : y + 4;
+                int ix = vertical ? x + 5 : x + 5 + i * 42;
+                int iy = vertical ? y + 4 + i * 19 : y + 5;
                 g.renderItem(icons[i], ix, iy);
-                Draw.text(g, String.valueOf(n), ix + 20, iy + 4, colorFor(n));
+                if (n <= 0) {
+                    // Leere Vorraete werden abgedunkelt, die Zahl blinkt leicht rot.
+                    g.fill(ix, iy, ix + 16, iy + 16, 0x99000000);
+                }
+                String c = String.valueOf(n);
+                int col = n <= 0 ? Draw.alpha(colorFor(n), HudStyle.pulse(6f)) : colorFor(n);
+                int cx = vertical ? x + w - 5 - Draw.width(c) : ix + 19;
+                Draw.text(g, c, cx, iy + 4, col);
             }
         }
     }
@@ -148,13 +156,26 @@ public final class CombatHud {
             if (!missing) {
                 return;
             }
-            float blink = 0.55f + 0.45f * (float) Math.sin(Draw.seconds() * 7.0);
+            float blink = HudStyle.pulse(7f);
             String s = "NO TOTEM";
-            float scale = 2f;
+            float scale = 1.8f;
+            int tw = (int) (Draw.width(s) * scale);
+            int iconW = HudStyle.Icon.WARN.width() * 2;
+            int w = tw + iconW + 34;
+            int h = 28;
+            int x = g.guiWidth() / 2 - w / 2;
+            int y = (int) (g.guiHeight() * 0.62f);
+            dev.voidvisuals.gui.Ui.halo(g, g.guiWidth() / 2f, y + h / 2f, 70f, 0xFFFF3030, 0.18f * blink);
+            HudStyle.card(g, x, y, w, h, 0xFFFF4545, 1f);
             g.pose().pushMatrix();
-            g.pose().translate(g.guiWidth() / 2f - Draw.width(s) * scale / 2f, g.guiHeight() * 0.62f);
+            g.pose().translate(x + 12, y + 8);
+            g.pose().scale(2f, 2f);
+            HudStyle.icon(g, HudStyle.Icon.WARN, 0, 0, Draw.alpha(0xFFFFB74D, 0.6f + 0.4f * blink));
+            g.pose().popMatrix();
+            g.pose().pushMatrix();
+            g.pose().translate(x + 12 + iconW + 10, y + 8);
             g.pose().scale(scale, scale);
-            Draw.text(g, s, 0, 0, Draw.alpha(0xFFFF4545, blink));
+            Draw.text(g, s, 0, 0, Draw.alpha(0xFFFF6A6A, 0.65f + 0.35f * blink));
             g.pose().popMatrix();
         }
     }
@@ -218,12 +239,19 @@ public final class CombatHud {
             if (text.isEmpty() || age > 3.5f) {
                 return;
             }
-            float a = age > 2.8f ? 1f - (age - 2.8f) / 0.7f : 1f;
-            int w = Draw.width(text);
+            float out = age > 2.8f ? 1f - (age - 2.8f) / 0.7f : 1f;
+            float in = dev.voidvisuals.gui.Ui.outBack(age / 0.3f);
+            int tw = Draw.width(text);
+            int w = tw + HudStyle.Icon.SHIELD.width() + 26;
+            int h = 20;
             int x = g.guiWidth() / 2 - w / 2;
-            int y = (int) (g.guiHeight() * 0.55f);
-            Draw.panel(g, x - 6, y - 4, w + 12, 16);
-            Draw.text(g, text, x, y, Draw.alpha(0xFFFFB74D, a));
+            int y = (int) (g.guiHeight() * 0.55f) + (int) ((1f - in) * 12);
+            HudStyle.card(g, x, y, w, h, 0xFFFFB74D, out);
+            HudStyle.icon(g, HudStyle.Icon.SHIELD, x + 8, y + 6, Draw.alpha(0xFFFFB74D, out));
+            Draw.text(g, text, x + 8 + HudStyle.Icon.SHIELD.width() + 6, y + 6, Draw.alpha(0xFFFFFFFF, out));
+            // Restzeit als schmale Linie am unteren Rand
+            g.fill(x + 6, y + h - 3, x + 6 + (int) ((w - 12) * Math.max(0f, 1f - age / 3.5f)), y + h - 2,
+                    Draw.alpha(0xFFFFB74D, out));
         }
     }
 
@@ -309,19 +337,29 @@ public final class CombatHud {
                 return;
             }
             int rows = 0;
-            int width = Draw.width("Totem-Pops: " + TotemPops.total) + 8;
+            int width = 60;
             for (var en : TotemPops.COUNTS.entrySet()) {
                 if (onlySelf.get() && !en.getKey().equals(mc.player.getUUID())) {
                     continue;
                 }
-                width = Math.max(width, Draw.width(TotemPops.NAMES.getOrDefault(en.getKey(), "?") + ": " + en.getValue()) + 8);
+                width = Math.max(width, Draw.width(TotemPops.NAMES.getOrDefault(en.getKey(), "?") + "   " + en.getValue()) + 14);
                 rows++;
             }
             rows = Math.min(rows, 5);
+            boolean fake = rows == 0 && TotemPops.total == 0 && (mc.screen instanceof dev.voidvisuals.hud.HudEditorScreen
+                    || PreviewRunner.isPreviewing(this));
+            width = Math.max(width, 100);
             w = width;
-            h = 14 + rows * 11;
-            Draw.panel(g, x, y, w, h);
-            Draw.text(g, "Totem-Pops: " + TotemPops.total, x + 4, y + 3, color.get());
+            h = 22 + Math.max(rows, fake ? 2 : 0) * 11 + (rows > 0 || fake ? 2 : 0);
+            HudStyle.card(g, x, y, w, h);
+            g.renderItem(new ItemStack(Items.TOTEM_OF_UNDYING), x + 3, y + 3);
+            Draw.text(g, "Pops", x + 22, y + 7, 0xFFB9ADD1);
+            String tot = String.valueOf(fake ? 5 : TotemPops.total);
+            Draw.text(g, tot, x + w - 6 - Draw.width(tot), y + 7, color.get());
+            if (fake) {
+                Draw.text(g, "Gegner: 3", x + 6, y + 22, 0xFFB9ADD1);
+                Draw.text(g, "Du: 2", x + 6, y + 33, 0xFFB9ADD1);
+            }
             int shown = 0;
             for (var en : TotemPops.COUNTS.entrySet()) {
                 if (shown >= rows) {
@@ -330,8 +368,10 @@ public final class CombatHud {
                 if (onlySelf.get() && !en.getKey().equals(mc.player.getUUID())) {
                     continue;
                 }
-                String line = TotemPops.NAMES.getOrDefault(en.getKey(), "?") + ": " + en.getValue();
-                Draw.text(g, line, x + 4, y + 14 + shown * 11, 0xFFB9ADD1);
+                String nm = TotemPops.NAMES.getOrDefault(en.getKey(), "?");
+                String cnt = String.valueOf(en.getValue());
+                Draw.text(g, nm, x + 6, y + 22 + shown * 11, 0xFFB9ADD1);
+                Draw.text(g, cnt, x + w - 6 - Draw.width(cnt), y + 22 + shown * 11, 0xFFFFFFFF);
                 shown++;
             }
         }
@@ -341,6 +381,9 @@ public final class CombatHud {
     public static final class EnemyHud extends HudWidget {
         private LivingEntity last;
         private long seen;
+        private float shown = -1f;
+        private float trail;
+        private net.minecraft.world.entity.Entity tracked;
 
         public EnemyHud() {
             super("enemy_hud", "Gegner-HUD", "Name und Leben des Ziels, das du anschaust", Category.HUD, 0.38f, 0.08f);
@@ -358,22 +401,45 @@ public final class CombatHud {
                     || PreviewRunner.isPreviewing(this);
             if (!editing && (last == null || now - seen > 2500 || !last.isAlive())) {
                 // Platz behalten, damit der HUD-Editor das Element greifen kann.
-                w = 110;
-                h = 30;
+                w = 130;
+                h = 36;
                 return;
             }
-            String name = editing && last == null ? "Gegner" : last.getName().getString();
-            float hp = editing && last == null ? 14f : Math.max(0f, last.getHealth());
-            float max = editing && last == null ? 20f : Math.max(1f, last.getMaxHealth());
-            String hpText = String.format("%.1f / %.0f", hp, max);
-            w = Math.max(110, Draw.width(name) + 12);
-            h = 30;
-            Draw.panel(g, x, y, w, h);
-            Draw.text(g, name, x + 5, y + 4, color.get());
-            Draw.text(g, hpText, x + w - Draw.width(hpText) - 5, y + 4, 0xFFB9ADD1);
+            boolean fake = editing && last == null;
+            String name = fake ? "Gegner" : last.getName().getString();
+            float hp = fake ? 14f : Math.max(0f, last.getHealth());
+            float max = fake ? 20f : Math.max(1f, last.getMaxHealth());
+            int armor = fake ? 12 : last.getArmorValue();
+            if (tracked != last) {
+                tracked = last;
+                shown = -1f;
+            }
+            float dt = dt();
+            if (shown < 0f) {
+                shown = hp;
+                trail = hp;
+            }
+            shown = HudStyle.approach(shown, hp, shown > hp ? 16f : 7f, dt);
+            trail = shown > trail ? shown : HudStyle.approach(trail, shown, 1.8f, dt);
+            String hpText = String.format("%.1f", hp);
+            String armorText = String.valueOf(armor);
+            w = Math.max(130, Draw.width(name) + 12 + (armor > 0 ? Draw.width(armorText) + 16 : 0));
+            h = 36;
             float f = Math.min(1f, hp / max);
-            int from = f > 0.5f ? 0xFF66BB6A : f > 0.25f ? 0xFFFFCA28 : 0xFFEF5350;
-            Draw.bar(g, x + 5, y + 18, w - 10, 6, f, from, from);
+            int tone = HudStyle.ramp(f);
+            HudStyle.card(g, x, y, w, h, tone, 1f);
+            Draw.text(g, name, x + 6, y + 5, color.get());
+            if (armor > 0) {
+                int ax = x + w - 6 - Draw.width(armorText);
+                Draw.text(g, armorText, ax, y + 5, 0xFFB9ADD1);
+                HudStyle.icon(g, HudStyle.Icon.SHIELD, ax - HudStyle.Icon.SHIELD.width() - 3, y + 6, 0xFF9CC4FF);
+            }
+            HudStyle.icon(g, HudStyle.Icon.HEART, x + 6, y + 21, tone);
+            int barX = x + 17;
+            int barW = w - 17 - Draw.width(hpText) - 12;
+            HudStyle.meter(g, barX, y + 21, barW, 6, shown / max, trail / max,
+                    dev.voidvisuals.gui.Ui.mix(tone, 0xFFFFFFFF, 0.3f), tone, f < 0.25f ? 0.65f + 0.35f * HudStyle.pulse(8f) : 1f);
+            Draw.text(g, hpText, x + w - 6 - Draw.width(hpText), y + 20, 0xFFFFFFFF);
         }
     }
 
@@ -453,6 +519,13 @@ public final class CombatHud {
             }
         }
 
+        private static int stat(GuiGraphics g, int x, int y, HudStyle.Icon icon, String value, int valueColor, int iconColor) {
+            HudStyle.icon(g, icon, x, y - 1, iconColor);
+            int tx = x + icon.width() + 4;
+            Draw.text(g, value, tx, y - 2, valueColor);
+            return tx + Draw.width(value);
+        }
+
         @Override
         protected void draw(GuiGraphics g, int x, int y, float td) {
             KillStats s = stats();
@@ -460,20 +533,25 @@ public final class CombatHud {
             long k = session ? s.sessionKills() : s.totalKills();
             long d = session ? s.sessionDeaths() : s.totalDeaths();
             int best = session ? s.sessionBest() : s.totalBest();
-            String[] lines = {
-                    String.format("K/D %.2f", KillStats.ratio(k, d)),
-                    "Kills " + k + "  Tode " + d,
-                    "Beste Serie " + best + (session ? "" : "  (gesamt)")};
-            int width = 0;
-            for (String l : lines) {
-                width = Math.max(width, Draw.width(l));
-            }
-            w = width + 10;
-            h = lines.length * 11 + 6;
-            Draw.panel(g, x, y, w, h);
-            for (int i = 0; i < lines.length; i++) {
-                Draw.text(g, lines[i], x + 5, y + 4 + i * 11, i == 0 ? color.get() : 0xFFB9ADD1);
-            }
+            double ratio = KillStats.ratio(k, d);
+            String kd = String.format("%.2f", ratio);
+            String label = "K/D";
+            String scopeText = session ? "Sitzung" : "Gesamt";
+            int statsW = 3 * (HudStyle.Icon.SWORD.width() + 4) + Draw.width(String.valueOf(k))
+                    + Draw.width(String.valueOf(d)) + Draw.width(String.valueOf(best)) + 16 + 12;
+            w = Math.max(Math.max(124, statsW), Draw.width(label) + Draw.width(kd) + Draw.width(scopeText) + 30);
+            h = 36;
+            int tone = ratio >= 1.0 ? 0xFF62E6A0 : 0xFFFF6E6E;
+            HudStyle.card(g, x, y, w, h, tone, 1f);
+            Draw.text(g, label, x + 6, y + 5, 0xFFB9ADD1);
+            Draw.text(g, kd, x + 8 + Draw.width(label), y + 5, tone);
+            Draw.text(g, scopeText, x + w - 6 - Draw.width(scopeText), y + 5, 0xFF8F82AD);
+            // Trennlinie und drei Kennzahlen mit Symbol
+            g.fill(x + 6, y + 17, x + w - 6, y + 18, 0x22FFFFFF);
+            int cx = x + 6;
+            cx = stat(g, cx, y + 23, HudStyle.Icon.SWORD, String.valueOf(k), 0xFFFFFFFF, 0xFFFF8A8A);
+            cx = stat(g, cx + 8, y + 23, HudStyle.Icon.SKULL, String.valueOf(d), 0xFFFFFFFF, 0xFFB9ADD1);
+            stat(g, cx + 8, y + 23, HudStyle.Icon.STAR, String.valueOf(best), 0xFFFFFFFF, 0xFFFFD54F);
         }
     }
 }

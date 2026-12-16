@@ -32,6 +32,14 @@ public final class ComboTracker {
         return combo > 0 && now - last <= windowMs ? combo : 0;
     }
 
+    /** Wie viel vom Zeitfenster noch uebrig ist (1 = gerade getroffen, 0 = abgelaufen). */
+    public float windowLeft(long now) {
+        if (combo <= 0) {
+            return 0f;
+        }
+        return Math.max(0f, 1f - (now - last) / (float) windowMs);
+    }
+
     public int best() {
         return best;
     }

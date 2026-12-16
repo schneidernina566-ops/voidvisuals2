@@ -47,7 +47,17 @@ public final class HudEditorScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         g.fill(0, 0, width, height, 0x66000000);
-        Draw.text(g, "HUD-Editor: Elemente mit der Maus ziehen, ESC zum Beenden", 8, 8, Theme.get().text());
+        // Raster als Orientierung
+        for (int gx = 0; gx < width; gx += 40) {
+            g.fill(gx, 0, gx + 1, height, 0x0CFFFFFF);
+        }
+        for (int gy = 0; gy < height; gy += 40) {
+            g.fill(0, gy, width, gy + 1, 0x0CFFFFFF);
+        }
+        String hint = "HUD-Editor: Elemente mit der Maus ziehen, Esc zum Speichern";
+        int hw = Draw.width(hint) + 20;
+        dev.voidvisuals.hud.HudStyle.card(g, width / 2 - hw / 2, 6, hw, 18);
+        Draw.text(g, hint, width / 2 - hw / 2 + 10, 11, Theme.get().text());
 
         long window = GLFW.glfwGetCurrentContext();
         boolean down = GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
@@ -80,9 +90,14 @@ public final class HudEditorScreen extends Screen {
             int y = w.screenY(height);
             int boxW = Math.max(16, w.getWidth());
             int boxH = Math.max(10, w.getHeight());
-            Draw.outline(g, x - 1, y - 1, boxW + 2, boxH + 2,
-                    w == dragging ? Theme.get().accent() : Theme.get().primary());
-            Draw.text(g, w.getName(), x, y - 10, Theme.get().textMuted());
+            boolean active = w == dragging;
+            int c = active ? Theme.get().accent() : Theme.get().primary();
+            dev.voidvisuals.gui.Ui.roundRect(g, x - 2, y - 2, boxW + 4, boxH + 4, 4, dev.voidvisuals.gui.Ui.fade(c, 0.14f));
+            Draw.outline(g, x - 2, y - 2, boxW + 4, boxH + 4, dev.voidvisuals.gui.Ui.fade(c, active ? 1f : 0.7f));
+            String label = w.getName();
+            int lw = Draw.width(label) + 10;
+            dev.voidvisuals.gui.Ui.roundRect(g, x - 2, y - 15, lw, 12, 3, dev.voidvisuals.gui.Ui.fade(0xFF150F22, 0.92f));
+            Draw.text(g, label, x + 3, y - 13, active ? 0xFFFFFFFF : 0xFFB9ADD1);
         }
         super.render(g, mouseX, mouseY, delta);
     }

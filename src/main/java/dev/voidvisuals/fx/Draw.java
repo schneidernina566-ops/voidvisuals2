@@ -28,17 +28,11 @@ public final class Draw {
     }
 
     public static void panel(GuiGraphics g, int x, int y, int w, int h) {
-        Theme t = Theme.get();
-        g.fill(x, y, x + w, y + h, t.panel());
-        g.fill(x, y, x + w, y + 1, t.primary());
+        dev.voidvisuals.hud.HudStyle.card(g, x, y, w, h);
     }
 
     public static void bar(GuiGraphics g, int x, int y, int w, int h, float fraction, int from, int to) {
-        g.fill(x, y, x + w, y + h, 0x88000000);
-        int filled = (int) (w * Mth.clamp(fraction, 0f, 1f));
-        if (filled > 0) {
-            g.fillGradient(x, y, x + filled, y + h, from, to);
-        }
+        dev.voidvisuals.hud.HudStyle.meter(g, x, y, w, h, fraction, from, to);
     }
 
     public static void outline(GuiGraphics g, int x, int y, int w, int h, int color) {

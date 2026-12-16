@@ -1,5 +1,7 @@
 package dev.voidvisuals.fx;
 
+import dev.voidvisuals.hud.HudStyle;
+import dev.voidvisuals.theme.Theme;
 import dev.voidvisuals.feature.BoolSetting;
 import dev.voidvisuals.feature.Category;
 import dev.voidvisuals.feature.ChoiceSetting;
@@ -151,7 +153,12 @@ public final class ScreenEffects {
                 g.pose().pushMatrix();
                 g.pose().translate(x, y);
                 g.pose().scale(scale, scale);
-                Draw.text(g, n.text(), 0, 0, col);
+                int edge = Draw.alpha(0xFF000000, (1f - age / 1.2f) * 0.7f);
+                g.drawString(Draw.mc().font, n.text(), -1, 0, edge, false);
+                g.drawString(Draw.mc().font, n.text(), 1, 0, edge, false);
+                g.drawString(Draw.mc().font, n.text(), 0, -1, edge, false);
+                g.drawString(Draw.mc().font, n.text(), 0, 1, edge, false);
+                g.drawString(Draw.mc().font, n.text(), 0, 0, col, false);
                 g.pose().popMatrix();
             }
         }
@@ -161,6 +168,8 @@ public final class ScreenEffects {
     public static final class ComboCounter extends Feature {
         private final ComboTracker tracker = new ComboTracker(3000);
         private final BoolSetting showBest = add(new BoolSetting("Beste Combo anzeigen", true));
+        private int lastShown;
+        private long popAt;
 
         public ComboCounter() {
             super("combo_counter", "Combo-Zähler", "Zählt Treffer in Folge (3 s Fenster) und merkt sich die beste Combo",
@@ -179,17 +188,45 @@ public final class ScreenEffects {
 
         @Override
         protected void onRender(GuiGraphics g, float td) {
-            int combo = tracker.current(System.currentTimeMillis());
+            long now = System.currentTimeMillis();
+            int combo = tracker.current(now);
             if (combo < 2) {
+                lastShown = 0;
                 return;
             }
-            String s = combo + "x COMBO";
-            int y = g.guiHeight() / 2 + 24;
-            Draw.rainbowText(g, s, g.guiWidth() / 2 - Draw.width(s) / 2, y, Draw.seconds() * 0.6f, 0.07f, 0.8f);
-            if (showBest.get()) {
-                String b = "Beste " + tracker.best();
-                Draw.text(g, b, g.guiWidth() / 2 - Draw.width(b) / 2, y + 11, 0xFFB9ADD1);
+            if (combo != lastShown) {
+                lastShown = combo;
+                popAt = now;
             }
+            float pop = Math.max(0f, 1f - (now - popAt) / 180f);
+            float scale = 2f + 0.6f * pop;
+            String num = combo + "x";
+            String label = "COMBO";
+            String best = showBest.get() ? "Beste " + tracker.best() : "";
+            int numW = (int) (Draw.width(num) * scale);
+            int w = Math.max(76, Math.max(numW, Math.max(Draw.width(label), Draw.width(best))) + 28);
+            int h = showBest.get() ? 56 : 46;
+            int x = g.guiWidth() / 2 - w / 2;
+            int y = g.guiHeight() / 2 + 22;
+            float phase = Draw.seconds() * 0.6f;
+            int tone = combo >= 10 ? Theme.rainbow(phase, 0.8f) : Theme.get().primary();
+            HudStyle.card(g, x, y, w, h, tone, 1f);
+            g.pose().pushMatrix();
+            g.pose().translate(g.guiWidth() / 2f - numW / 2f, y + 7 - 4 * pop);
+            g.pose().scale(scale, scale);
+            if (combo >= 10) {
+                Draw.rainbowText(g, num, 0, 0, phase, 0.07f, 0.8f);
+            } else {
+                Draw.text(g, num, 0, 0, 0xFFFFFFFF);
+            }
+            g.pose().popMatrix();
+            Draw.text(g, label, g.guiWidth() / 2 - Draw.width(label) / 2, y + 27, 0xFFB9ADD1);
+            if (showBest.get()) {
+                Draw.text(g, best, g.guiWidth() / 2 - Draw.width(best) / 2, y + 37, 0xFF8F82AD);
+            }
+            // Restzeit des Combo-Fensters
+            HudStyle.meter(g, x + 8, y + h - 8, w - 16, 3, tracker.windowLeft(now), tracker.windowLeft(now),
+                    dev.voidvisuals.gui.Ui.mix(tone, 0xFFFFFFFF, 0.3f), tone, 1f);
         }
     }
 

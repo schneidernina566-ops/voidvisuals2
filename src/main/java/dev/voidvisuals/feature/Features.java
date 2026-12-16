@@ -9,6 +9,7 @@ import dev.voidvisuals.fx.ParticleFeature;
 import dev.voidvisuals.fx.ParticleFeature.Trigger;
 import dev.voidvisuals.fx.ScreenEffects;
 import dev.voidvisuals.hud.CrosshairFeature;
+import dev.voidvisuals.hud.HudStyle;
 import dev.voidvisuals.hud.HudTextWidget;
 import dev.voidvisuals.hud.HudWidgets;
 import dev.voidvisuals.mixer.MixerFeature;
@@ -30,6 +31,28 @@ public final class Features {
 
     public static CrosshairFeature crosshair;
 
+    private static int pingMs(net.minecraft.client.Minecraft mc) {
+        var conn = mc.getConnection();
+        var info = conn == null || mc.player == null ? null : conn.getPlayerInfo(mc.player.getUUID());
+        return info == null ? 0 : info.getLatency();
+    }
+
+    /** "minecraft:dark_forest" wird zu "Dark Forest". */
+    static String prettyBiome(String id) {
+        String path = id.contains(":") ? id.substring(id.indexOf(':') + 1) : id;
+        StringBuilder sb = new StringBuilder();
+        for (String part : path.split("_")) {
+            if (part.isEmpty()) {
+                continue;
+            }
+            if (sb.length() > 0) {
+                sb.append(' ');
+            }
+            sb.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        }
+        return sb.toString();
+    }
+
     public static void registerAll(FeatureRegistry r) {
         // ---- Texture-Mixer (1-15) ----
         r.register(new MixerFeature());
@@ -39,31 +62,31 @@ public final class Features {
         r.register(new HudWidgets.Vitals());                                // 17
         r.register(new HudWidgets.Armor());                                 // 18
         r.register(new HudTextWidget("coordinates", "Koordinaten",          // 19
-                "XYZ-Position und Blickrichtung", 0.01f, 0.2f, mc -> {
+                "XYZ-Position und Blickrichtung", 0.01f, 0.2f, HudStyle.Icon.PIN, mc -> {
             LocalPlayer p = mc.player;
-            return String.format("XYZ %.1f / %.1f / %.1f  %s", p.getX(), p.getY(), p.getZ(), p.getDirection().getName());
-        }));
-        r.register(new HudTextWidget("biome", "Biom", "Name des aktuellen Bioms", 0.01f, 0.25f, mc ->
-                "Biom: " + mc.level.getBiome(mc.player.blockPosition()).getRegisteredName()));  // 19
-        r.register(new HudTextWidget("fps", "FPS", "Bilder pro Sekunde", 0.01f, 0.01f,           // 20
-                mc -> mc.getFps() + " FPS"));
-        r.register(new HudTextWidget("ping", "Ping", "Latenz zum Server", 0.08f, 0.01f, mc -> {   // 20
-            var conn = mc.getConnection();
-            var info = conn == null ? null : conn.getPlayerInfo(mc.player.getUUID());
-            return (info == null ? 0 : info.getLatency()) + " ms";
-        }));
+            return String.format("%.1f / %.1f / %.1f  %s", p.getX(), p.getY(), p.getZ(), p.getDirection().getName());
+        }, null));
+        r.register(new HudTextWidget("biome", "Biom", "Name des aktuellen Bioms", 0.01f, 0.25f,
+                HudStyle.Icon.LEAF, mc -> prettyBiome(mc.level.getBiome(mc.player.blockPosition()).getRegisteredName()),
+                null));  // 19
+        r.register(new HudTextWidget("fps", "FPS", "Bilder pro Sekunde, Symbol faerbt sich nach Leistung",
+                0.01f, 0.01f, HudStyle.Icon.BOLT, mc -> mc.getFps() + " FPS",
+                mc -> mc.getFps() >= 60 ? 0xFF62E6A0 : mc.getFps() >= 30 ? 0xFFFFC857 : 0xFFFF6E6E));  // 20
+        r.register(new HudTextWidget("ping", "Ping", "Latenz zum Server, Balken zeigen die Qualitaet", 0.08f, 0.01f,
+                HudStyle.Icon.SIGNAL, mc -> pingMs(mc) + " ms",
+                mc -> pingMs(mc) < 80 ? 0xFF62E6A0 : pingMs(mc) < 200 ? 0xFFFFC857 : 0xFFFF6E6E));   // 20
         r.register(new HudWidgets.Effects());                               // 21
         r.register(new HudWidgets.Keystrokes());                            // 22
         r.register(new HudWidgets.ItemCounter());                           // 23
         r.register(new HudWidgets.Compass());                               // 24
         r.register(new HudTextWidget("clock", "Uhrzeit",                    // 25
-                "Echtzeit und Ingame-Zeit", 0.01f, 0.3f, mc -> {
+                "Echtzeit und Ingame-Zeit", 0.01f, 0.3f, HudStyle.Icon.CLOCK, mc -> {
             long t = (mc.level.getDayTime() + 6000L) % 24000L;
             return String.format("%s | Ingame %02d:%02d", LocalTime.now().format(CLOCK), t / 1000, (t % 1000) * 60 / 1000);
-        }));
+        }, null));
         r.register(new HudTextWidget("speed", "Geschwindigkeit",            // 26
-                "Bewegungstempo in Bloecken pro Sekunde", 0.01f, 0.35f,
-                mc -> String.format("%.1f Bloecke/s", dev.voidvisuals.fx.PlayerState.I.speed)));
+                "Bewegungstempo in Bloecken pro Sekunde", 0.01f, 0.35f, HudStyle.Icon.ARROW,
+                mc -> String.format("%.1f Bloecke/s", dev.voidvisuals.fx.PlayerState.I.speed), null));
         r.register(new HudWidgets.XpBar());                                 // 27
 
         // ---- Kampf-Optik (31-40) ----
@@ -88,9 +111,9 @@ public final class Features {
         r.register(new KillEffects.KillSound());                            // 108
         r.register(new KillEffects.HitMarker());                            // 109
         r.register(new HudTextWidget("kill_counter", "Kill-Zaehler",        // 110
-                "Kills, Serie ohne Tod und Multi-Kill", 0.01f, 0.4f, mc ->
+                "Kills, Serie ohne Tod und Multi-Kill", 0.01f, 0.4f, HudStyle.Icon.SWORD, mc ->
                 "Kills " + dev.voidvisuals.fx.PlayerState.I.kills.total()
-                        + " | Serie " + dev.voidvisuals.fx.PlayerState.I.kills.streak()));
+                        + " | Serie " + dev.voidvisuals.fx.PlayerState.I.kills.streak(), null));
         r.register(new KillEffects.Aura());                                 // 111
         r.register(new KillEffects.RainbowTrail());                         // 112
         r.register(new KillEffects.LevelUpEffect());                        // 113
