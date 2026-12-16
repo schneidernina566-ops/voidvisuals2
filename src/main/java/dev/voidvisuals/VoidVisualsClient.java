@@ -49,7 +49,7 @@ public final class VoidVisualsClient implements ClientModInitializer {
         config.loadMain();
         if (!config.loadProfile(config.getActiveProfile(), registry)) {
             // Erster Start: ein paar Features sind von Anfang an an, den Rest schaltest du im Menue (Rechts-Shift).
-            for (String id : new String[]{"texture_mixer", "fps", "vitals", "hotbar_highlight", "damage_flash", "auto_update", "name_badge", "cosmetics", "kill_effect", "kill_banner", "hit_marker"}) {
+            for (String id : new String[]{"texture_mixer", "fps", "vitals", "hotbar_highlight", "damage_flash", "auto_update", "name_badge", "cosmetics", "kill_effect", "kill_banner", "hit_marker", "menu_look"}) {
                 Feature f = registry.get(id);
                 if (f != null) {
                     f.setEnabled(true);

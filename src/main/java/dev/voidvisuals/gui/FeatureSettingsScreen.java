@@ -8,22 +8,28 @@ import dev.voidvisuals.feature.FloatSetting;
 import dev.voidvisuals.feature.Setting;
 import dev.voidvisuals.feature.StringSetting;
 import dev.voidvisuals.fx.Draw;
-import dev.voidvisuals.theme.Theme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractSliderButton;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** Einstellungen eines einzelnen Features: Schalter, Regler, Auswahl, Farbpalette, Text. */
-public final class FeatureSettingsScreen extends Screen {
+import java.util.ArrayList;
+import java.util.List;
+
+/** Einstellungen eines einzelnen Moduls: Schalter, Regler, Auswahl, Farbe, Text. */
+public final class FeatureSettingsScreen extends VScreen {
     private static final int[] PALETTE = {0xFFFFFFFF, 0xFFFF5555, 0xFFFFAA00, 0xFFFFFF55, 0xFF55FF55, 0xFF00E5FF,
-            0xFF5599FF, 0xFFAA55FF, 0xFFFF55FF, 0xFF000000};
+            0xFF5599FF, 0xFF9D4EDD, 0xFFFF55FF, 0xFF000000};
+
+    private record Swatch(int x, int y, int color) {
+    }
 
     private final Screen parent;
     private final Feature feature;
+    private final List<Swatch> swatches = new ArrayList<>();
+    private int cardTop;
+    private int cardBottom;
 
     public FeatureSettingsScreen(Screen parent, Feature feature) {
         super(Component.literal(feature.getName()));
@@ -32,56 +38,41 @@ public final class FeatureSettingsScreen extends Screen {
     }
 
     @Override
-    public boolean isPauseScreen() {
-        return false;
-    }
-
-    @Override
     protected void init() {
-        int rowW = Math.min(300, width - 20);
+        swatches.clear();
+        int rowW = Math.min(340, width - 24);
         int left = width / 2 - rowW / 2;
-        int y = 44;
+        int y = 56;
+        cardTop = 44;
+        int idx = 0;
 
-        addRenderableWidget(Button.builder(Component.literal(feature.isEnabled() ? "Feature: AN" : "Feature: aus"), b -> {
+        addRenderableWidget(VButton.toggle(left, y, rowW, 16, "Modul aktiv", feature.isEnabled(), b -> {
             feature.setEnabled(!feature.isEnabled());
+            Ui.toast(feature.getName() + (feature.isEnabled() ? " eingeschaltet" : " ausgeschaltet"),
+                    feature.isEnabled() ? Ui.OK : Ui.MUTED);
             rebuildWidgets();
-        }).bounds(left, y, rowW, 14).build());
-        y += 18;
+        }).intro(idx++));
+        y += 22;
 
         for (Setting<?> s : feature.getSettings()) {
             if (y > height - 50) {
                 break;
             }
             if (s instanceof BoolSetting b) {
-                addRenderableWidget(Button.builder(Component.literal(b.getName() + ": " + (b.get() ? "an" : "aus")), btn -> {
+                addRenderableWidget(VButton.toggle(left, y, rowW, 16, b.getName(), b.get(), btn -> {
                     b.set(!b.get());
                     rebuildWidgets();
-                }).bounds(left, y, rowW, 14).build());
+                }).intro(idx++));
             } else if (s instanceof FloatSetting f) {
-                addRenderableWidget(new AbstractSliderButton(left, y, rowW, 14, Component.empty(),
-                        (f.get() - f.getMin()) / (f.getMax() - f.getMin())) {
-                    {
-                        updateMessage();
-                    }
-
-                    @Override
-                    protected void updateMessage() {
-                        setMessage(Component.literal(f.getName() + ": "
-                                + String.format("%.2f", f.getMin() + (f.getMax() - f.getMin()) * this.value)));
-                    }
-
-                    @Override
-                    protected void applyValue() {
-                        f.set(f.getMin() + (f.getMax() - f.getMin()) * (float) this.value);
-                    }
-                });
+                addRenderableWidget(new VSlider(left, y, rowW, 16, f));
             } else if (s instanceof ChoiceSetting c) {
-                addRenderableWidget(Button.builder(Component.literal(c.getName() + ": " + c.selected()), btn -> {
+                addRenderableWidget(VButton.normal(left, y, rowW, 16, c.getName() + ": " + c.selected(), btn -> {
                     c.cycle();
                     rebuildWidgets();
-                }).bounds(left, y, rowW, 14).build());
+                }).intro(idx++));
             } else if (s instanceof ColorSetting c) {
-                addRenderableWidget(Button.builder(Component.literal(c.getName() + ": " + String.format("#%06X", c.get() & 0xFFFFFF)), btn -> {
+                addRenderableWidget(VButton.normal(left, y, rowW - 24, 16,
+                        c.getName() + ": " + String.format("#%06X", c.get() & 0xFFFFFF), btn -> {
                     int next = 0;
                     for (int i = 0; i < PALETTE.length; i++) {
                         if (PALETTE[i] == c.get()) {
@@ -90,36 +81,55 @@ public final class FeatureSettingsScreen extends Screen {
                     }
                     c.set(PALETTE[next]);
                     rebuildWidgets();
-                }).bounds(left, y, rowW - 18, 14).build());
+                }).intro(idx++));
+                swatches.add(new Swatch(left + rowW - 18, y, c.get()));
             } else if (s instanceof StringSetting str) {
-                EditBox box = new EditBox(font, left, y, rowW, 14, Component.literal(str.getName()));
+                EditBox box = new EditBox(font, left, y, rowW, 16, Component.literal(str.getName()));
                 box.setMaxLength(120);
                 box.setValue(str.get());
                 box.setHint(Component.literal(str.getName()));
                 box.setResponder(str::set);
                 addRenderableWidget(box);
             }
-            y += 16;
+            y += 20;
         }
+        cardBottom = y + 4;
 
-        addRenderableWidget(Button.builder(Component.literal("Zuruecksetzen"), b -> {
+        addRenderableWidget(VButton.normal(left, height - 26, rowW / 2 - 2, 16, "Zurücksetzen", b -> {
             feature.resetSettings();
+            Ui.toast("Einstellungen zurückgesetzt");
             rebuildWidgets();
-        }).bounds(left, height - 26, rowW / 2 - 2, 14).build());
-        addRenderableWidget(Button.builder(Component.literal("Zurueck"), b -> onClose())
-                .bounds(left + rowW / 2 + 2, height - 26, rowW / 2 - 2, 14).build());
+        }));
+        addRenderableWidget(VButton.primary(left + rowW / 2 + 2, height - 26, rowW / 2 - 2, 16, "Fertig", b -> onClose()));
     }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        g.fill(0, 0, width, height, 0xCC0B0B12);
-        Draw.text(g, feature.getName(), width / 2 - Draw.width(feature.getName()) / 2, 8, Theme.get().text());
-        Draw.text(g, feature.getDescription(), width / 2 - Math.min(Draw.width(feature.getDescription()), width - 20) / 2,
-                22, Theme.get().textMuted());
+        drawBackdrop(g);
+        beginPop(g);
+        int rowW = Math.min(340, width - 24);
+        int left = width / 2 - rowW / 2;
+        Ui.card(g, left - 8, cardTop, rowW + 16, cardBottom - cardTop);
+        Draw.text(g, feature.getName(), left, 12, Ui.TEXT);
+        Draw.text(g, clip(feature.getDescription(), rowW), left, 26, Ui.MUTED);
+        Draw.text(g, feature.getCategory().getDisplayName(), left, 36 - 1, Ui.accentSoft());
         if (feature.hasFailed()) {
-            Draw.text(g, "Fehler: " + feature.getFailureReason(), 10, 34, 0xFFFF5555);
+            Draw.text(g, clip("Fehler: " + feature.getFailureReason(), rowW), left, height - 40, Ui.BAD);
         }
         super.render(g, mouseX, mouseY, delta);
+        for (Swatch s : swatches) {
+            Ui.roundRect(g, s.x(), s.y(), 18, 16, 3, Ui.BORDER);
+            Ui.roundRect(g, s.x() + 1, s.y() + 1, 16, 14, 2, s.color() | 0xFF000000);
+        }
+        endPop(g);
+        finishFrame(g);
+    }
+
+    private static String clip(String s, int maxW) {
+        while (s.length() > 1 && Draw.width(s) > maxW) {
+            s = s.substring(0, s.length() - 1);
+        }
+        return s;
     }
 
     @Override

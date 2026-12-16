@@ -10,7 +10,7 @@ import net.minecraft.util.Mth;
 public final class Theme {
     private static final Theme INSTANCE = new Theme();
 
-    private int primary = 0xFF7C4DFF;
+    private int primary = 0xFF9D4EDD;
     private int accent = 0xFF00E5FF;
     private int background = 0xCC101018;
     private int panel = 0xAA1C1C28;
@@ -95,7 +95,7 @@ public final class Theme {
     // ---- Feature 30: HUD-Themes ----
     public static final String[] PRESET_NAMES = {"Violett", "Ozean", "Sonnenuntergang", "Mono", "Wald"};
     private static final int[][] PRESETS = {
-            {0xFF7C4DFF, 0xFF00E5FF, 0xAA1C1C28},
+            {0xFF9D4EDD, 0xFF00E5FF, 0xAA1C1C28},
             {0xFF1E88E5, 0xFF4DD0E1, 0xAA0D1B2A},
             {0xFFFF7043, 0xFFFFCA28, 0xAA2A1410},
             {0xFFBDBDBD, 0xFFFFFFFF, 0xAA181818},

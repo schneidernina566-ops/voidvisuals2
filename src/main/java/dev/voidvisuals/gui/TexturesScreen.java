@@ -34,7 +34,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * die das gewaehlte Asset enthalten. Klick waehlt, "Anwenden" schreibt die Auswahl als Override ins Mix-Pack
  * und laedt die Ressourcen neu.
  */
-public final class TexturesScreen extends Screen {
+public final class TexturesScreen extends VScreen {
     private static final int N = 32;
     private static final int CARD_H = 98;
     private static final int[] NONE = new int[0];
@@ -337,13 +337,7 @@ public final class TexturesScreen extends Screen {
         int right = width - 8;
 
         // ---- Reiter ----
-        int tabW = 80;
-        int tx = width / 2 - tabW * 3 / 2;
-        addRenderableWidget(VButton.tab(tx, 6, tabW, 16, "START", false, b ->
-                Minecraft.getInstance().setScreen(new HomeScreen())));
-        addRenderableWidget(VButton.tab(tx + tabW, 6, tabW, 16, "TEXTUREN", true, b -> { }));
-        addRenderableWidget(VButton.tab(tx + 2 * tabW, 6, tabW, 16, "EXTRAS", false, b ->
-                Minecraft.getInstance().setScreen(new ConfigScreen())));
+        addTabBar(Page.TEXTURES);
 
         // ---- Linke Kategorieliste ----
         int listTop = 30 + 46;
@@ -527,8 +521,8 @@ public final class TexturesScreen extends Screen {
         int accent = VButton.mix(t.primary(), 0xFFFFFFFF, 0.55f);
         int panel = VButton.mix(0xFF0B0714, t.primary(), 0.16f);
         int panelLine = VButton.mix(0xFF0B0714, t.primary(), 0.5f);
-        g.fillGradient(0, 0, width, height, VButton.mix(0xFF1A1030, t.primary(), 0.22f), 0xFF07050C);
-        g.fillGradient(0, 0, width, 2, t.primary(), accent);
+        drawBackdrop(g);
+        beginPop(g);
 
         // Pille oben links
         String pill = changedIn(null) + " geaendert";
@@ -606,6 +600,8 @@ public final class TexturesScreen extends Screen {
         if (!st.isEmpty()) {
             Draw.text(g, clip(st, width / 2), 8 + lw + 8, height - 36, accent);
         }
+        endPop(g);
+        finishFrame(g);
     }
 
     /** Pack, der fuer das Asset gerade gezeigt wird: Auswahl, sonst Override; null = Vanilla/Mix. */

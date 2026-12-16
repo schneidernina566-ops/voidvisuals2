@@ -121,6 +121,7 @@ public final class Features {
         r.register(new ScreenEffects.NoBobbing());                          // 78
 
         // ---- Auto-Update ----
+        r.register(new dev.voidvisuals.gui.MenuSettings());
         r.register(new AutoUpdateFeature());
         r.register(new NameBadgeFeature());
         r.register(new CosmeticsFeature());

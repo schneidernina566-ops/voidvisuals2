@@ -23,7 +23,7 @@ import org.lwjgl.glfw.GLFW;
  * Startseite: Spielervorschau links, Titel mit Hauptknoepfen in der Mitte, Kartenliste rechts,
  * Reiter oben, Suche oben rechts und Schneefall im Hintergrund.
  */
-public final class HomeScreen extends Screen {
+public final class HomeScreen extends VScreen {
     private static final ItemStack[] ICONS = {
             new ItemStack(Items.NETHER_STAR), new ItemStack(Items.PAINTING), new ItemStack(Items.COMPARATOR),
             new ItemStack(Items.ELYTRA), new ItemStack(Items.AMETHYST_SHARD), new ItemStack(Items.BOOK), new ItemStack(Items.KNOWLEDGE_BOOK)
@@ -60,18 +60,12 @@ public final class HomeScreen extends Screen {
     protected void init() {
         int cx = width / 2;
 
-        // ---- Reiter oben Mitte ----
-        int tabW = 80;
-        int tx = cx - tabW * 3 / 2;
-        addRenderableWidget(VButton.tab(tx, 6, tabW, 16, "START", true, b -> { }));
-        addRenderableWidget(VButton.tab(tx + tabW, 6, tabW, 16, "TEXTUREN", false, b ->
-                Minecraft.getInstance().setScreen(new TexturesScreen())));
-        addRenderableWidget(VButton.tab(tx + 2 * tabW, 6, tabW, 16, "EXTRAS", false, b ->
-                Minecraft.getInstance().setScreen(new ConfigScreen())));
+        // ---- Seitenleiste oben (die Startseite ist keine der fuenf Seiten) ----
+        addTabBar(null);
 
         // ---- Suche oben rechts (Enter oeffnet die Feature-Liste mit dem Suchtext) ----
         int sw = Math.min(170, width / 4);
-        search = new EditBox(font, width - sw - 8, 8, sw, 14, Component.literal("Suche"));
+        search = new EditBox(font, width - sw - 8, TAB_BAR_H + 4, sw, 14, Component.literal("Suche"));
         search.setMaxLength(40);
         search.setHint(Component.literal("Alles suchen... (Enter)"));
         addRenderableWidget(search);
@@ -79,11 +73,11 @@ public final class HomeScreen extends Screen {
         // ---- Hauptknoepfe in der Mitte ----
         int bw = Math.min(200, width / 3);
         int by = height / 2 - 20;
-        addRenderableWidget(VButton.normal(cx - bw / 2, by, bw, 22, "Weiter", b -> onClose()));
+        addRenderableWidget(VButton.primary(cx - bw / 2, by, bw, 22, "Weiter", b -> onClose()).intro(2));
         addRenderableWidget(VButton.normal(cx - bw / 2, by + 28, bw, 22, "Texturen", b ->
-                Minecraft.getInstance().setScreen(new TexturesScreen())));
+                Minecraft.getInstance().setScreen(new TexturesScreen())).intro(3));
         addRenderableWidget(VButton.normal(cx - bw / 2, by + 56, bw, 22, "HUD-Editor", b ->
-                Minecraft.getInstance().setScreen(new HudEditorScreen())));
+                Minecraft.getInstance().setScreen(new HudEditorScreen())).intro(4));
 
         // ---- Kartenliste rechts ----
         int cw = Math.min(180, width / 4 + 20);
@@ -103,7 +97,7 @@ public final class HomeScreen extends Screen {
         };
         for (int i = 0; i < cards.length; i++) {
             final int idx = i;
-            addRenderableWidget(VButton.card(cl, cy + i * (ch + 3), cw, ch, cards[i][0], cards[i][1], b -> onCard(idx)));
+            addRenderableWidget(VButton.card(cl, cy + i * (ch + 3), cw, ch, cards[i][0], cards[i][1], b -> onCard(idx)).intro(5 + i));
         }
 
         shownUpdateLabel = UpdateChecker.status();
@@ -178,9 +172,8 @@ public final class HomeScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         Theme t = Theme.get();
-        int top = VButton.mix(0xFF1A1030, t.primary(), 0.28f);
-        g.fillGradient(0, 0, width, height, top, 0xFF07050C);
-        snow(g);
+        drawBackdrop(g);
+        beginPop(g);
 
         // Pille oben links: aktive Module
         String pill = enabledCount() + " Module aktiv";
@@ -198,7 +191,7 @@ public final class HomeScreen extends Screen {
         g.pose().pushMatrix();
         g.pose().translate(cx - Draw.width(title) * scale / 2f, titleY);
         g.pose().scale(scale, scale);
-        Draw.text(g, title, 0, 0, VButton.mix(t.primary(), 0xFFFFFFFF, 0.55f));
+        shimmer(g, title);
         g.pose().popMatrix();
         String sub = "Visuals, HUD und Texturen mischen";
         Draw.text(g, sub, cx - Draw.width(sub) / 2, titleY + 22, t.textMuted());
@@ -223,8 +216,10 @@ public final class HomeScreen extends Screen {
         int cw = Math.min(180, width / 4 + 20);
         int cl = width - cw - 14;
         int cy = height / 2 - ICONS.length * 29 / 2;
-        for (int i = 0; i < ICONS.length; i++) {
-            g.renderItem(ICONS[i], cl + 6, cy + i * 29 + 5);
+        if (openT() > 0.92f) {
+            for (int i = 0; i < ICONS.length; i++) {
+                g.renderItem(ICONS[i], cl + 6, cy + i * 29 + 5);
+            }
         }
 
         if (showHelp) {
@@ -242,6 +237,22 @@ public final class HomeScreen extends Screen {
         // Fusszeile
         String upd = UpdateChecker.status();
         Draw.text(g, "v" + version() + (upd.isEmpty() ? "" : "  |  " + upd), 10, height - 14, t.textMuted());
+        endPop(g);
+        finishFrame(g);
+    }
+
+    /** Titel: jeder Buchstabe blendet gestaffelt ein, danach wandert ein heller Schimmer ueber das Wort. */
+    private static void shimmer(GuiGraphics g, String title) {
+        float time = Draw.seconds();
+        int x = 0;
+        for (int i = 0; i < title.length(); i++) {
+            String ch = String.valueOf(title.charAt(i));
+            float in = Ui.outCubic(Ui.progress(Ui.openStart, 120 + i * 40, 320));
+            float wave = Ui.animated() ? 0.5f + 0.5f * (float) Math.sin(time * 2.2f - i * 0.55f) : 0.5f;
+            int col = Ui.mix(Ui.accent(), 0xFFFFFFFF, 0.35f + 0.5f * wave);
+            Draw.text(g, ch, x, (int) ((1f - in) * 6f), Ui.fade(col, in));
+            x += Draw.width(ch);
+        }
     }
 
     @Override

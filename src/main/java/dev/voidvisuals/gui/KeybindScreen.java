@@ -17,7 +17,7 @@ import org.lwjgl.glfw.GLFW;
  * Gespeichert wird in der normalen Minecraft-Tastenbelegung (options.txt), sie erscheint also auch unter
  * Optionen > Steuerung.
  */
-public final class KeybindScreen extends Screen {
+public final class KeybindScreen extends VScreen {
     private final Screen parent;
     private KeyMapping listening;
     private String message = "";
@@ -98,9 +98,9 @@ public final class KeybindScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         Theme t = Theme.get();
-        g.fillGradient(0, 0, width, height, VButton.mix(0xFF0B0714, t.primary(), 0.10f), 0xFF07050C);
-        Draw.text(g, "Tasten aendern", width / 2 - Draw.width("Tasten aendern") / 2, 10,
-                VButton.mix(t.primary(), 0xFFFFFFFF, 0.55f));
+        drawBackdrop(g);
+        beginPop(g);
+        Draw.text(g, "Tasten ändern", width / 2 - Draw.width("Tasten ändern") / 2, 10, Ui.TEXT);
         String hint = listening != null ? "Neue Taste druecken  (Esc = abbrechen, Entf = ohne Taste)"
                 : "Knopf anklicken, dann Taste druecken";
         Draw.text(g, hint, width / 2 - Draw.width(hint) / 2, 26, t.textMuted());
@@ -108,6 +108,8 @@ public final class KeybindScreen extends Screen {
             Draw.text(g, message, width / 2 - Draw.width(message) / 2, height - 44, 0xFFFFAA55);
         }
         super.render(g, mouseX, mouseY, delta);
+        endPop(g);
+        finishFrame(g);
     }
 
     @Override

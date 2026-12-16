@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Objects;
 
 /** Cosmetics waehlen: links die Figur mit Live-Vorschau, rechts je Platz eine Reihe zum Anklicken. */
-public final class CosmeticsScreen extends Screen {
+public final class CosmeticsScreen extends VScreen {
     public CosmeticsScreen() {
         super(Component.literal("Cosmetics"));
     }
@@ -40,9 +40,10 @@ public final class CosmeticsScreen extends Screen {
         int right = width - 8;
         int cols = Math.max(2, Math.min(4, (right - left) / 110));
         int cw = (right - left - (cols - 1) * 4) / cols;
-        int y = 34;
+        addTabBar(Page.COSMETICS);
+        int y = TAB_BAR_H + 30;
 
-        addRenderableWidget(VButton.toggle(left, 8, 150, 15, f.isEnabled() ? "Cosmetics: AN" : "Cosmetics: aus", f.isEnabled(), b -> {
+        addRenderableWidget(VButton.toggle(left, TAB_BAR_H + 6, 150, 16, "Cosmetics aktiv", f.isEnabled(), b -> {
             f.setEnabled(!f.isEnabled());
             rebuildWidgets();
         }));
@@ -76,18 +77,15 @@ public final class CosmeticsScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         Theme t = Theme.get();
-        int accent = VButton.mix(t.primary(), 0xFFFFFFFF, 0.55f);
-        g.fillGradient(0, 0, width, height, VButton.mix(0xFF1A1030, t.primary(), 0.22f), 0xFF07050C);
-        g.fillGradient(0, 0, width, 2, t.primary(), accent);
+        drawBackdrop(g);
+        beginPop(g);
 
         int pw = previewW();
-        int panel = VButton.mix(0xFF0B0714, t.primary(), 0.16f);
-        g.fill(8, 28, 8 + pw, height - 28, panel);
-        Draw.outline(g, 8, 28, pw, height - 56, VButton.mix(0xFF0B0714, t.primary(), 0.5f));
+        Ui.card(g, 8, TAB_BAR_H + 4, pw, height - TAB_BAR_H - 34);
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
-            InventoryScreen.renderEntityInInventoryFollowsMouse(g, 8, 32, 8 + pw, height - 32,
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, 8, TAB_BAR_H + 8, 8 + pw, height - 36,
                     Math.max(40, height / 5), 0.0625f, mouseX, mouseY, mc.player);
         } else {
             Draw.text(g, "Vorschau in einer Welt", 14, height / 2, t.textMuted());
@@ -97,14 +95,16 @@ public final class CosmeticsScreen extends Screen {
         int left = 8 + pw + 10;
         int right = width - 8;
         int cols = Math.max(2, Math.min(4, (right - left) / 110));
-        int y = 34;
+        int y = TAB_BAR_H + 30;
         for (Slot slot : Slot.values()) {
-            Draw.text(g, slot.label().toUpperCase(), left, y + 2, VButton.mix(t.primary(), 0xFFFFFFFF, 0.3f));
+            Draw.text(g, slot.label(), left, y + 2, Ui.accentSoft());
             y += 12;
             int total = CosmeticCatalog.of(slot).size() + 1;
             y += ((total + cols - 1) / cols) * 17 + 4;
         }
         super.render(g, mouseX, mouseY, delta);
+        endPop(g);
+        finishFrame(g);
     }
 
     @Override
