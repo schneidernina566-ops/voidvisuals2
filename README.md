@@ -68,3 +68,9 @@ veroeffentlicht sie als Release. Im Spiel: Menue (Rechts-Shift), oben rechts auf
 - Das Menue (Rechts-Shift) hat links eine lila Kategorie-Leiste (Alle plus 8 Kategorien mit Anzahl), rechts die Feature-Liste mit Suche.
 - Alle Knoepfe sind einheitlich in der Theme-Farbe gehalten (Standard Violett, per Theme-Knopf aenderbar).
 - Unten im Menue: **Tasten** oeffnet einen Bildschirm, in dem man alle Mod-Tasten aendert: Knopf anklicken, neue Taste druecken (Esc bricht ab, Entf loescht die Belegung, "Standard" setzt zurueck). Die Belegung steht auch unter Optionen > Steuerung > VoidVisuals und wird in `options.txt` gespeichert.
+
+## Startseite
+
+Rechts-Shift oeffnet jetzt eine Startseite: Spielervorschau links (in einer Welt), Titel mit "Weiter", "Texture-Mixer" und "HUD-Editor" in der Mitte,
+rechts Karten (Features, Texturen, Tasten, Look, Update, Hilfe), oben Reiter START/TEXTUREN/EXTRAS, Suche (Enter) und Schneefall im Hintergrund.
+"EXTRAS" bzw. die Karte "Features" oeffnet die Kategorie-Liste. Nur kompiliert, im Spiel nicht angesehen.

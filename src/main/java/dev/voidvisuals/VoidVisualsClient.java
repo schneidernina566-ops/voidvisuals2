@@ -5,7 +5,7 @@ import dev.voidvisuals.config.ProfileManager;
 import dev.voidvisuals.feature.Feature;
 import dev.voidvisuals.feature.FeatureRegistry;
 import dev.voidvisuals.feature.Features;
-import dev.voidvisuals.gui.ConfigScreen;
+import dev.voidvisuals.gui.HomeScreen;
 import dev.voidvisuals.hud.HudEditorScreen;
 import dev.voidvisuals.update.UpdateChecker;
 import net.fabricmc.api.ClientModInitializer;
@@ -63,7 +63,7 @@ public final class VoidVisualsClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (Keys.openConfig.consumeClick()) {
                 if (client.screen == null) {
-                    client.setScreen(new ConfigScreen());
+                    client.setScreen(new HomeScreen());
                 }
             }
             while (Keys.openHudEditor.consumeClick()) {

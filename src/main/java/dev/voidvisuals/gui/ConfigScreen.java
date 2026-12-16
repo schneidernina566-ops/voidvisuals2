@@ -34,6 +34,14 @@ public final class ConfigScreen extends Screen {
     private String message = "";
     private String shownUpdateLabel = "";
 
+    /** Oeffnet das Menue mit vorgegebenem Suchtext (alle Kategorien). */
+    public static ConfigScreen withQuery(String query) {
+        lastQuery = query == null ? "" : query;
+        lastCategory = null;
+        lastPage = 0;
+        return new ConfigScreen();
+    }
+
     public ConfigScreen() {
         super(Component.literal("VoidVisuals"));
         this.page = lastPage;
@@ -186,7 +194,7 @@ public final class ConfigScreen extends Screen {
         addRenderableWidget(VButton.normal(left + bw + 4, by3, bw, 14,
                 "Tasten: " + Keys.openConfig.getTranslatedKeyMessage().getString(), b ->
                 Minecraft.getInstance().setScreen(new KeybindScreen(this))));
-        addRenderableWidget(VButton.normal(left + 2 * (bw + 4), by3, bw, 14, "Schliessen", b -> onClose()));
+        addRenderableWidget(VButton.normal(left + 2 * (bw + 4), by3, bw, 14, "Zurueck", b -> Minecraft.getInstance().setScreen(new HomeScreen())));
     }
 
     private static String updateLabel() {

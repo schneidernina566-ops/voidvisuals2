@@ -8,11 +8,12 @@ import net.minecraft.network.chat.Component;
 
 /** Lila Knopf im Look der Mod. Stile: normal, aktiver Tab, Schalter an/aus. */
 public final class VButton extends Button {
-    public enum Style { NORMAL, TAB, TOGGLE }
+    public enum Style { NORMAL, TAB, TOGGLE, CARD }
 
     private final Style style;
     private final boolean selected;
     private final boolean leftAligned;
+    private String subtitle = "";
 
     private VButton(int x, int y, int w, int h, Component label, OnPress onPress, Style style, boolean selected,
                     boolean leftAligned) {
@@ -28,6 +29,13 @@ public final class VButton extends Button {
 
     public static VButton tab(int x, int y, int w, int h, String label, boolean selected, OnPress p) {
         return new VButton(x, y, w, h, Component.literal(label), p, Style.TAB, selected, true);
+    }
+
+    /** Karte mit Platz fuer ein Symbol links (28 px), Titel und grauem Untertitel rechts. */
+    public static VButton card(int x, int y, int w, int h, String title, String subtitle, OnPress p) {
+        VButton b = new VButton(x, y, w, h, Component.literal(title), p, Style.CARD, false, true);
+        b.subtitle = subtitle;
+        return b;
     }
 
     public static VButton toggle(int x, int y, int w, int h, String label, boolean on, OnPress p) {
@@ -74,6 +82,11 @@ public final class VButton extends Button {
                     textColor = t.textMuted();
                 }
             }
+            case CARD -> {
+                top = mix(dark, primary, hover ? 0.38f : 0.16f);
+                bottom = mix(dark, primary, hover ? 0.26f : 0.08f);
+                border = mix(dark, primary, hover ? 0.9f : 0.4f);
+            }
             default -> {
                 top = mix(dark, primary, hover ? 0.6f : 0.35f);
                 bottom = mix(dark, primary, hover ? 0.4f : 0.2f);
@@ -100,6 +113,11 @@ public final class VButton extends Button {
 
         String label = getMessage().getString();
         int textY = y + (h - 8) / 2;
+        if (style == Style.CARD) {
+            Draw.text(g, label, x + 30, textY, textColor);
+            Draw.text(g, subtitle, x + w - 6 - Draw.width(subtitle), textY, t.textMuted());
+            return;
+        }
         int maxW = w - (style == Style.TOGGLE ? 20 : 10);
         while (label.length() > 1 && Draw.width(label) > maxW) {
             label = label.substring(0, label.length() - 1);
