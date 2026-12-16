@@ -112,6 +112,9 @@ public final class CosmeticModels {
             case "butterfly_wings" -> wings(0xFF7C4DFF, 0xFFFF7BD0, new float[]{14, 14, 11, 8}, 3f, false);
             case "dragon_wings" -> wings(0xFF1B3B1F, 0xFF3FA34D, new float[]{14, 12, 10, 8, 6}, 2.5f, false);
             case "void_wings" -> wings(0xFF2A0F5C, 0xFFA77BFF, new float[]{13, 12, 10, 8, 6}, 2.6f, true);
+            case "crystal_wings" -> wings(0xFF4FC3F7, 0xFFB3E5FC, new float[]{12, 10, 8, 6, 4}, 2.8f, true);
+            case "cyber_wings" -> wings(0xFF00E5FF, 0xFF00FF9C, new float[]{14, 12, 10, 8}, 2.2f, true);
+            case "phoenix_wings" -> wings(0xFFFF6F00, 0xFFFFCA28, new float[]{14, 13, 11, 9, 7, 5}, 2.4f, true);
 
             case "halo" -> {
                 Mesh m = new Mesh().part("ring", cubes()
@@ -197,6 +200,67 @@ public final class CosmeticModels {
                 }));
             }
 
+            case "headphones" -> {
+                Mesh band = new Mesh()
+                        .part("top", cubes().addBox(-5.5f, -9.8f, -1f, 11f, 1f, 2f), PartPose.ZERO)
+                        .part("arm_l", cubes().addBox(-5.5f, -9.8f, -1f, 1f, 5f, 2f), PartPose.ZERO)
+                        .part("arm_r", cubes().addBox(4.5f, -9.8f, -1f, 1f, 5f, 2f), PartPose.ZERO);
+                Mesh cups = new Mesh()
+                        .part("cup_l", cubes().addBox(-6.6f, -5.2f, -2.2f, 2f, 4f, 4.4f), PartPose.ZERO)
+                        .part("cup_r", cubes().addBox(4.6f, -5.2f, -2.2f, 2f, 4f, 4.4f), PartPose.ZERO);
+                yield List.of(piece(band, 0xFF2B2B33, Attach.HEAD, false, NONE),
+                        piece(cups, 0xFF9D4EDD, Attach.HEAD, true, NONE));
+            }
+            case "wizard_hat" -> {
+                Mesh hat = new Mesh()
+                        .part("brim", cubes().addBox(-6f, -9f, -6f, 12f, 1.2f, 12f), PartPose.ZERO)
+                        .part("t1", cubes().addBox(-4f, -12f, -4f, 8f, 3f, 8f), PartPose.ZERO)
+                        .part("t2", cubes().addBox(-3f, -15f, -3f, 6f, 3f, 6f), PartPose.offsetAndRotation(0f, 0f, 0.5f, 0.12f, 0f, 0f))
+                        .part("t3", cubes().addBox(-2f, -18f, -2f, 4f, 3f, 4f), PartPose.offsetAndRotation(0f, 0f, 1.2f, 0.3f, 0f, 0f))
+                        .part("t4", cubes().addBox(-1f, -20.5f, -1f, 2f, 2.5f, 2f), PartPose.offsetAndRotation(0f, 0f, 2.6f, 0.55f, 0f, 0f));
+                Mesh band = new Mesh()
+                        .part("band", cubes().addBox(-4.2f, -10.4f, -4.2f, 8.4f, 1.4f, 8.4f), PartPose.ZERO);
+                yield List.of(piece(hat, 0xFF3F2B96, Attach.HEAD, false, NONE),
+                        piece(band, 0xFFFFC72C, Attach.HEAD, true, NONE));
+            }
+            case "headband" -> {
+                Mesh band = new Mesh()
+                        .part("band", cubes().addBox(-4.5f, -6.8f, -4.5f, 9f, 1.8f, 9f), PartPose.ZERO)
+                        .part("knot", cubes().addBox(-1.2f, -6.9f, 4.4f, 2.4f, 2f, 1.2f), PartPose.ZERO);
+                Mesh tails = new Mesh()
+                        .part("t_l", cubes().addBox(-0.5f, 0f, 0f, 1f, 5f, 0.8f), PartPose.offsetAndRotation(-0.9f, -6.6f, 5.4f, 0.2f, 0f, 0.15f))
+                        .part("t_r", cubes().addBox(-0.5f, 0f, 0f, 1f, 5f, 0.8f), PartPose.offsetAndRotation(0.9f, -6.6f, 5.4f, 0.2f, 0f, -0.15f));
+                Anim sway = (root, age) -> {
+                    root.getChild("t_l").xRot = 0.2f + 0.15f * (float) Math.sin(age * 0.15f);
+                    root.getChild("t_r").xRot = 0.2f + 0.15f * (float) Math.sin(age * 0.15f + 1f);
+                };
+                yield List.of(piece(band, 0xFFD41F2A, Attach.HEAD, false, NONE),
+                        piece(tails, 0xFFD41F2A, Attach.HEAD, false, sway));
+            }
+            case "antenna" -> {
+                Mesh stalk = new Mesh().part("stalk", cubes().addBox(-0.5f, -14f, -0.5f, 1f, 6f, 1f), PartPose.ZERO);
+                Mesh ball = new Mesh().part("ball", cubes().addBox(-1.5f, -17f, -1.5f, 3f, 3f, 3f), PartPose.ZERO);
+                yield List.of(piece(stalk, 0xFF8E9AA6, Attach.HEAD, false, NONE),
+                        piece(ball, 0xFF00E5FF, Attach.HEAD, true,
+                                (root, age) -> root.y = (float) Math.sin(age * 0.2f) * 0.5f));
+            }
+            case "flower_crown" -> {
+                Mesh leaves = new Mesh().part("ring", cubes()
+                        .addBox(-4.6f, -9.2f, -4.6f, 9.2f, 1f, 1f)
+                        .addBox(-4.6f, -9.2f, 3.6f, 9.2f, 1f, 1f)
+                        .addBox(-4.6f, -9.2f, -3.6f, 1f, 1f, 7.2f)
+                        .addBox(3.6f, -9.2f, -3.6f, 1f, 1f, 7.2f), PartPose.ZERO);
+                Mesh flowers = new Mesh().part("f", cubes()
+                        .addBox(-1f, -10.6f, -5.2f, 2f, 2f, 1.6f)
+                        .addBox(-4.8f, -10.6f, -2f, 1.6f, 2f, 2f)
+                        .addBox(3.2f, -10.6f, 1f, 1.6f, 2f, 2f)
+                        .addBox(-3f, -10.6f, 3.6f, 2f, 2f, 1.6f)
+                        .addBox(2f, -10.6f, 3.6f, 2f, 2f, 1.6f)
+                        .addBox(3.4f, -10.6f, -3f, 1.6f, 2f, 2f), PartPose.ZERO);
+                yield List.of(piece(leaves, 0xFF3FA34D, Attach.HEAD, false, NONE),
+                        piece(flowers, 0xFFFF7BB5, Attach.HEAD, false, NONE));
+            }
+
             case "shades" -> List.of(
                     simple("glass", cubes().addBox(-4.6f, -5f, -4.8f, 9.2f, 2f, 1f), PartPose.ZERO, 0xFF0D0D12, Attach.HEAD));
             case "mustache" -> List.of(
@@ -230,6 +294,35 @@ public final class CosmeticModels {
                             root.getChild("flame_r").yScale = s;
                         }));
             }
+            case "sword_back" -> {
+                PartPose pose = PartPose.offsetAndRotation(0f, 6f, 2.6f, 0f, 0f, 0.7f);
+                Mesh blade = new Mesh().part("blade", cubes().addBox(-0.8f, -12f, -0.4f, 1.6f, 18f, 0.8f), pose);
+                Mesh hilt = new Mesh()
+                        .part("guard", cubes().addBox(-3f, 5.5f, -0.8f, 6f, 1.2f, 1.6f), pose)
+                        .part("grip", cubes().addBox(-0.6f, 6.7f, -0.6f, 1.2f, 4f, 1.2f), pose);
+                yield List.of(piece(blade, 0xFFCFD8DC, Attach.BODY, false, NONE),
+                        piece(hilt, 0xFFB8860B, Attach.BODY, false, NONE));
+            }
+            case "shield_back" -> {
+                Mesh board = new Mesh().part("board", cubes().addBox(-4f, 1f, 2.2f, 8f, 10f, 1.2f), PartPose.ZERO);
+                Mesh trim = new Mesh()
+                        .part("top", cubes().addBox(-4.3f, 0.8f, 2.1f, 8.6f, 1.2f, 1.4f), PartPose.ZERO)
+                        .part("bot", cubes().addBox(-4.3f, 10f, 2.1f, 8.6f, 1.2f, 1.4f), PartPose.ZERO)
+                        .part("boss", cubes().addBox(-1.5f, 4.5f, 3.3f, 3f, 3f, 1f), PartPose.ZERO);
+                yield List.of(piece(board, 0xFF3949AB, Attach.BODY, false, NONE),
+                        piece(trim, 0xFFFFC72C, Attach.BODY, false, NONE));
+            }
+            case "fox_tail" -> {
+                Mesh tail = new Mesh()
+                        .part("base", cubes().addBox(-1.5f, 0f, -1.5f, 3f, 5f, 3f), PartPose.offsetAndRotation(0f, 10f, 2.6f, 0.9f, 0f, 0f))
+                        .part("mid", cubes().addBox(-2f, 0f, -2f, 4f, 5f, 4f), PartPose.offsetAndRotation(0f, 13.5f, 6f, 1.3f, 0f, 0f));
+                Mesh tip = new Mesh()
+                        .part("tip", cubes().addBox(-1.6f, 0f, -1.6f, 3.2f, 3f, 3.2f), PartPose.offsetAndRotation(0f, 15.3f, 10f, 1.6f, 0f, 0f));
+                Anim sway = (root, age) -> root.yRot = (float) Math.sin(age * 0.1f) * 0.3f;
+                yield List.of(piece(tail, 0xFFE87A1E, Attach.BODY, false, sway),
+                        piece(tip, 0xFFFFFFFF, Attach.BODY, false, sway));
+            }
+
             default -> List.of();
         };
     }

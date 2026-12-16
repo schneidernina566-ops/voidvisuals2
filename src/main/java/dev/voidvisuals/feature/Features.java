@@ -141,6 +141,7 @@ public final class Features {
         r.register(new AutoUpdateFeature());
         r.register(new NameBadgeFeature());
         r.register(new CosmeticsFeature());
+        r.register(new dev.voidvisuals.cosmetics.CapeFeature());
 
         // ---- Menues und UI (89) ----
         crosshair = new CrosshairFeature();

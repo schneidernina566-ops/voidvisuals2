@@ -107,3 +107,28 @@ Stand: 46 ✅, 13 ◐, 41 ❌ von 100, plus Features 101-104.
 - [ ] Aura nur in 3. Person sichtbar (Einstellung "In 1. Person zeigen" aus)
 - [ ] Farbspur beim Rennen, Level-Up-Effekt bei XP-Level, Respawn-Effekt nach Tod
 - [ ] Prüfen, ob die Cosmetics-Ebene und der Stern am Nametag nach der Mixin-Änderung (ohne @Shadow) noch erscheinen
+
+## Design und Menü (neu, im Spiel ungeprüft)
+- [ ] Rechts-Shift öffnet das Menü mit Einblend-Effekt, Strg+K öffnet die Befehlspalette
+- [ ] Tab-Leiste: Module, Cosmetics, Texturen, Presets, Einstellungen wechseln ohne Flackern
+- [ ] Hintergründe Nebula, Aurora, Grid, Embers; Animationen aus
+- [ ] Presets: speichern, laden, löschen, Export in die Zwischenablage, Import aus der Zwischenablage
+- [ ] Knopf-Zustände: Hover, Fokus per Tab-Taste, Schalter AN/AUS
+
+## Kampf-Module (neu, im Spiel ungeprüft)
+- [ ] Kill-Effekte Extra: "Vorschau abspielen" für alle 17 Effekte, danach ein echter Kill
+- [ ] Hit-Sounds: eingebaute Töne, eigene WAV (config/voidvisuals/sounds/hit.wav), Variation hörbar
+- [ ] Schadenszahlen: schwerer Treffer größer und rot; Combo-Zähler zeigt "Beste"
+- [ ] PvP-HUD: Farbe gelb bei 1, rot bei 0
+- [ ] Totem-Warnung: NO TOTEM erscheint, zwei Pieptöne; Rüstungs-Alarm bei fast kaputter Rüstung
+- [ ] Totem-Pop-Zähler: Chat-Zeile bei Pop (eigener und fremder)
+- [ ] Gegner-HUD und Kill-Tracker (stats.json wird geschrieben, K/D stimmt nach Tod)
+- [ ] CPvP-Klarheit: Totem-/Explosions-Ton stumm, Overlays weg; Partikel-Filter spart FPS
+- [ ] Helligkeit und FPS-Boost: an und wieder aus, Werte wie vorher
+- [ ] Mit Sodium zusammen starten und alle fünf Mixins prüfen (Log auf Fehler)
+
+## Cosmetics-Erweiterung (neu, im Spiel ungeprüft)
+- [ ] Jedes der 29 Stücke anlegen: Sitz, Größe, Schlagrichtung der Flügel
+- [ ] Auren Void, Glut, Frost, Nebel
+- [ ] Eigener Umhang: Generator-Muster, PNG aus config/voidvisuals/capes/, Umhang weg bei Chestplate?
+

@@ -27,6 +27,8 @@ import java.nio.file.StandardCopyOption;
 public final class ConfigManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     public static final String DEFAULT_PROFILE = "default";
+    /** Version des Dateiformats. Wird bei jedem Speichern mitgeschrieben, damit spaetere Versionen migrieren koennen. */
+    public static final int CONFIG_VERSION = 1;
 
     private final Path root = FabricLoader.getInstance().getConfigDir().resolve("voidvisuals");
     private final Path mainFile = root.resolve("config.json");
@@ -58,6 +60,11 @@ public final class ConfigManager {
         if (json == null) {
             return;
         }
+        if (json.has("configVersion") && json.get("configVersion").isJsonPrimitive()
+                && json.get("configVersion").getAsInt() > CONFIG_VERSION) {
+            VoidVisualsClient.LOGGER.warn("config.json stammt aus einer neueren Version (v{}), unbekannte Felder werden ignoriert",
+                    json.get("configVersion").getAsInt());
+        }
         if (json.has("activeProfile") && json.get("activeProfile").isJsonPrimitive()) {
             activeProfile = ProfileManager.sanitizeName(json.get("activeProfile").getAsString());
         }
@@ -75,6 +82,7 @@ public final class ConfigManager {
 
     public void saveMain() {
         JsonObject json = new JsonObject();
+        json.addProperty("configVersion", CONFIG_VERSION);
         json.addProperty("activeProfile", activeProfile);
         json.add("theme", Theme.get().toJson());
         json.addProperty("mixer", dev.voidvisuals.mixer.TextureMixer.I.toJsonString());
@@ -86,7 +94,9 @@ public final class ConfigManager {
     }
 
     public void saveProfile(String name, FeatureRegistry registry) {
-        writeObject(profileFile(name), registry.toJson());
+        JsonObject out = registry.toJson();
+        out.addProperty("configVersion", CONFIG_VERSION);
+        writeObject(profileFile(name), out);
     }
 
     /** @return true, wenn die Datei existierte und gelesen werden konnte. */

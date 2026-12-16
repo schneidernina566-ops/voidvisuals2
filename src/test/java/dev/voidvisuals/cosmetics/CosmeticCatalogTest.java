@@ -25,7 +25,12 @@ class CosmeticCatalogTest {
         for (Slot s : Slot.values()) {
             assertTrue(CosmeticCatalog.of(s).size() >= 2, s.name());
         }
-        assertEquals(18, CosmeticCatalog.ALL.size());
+        assertTrue(CosmeticCatalog.of(Slot.WINGS).size() >= 6, "mindestens 6 Fluegel");
+        assertTrue(CosmeticCatalog.of(Slot.HEAD).size() >= 8, "mindestens 8 Koepfe");
+        assertTrue(CosmeticCatalog.of(Slot.BACK).size() >= 3, "mindestens 3 Rueckenteile");
+        assertEquals(29, CosmeticCatalog.ALL.size());
+        assertEquals(CosmeticCatalog.ALL.size(), CosmeticCatalog.ALL.stream().map(CosmeticCatalog.Def::id).distinct().count(),
+                "ids muessen eindeutig sein");
     }
 
     @Test

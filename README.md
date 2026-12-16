@@ -63,17 +63,23 @@ veroeffentlicht sie als Release. Im Spiel: Menue (Rechts-Shift), oben rechts auf
 - Getestet gegen einen lokalen Server (8 Tests: Suche, Versionsvergleich, Download, falsche Pruefsumme,
   Austausch nach Prozessende). Nicht getestet: echter GitHub-Download und Windows-PowerShell-Helfer.
 
-## Menue-Design und Tasten
+## Menue-Design (Void-Theme)
 
-- Das Menue (Rechts-Shift) hat links eine lila Kategorie-Leiste (Alle plus 8 Kategorien mit Anzahl), rechts die Feature-Liste mit Suche.
-- Alle Knoepfe sind einheitlich in der Theme-Farbe gehalten (Standard Violett, per Theme-Knopf aenderbar).
-- Unten im Menue: **Tasten** oeffnet einen Bildschirm, in dem man alle Mod-Tasten aendert: Knopf anklicken, neue Taste druecken (Esc bricht ab, Entf loescht die Belegung, "Standard" setzt zurueck). Die Belegung steht auch unter Optionen > Steuerung > VoidVisuals und wird in `options.txt` gespeichert.
+Rechts-Shift öffnet die Startseite. Alle Seiten teilen eine Leiste: **Module, Cosmetics, Texturen, Presets, Einstellungen**. **Strg+K** öffnet die Befehlspalette
+(Seiten, Aktionen und alle Features, Enter startet den ersten Treffer).
+
+- Design-Tokens in `gui/Ui.java` (Farben, 4-px-Abstände, Easing). Akzentfarbe Standard `#9D4EDD`, per Theme änderbar.
+- Beim Öffnen: Einblenden, Zoom-Pop, Schimmer über das Fenster, gestaffeltes Einblenden der Knöpfe, Titel mit Buchstabenwelle.
+- Animierte Hintergründe: Nebula, Aurora, Grid, Embers (Einstellungen > Hintergrund). Animationen lassen sich abschalten.
+- Knöpfe haben Hover, Gedrückt, Tastatur-Fokusring und Zustand ohne reine Farbe (Schalter zeigen AN/AUS als Text).
+- **Presets**: Profile speichern, laden, löschen; Export und Import als JSON über die Zwischenablage (Datei mit `mod`, `version`, `features`).
+- Tasten ändern: Einstellungen > Tasten (auch unter Optionen > Steuerung > VoidVisuals).
+- Nicht gebaut: UI-Skalierung 80-125 % (das Menü folgt der GUI-Skalierung von Minecraft) und eine Sprachauswahl (Menütexte sind deutsch; nur die Tastennamen gibt es auf deutsch und englisch).
+- Nur kompiliert und per Unit-Test geprüft (Preset-Format), im Spiel noch nicht angesehen.
 
 ## Startseite
 
-Rechts-Shift oeffnet jetzt eine Startseite: Spielervorschau links (in einer Welt), Titel mit "Weiter", "Texture-Mixer" und "HUD-Editor" in der Mitte,
-rechts Karten (Features, Texturen, Tasten, Look, Update, Hilfe), oben Reiter START/TEXTUREN/EXTRAS, Suche (Enter) und Schneefall im Hintergrund.
-"EXTRAS" bzw. die Karte "Features" oeffnet die Kategorie-Liste. Nur kompiliert, im Spiel nicht angesehen.
+Spielervorschau links, Titel mit "Weiter", "Texture-Mixer" und "HUD-Editor" in der Mitte, rechts Karten (Features, Texturen, Tasten, Look, Update, Hilfe), Suche oben rechts.
 
 ## Texturen-Ansicht
 
@@ -93,16 +99,18 @@ Das Zeichnen laeuft ueber einen Mixin (`AvatarRendererMixin`, `require = 0`). Di
 
 ## Cosmetics
 
-Start > Cosmetics: 18 Stuecke in vier Plaetzen (je eines aktiv), mit Live-Vorschau der Figur.
-- **Fluegel:** Engel, Daemon, Schmetterling, Drache, Void (leuchtend, schlagen)
-- **Kopf:** Heiligenschein, Krone, Teufelshoerner, Katzenohren, Hasenohren, Weihnachtsmuetze, Zylinder, schwebender Stern
-- **Gesicht:** Sonnenbrille, Schnurrbart, Augenklappe
-- **Ruecken:** Rucksack, Jetpack
+Start > Cosmetics: 29 Stücke in vier Plätzen (je eines aktiv), mit Live-Vorschau der Figur.
+- **Flügel (8):** Engel, Dämon, Schmetterling, Drache, Void, Kristall, Cyber, Phönix (die leuchtenden schlagen)
+- **Kopf (13):** Heiligenschein, Krone, Teufelshörner, Katzenohren, Hasenohren, Weihnachtsmütze, Zylinder, schwebender Stern, Kopfhörer, Zauberhut, Stirnband, Antenne, Blumenkranz
+- **Gesicht (3):** Sonnenbrille, Schnurrbart, Augenklappe
+- **Rücken (5):** Rucksack, Jetpack, Schwert, Schild, Fuchsschwanz
+- **Auren (10, Feature "Aura"):** Flammen, Seelen, End-Rod, Herzen, Verzauberung, Regenbogen, Void, Glut, Frost, Nebel
+- **Eigener Umhang (Feature "Eigener Umhang"):** Generator (6 Muster, 2 Farben, Variante) oder PNG aus `config/voidvisuals/capes/` (mindestens 22 x 17 Pixel, höchstens 1024 x 1024 und 1 MB). Nur auf deinem Bildschirm sichtbar.
 
-Die Modelle sind aus einfarbigen Quadern gebaut (`CosmeticModels`), gezeichnet von einem Render-Layer (`CosmeticLayer`), der per Mixin am Avatar-Renderer haengt.
-Andere Mod-Nutzer sehen deine Auswahl ueber das Backend (Feld `style.cosmetics`, serverseitig gegen eine feste id-Form geprueft, im Client gegen den Katalog).
-Nicht im Spiel gesehen: Position, Groesse und die Schlagrichtung der Fluegel sind nach den Modell-Koordinaten gesetzt und muessen im Spiel kontrolliert werden.
-Mit Elytra oder Cape ueberlagern sich Fluegel und Rucksack.
+Die Modelle sind aus einfarbigen Quadern gebaut (`CosmeticModels`), gezeichnet von einem Render-Layer (`CosmeticLayer`), der per Mixin am Avatar-Renderer hängt.
+Andere Mod-Nutzer sehen deine Auswahl über das Backend (Feld `style.cosmetics`, serverseitig gegen eine feste id-Form geprüft, im Client gegen den Katalog). Das Backend ist nicht gehostet.
+Nicht im Spiel gesehen: Position, Größe und Schlagrichtung der Flügel und Teile sind nach den Modell-Koordinaten gesetzt und müssen im Spiel kontrolliert werden.
+Mit Elytra oder Cape überlagern sich Flügel und Rucksack. Der eigene Umhang ersetzt die Umhang-Textur deiner Haut; ob Minecraft ihn mit Rüstung wie gewohnt ausblendet, ist ungeprüft.
 
 ## Kill-Effekte und weitere Effekte
 
@@ -123,3 +131,34 @@ Alles rein optisch oder akustisch und nur für dich sichtbar bzw. hörbar. Nicht
 
 Ein Multi-Kill ist eine Serie von Kills mit höchstens 4 Sekunden Abstand. Ein eigener Tod setzt die Serie zurück.
 Standardmäßig an: Kill-Effekt, Kill-Banner, Hit-Marker.
+
+## Kampf-Module
+
+Alles ist clientseitig und ändert keine Spielwerte. Es gibt kein ESP, kein X-Ray, keine Reichweiten- oder Klick-Hilfen.
+
+| Feature | Was es tut |
+|---|---|
+| Kill-Effekte Extra | 17 animierte Effekte: Blitz und Donner, Grabstein (mit Namen in der Action-Bar), Regenbogen-Feuerwerk, Flammenspirale, Herzring, Rauchsäule, Explosion (harmlos), Staubwolke, aufsteigende Seelen, Totem-Burst, Doppel-Helix, Lichtstrahl, Blut-Splash, expandierender Ring und drei Void-Effekte (Schwarzes Loch, Portal-Riss, Schatten-Wisps). Größe, Dauer, Lautstärke, "Auch bei Mobs", "Vorschau abspielen". |
+| Hit-Sounds | Ton bei Treffer und bei Kill: 6 eingebaute oder eine eigene **WAV**-Datei aus `config/voidvisuals/sounds/`, mit Lautstärke, Tonhöhe und zufälliger Variation. OGG wird nicht unterstützt. |
+| Schadenszahlen | Schwere Treffer (einstellbare Schwelle) erscheinen größer und in anderer Farbe. |
+| Combo-Zähler | Treffer in Folge (3 s Fenster), zeigt die beste Combo. |
+| Kill-Sound | Tonhöhe steigt mit der Serie. |
+| PvP-HUD | Totems, Kristalle, Goldäpfel, Perlen. Gelb bei 1, rot bei 0. |
+| Totem-Warnung | "NO TOTEM" und zwei Pieptöne, wenn dir das Totem fehlt (Zweithand oder ganzes Inventar). |
+| Rüstungs-Alarm | Warnung unter einer einstellbaren Haltbarkeit (Standard 10 %). |
+| Totem-Pop-Zähler | Zählt verbrauchte Totems pro Spieler, mit Chat-Zeile. Mixin auf `handleEntityEvent` (Status 35). |
+| Gegner-HUD | Name und Leben des Ziels, das du gerade anschaust. |
+| Kill-Tracker | K/D, Kills, Tode, beste Serie. Sitzung oder gesamt (gespeichert in `config/voidvisuals/stats.json`). |
+| CPvP-Klarheit | Totem- und Explosions-Ton stumm, Totem-Animation, Feuer-, Wasser-, Kürbis- und Pulverschnee-Overlay ausblenden. |
+| Partikel-Filter | Obergrenze pro Tick, Explosionen, Rauch, Flammen aus. |
+| Helligkeit | 10-100 % (Maximum ist die normale Minecraft-"Strahlend"-Stufe), stellt beim Ausschalten zurück. |
+| FPS-Boost | VSync, FPS-Limit, Entity-Schatten, Wolken und Biom-Übergang aus, optional Renderdistanz begrenzen. Stellt beim Ausschalten zurück (bei einem Absturz bleiben die Werte in `options.txt`). |
+
+Die Mixins (`SoundManagerMixin`, `ParticleEngineMixin`, `ScreenEffectRendererMixin`, `GuiOverlayMixin`, `ClientPacketListenerMixin`) haben `require = 0`
+und sind gegen die echten Namen aufgelöst (Refmap geprüft). Zusammen mit Sodium ungeprüft.
+
+## Noch nicht gebaut (Vorgabe vom Spec)
+
+Eigener Himmel (Sterne, Aurora, schwarzes Loch ...), Block-Umrandung, Verzauberungs-Glanz in Farbe oder Regenbogen, Item-Markierungen,
+Death-Item beim Kill, 3D-Textur-Vorschau, UI-Skalierung 80-125 %, Sprachauswahl (en/de), ModMenu-Eintrag, Server-Relay für Umhänge,
+Lyrics-HUD, Fullbright über die normale Helligkeit hinaus.

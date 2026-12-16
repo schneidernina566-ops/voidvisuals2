@@ -263,7 +263,7 @@ public final class KillEffects {
     }
 
     // ------------------------------------------------------------------ Aura
-    private static final String[] AURA_STYLES = {"Flammen", "Seelen", "End-Rod", "Herzen", "Verzauberung", "Regenbogen"};
+    private static final String[] AURA_STYLES = {"Flammen", "Seelen", "End-Rod", "Herzen", "Verzauberung", "Regenbogen", "Void", "Glut", "Frost", "Nebel"};
 
     public static final class Aura extends Feature {
         private final ChoiceSetting style = add(new ChoiceSetting("Stil", 1, AURA_STYLES));
@@ -283,6 +283,10 @@ public final class KillEffects {
                 case "Herzen" -> ParticleTypes.HEART;
                 case "Verzauberung" -> ParticleTypes.ENCHANT;
                 case "Regenbogen" -> rainbowDust(t * 0.02f, 1.1f);
+                case "Void" -> t % 2 == 0 ? new DustParticleOptions(0x3C096C, 1.4f) : ParticleTypes.PORTAL;
+                case "Glut" -> t % 3 == 0 ? ParticleTypes.FLAME : new DustParticleOptions(0xFF6A00, 1.1f);
+                case "Frost" -> t % 2 == 0 ? ParticleTypes.SNOWFLAKE : new DustParticleOptions(0xB3E5FC, 1.0f);
+                case "Nebel" -> new DustParticleOptions(new int[]{0x7C4DFF, 0xE040FB, 0x40C4FF}[(int) (t % 3)], 1.2f);
                 default -> ParticleTypes.SOUL_FIRE_FLAME;
             };
         }

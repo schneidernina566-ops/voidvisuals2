@@ -46,6 +46,15 @@ public abstract class AvatarRendererMixin extends LivingEntityRenderer<Avatar, A
     private void voidvisuals$addBadge(Avatar entity, AvatarRenderState state, float partialTick, CallbackInfo ci) {
         CosmeticLayer.OWNERS.put(state, entity.getUUID());
         try {
+            Minecraft self = Minecraft.getInstance();
+            if (entity == self.player && dev.voidvisuals.cosmetics.CapeFeature.active() && state.skin != null) {
+                state.skin = dev.voidvisuals.cosmetics.CapeFeature.apply(state.skin);
+                state.showCape = true;
+            }
+        } catch (RuntimeException ignored) {
+            // Umhang ist optional.
+        }
+        try {
             NameBadgeFeature f = NameBadgeFeature.instance;
             if (f == null || state.nameTag == null) {
                 return;

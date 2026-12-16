@@ -46,6 +46,9 @@ public final class CosmeticCatalog {
             new Def("butterfly_wings", "Schmetterlingsflügel", Slot.WINGS),
             new Def("dragon_wings", "Drachenflügel", Slot.WINGS),
             new Def("void_wings", "Void-Flügel", Slot.WINGS),
+            new Def("crystal_wings", "Kristallflügel", Slot.WINGS),
+            new Def("cyber_wings", "Cyber-Flügel", Slot.WINGS),
+            new Def("phoenix_wings", "Phönixflügel", Slot.WINGS),
 
             new Def("halo", "Heiligenschein", Slot.HEAD),
             new Def("crown", "Krone", Slot.HEAD),
@@ -55,13 +58,21 @@ public final class CosmeticCatalog {
             new Def("santa_hat", "Weihnachtsmütze", Slot.HEAD),
             new Def("top_hat", "Zylinder", Slot.HEAD),
             new Def("void_star", "Schwebender Stern", Slot.HEAD),
+            new Def("headphones", "Kopfhörer", Slot.HEAD),
+            new Def("wizard_hat", "Zauberhut", Slot.HEAD),
+            new Def("headband", "Stirnband", Slot.HEAD),
+            new Def("antenna", "Antenne", Slot.HEAD),
+            new Def("flower_crown", "Blumenkranz", Slot.HEAD),
 
             new Def("shades", "Sonnenbrille", Slot.FACE),
             new Def("mustache", "Schnurrbart", Slot.FACE),
             new Def("eyepatch", "Augenklappe", Slot.FACE),
 
             new Def("backpack", "Rucksack", Slot.BACK),
-            new Def("jetpack", "Jetpack", Slot.BACK));
+            new Def("jetpack", "Jetpack", Slot.BACK),
+            new Def("sword_back", "Schwert auf dem Rücken", Slot.BACK),
+            new Def("shield_back", "Schild auf dem Rücken", Slot.BACK),
+            new Def("fox_tail", "Fuchsschwanz", Slot.BACK));
 
     private CosmeticCatalog() {
     }
