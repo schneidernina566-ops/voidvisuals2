@@ -1,5 +1,6 @@
 package dev.voidvisuals.fx;
 
+import dev.voidvisuals.feature.BoolSetting;
 import dev.voidvisuals.feature.Category;
 import dev.voidvisuals.feature.ChoiceSetting;
 import dev.voidvisuals.feature.ColorSetting;
@@ -111,21 +112,25 @@ public final class ScreenEffects {
 
     // ---- 32: Aufsteigende Schadenszahlen ----
     public static final class DamageNumbers extends Feature {
-        private record Num(String text, float born, int dx) {
+        private record Num(String text, float born, int dx, boolean heavy) {
         }
 
         private final List<Num> numbers = new ArrayList<>();
         private final ColorSetting color = add(new ColorSetting("Farbe", 0xFFFFD54F));
+        private final ColorSetting heavyColor = add(new ColorSetting("Farbe schwerer Treffer", 0xFFFF5252));
+        private final FloatSetting heavyFrom = add(new FloatSetting("Schwer ab (Schaden)", 6f, 2f, 20f));
 
         public DamageNumbers() {
-            super("damage_numbers", "Schadenszahlen", "Zahlen steigen am Fadenkreuz auf, wenn du triffst", Category.COMBAT);
+            super("damage_numbers", "Schadenszahlen", "Zahlen steigen am Fadenkreuz auf, schwere Treffer größer und rot",
+                    Category.COMBAT);
         }
 
         @Override
         protected void onTick(Minecraft mc) {
             PlayerState s = PlayerState.I;
             if (s.hitThisTick && s.lastDealt > 0f) {
-                numbers.add(new Num(String.format("%.1f", s.lastDealt), Draw.seconds(), (int) (Math.random() * 40) - 20));
+                numbers.add(new Num(String.format("%.1f", s.lastDealt), Draw.seconds(), (int) (Math.random() * 40) - 20,
+                        s.lastDealt >= heavyFrom.get()));
             }
         }
 
@@ -139,44 +144,52 @@ public final class ScreenEffects {
                     it.remove();
                     continue;
                 }
+                float scale = n.heavy() ? 1.7f : 1f;
                 int x = g.guiWidth() / 2 + 14 + n.dx();
                 int y = g.guiHeight() / 2 - 8 - (int) (age * 30f);
-                Draw.text(g, n.text(), x, y, Draw.alpha(color.get(), 1f - age / 1.2f));
+                int col = Draw.alpha(n.heavy() ? heavyColor.get() : color.get(), 1f - age / 1.2f);
+                g.pose().pushMatrix();
+                g.pose().translate(x, y);
+                g.pose().scale(scale, scale);
+                Draw.text(g, n.text(), 0, 0, col);
+                g.pose().popMatrix();
             }
         }
     }
 
     // ---- 36: Combo-Zaehler ----
     public static final class ComboCounter extends Feature {
-        private int combo;
-        private long lastHit;
+        private final ComboTracker tracker = new ComboTracker(3000);
+        private final BoolSetting showBest = add(new BoolSetting("Beste Combo anzeigen", true));
 
         public ComboCounter() {
-            super("combo_counter", "Combo-Zaehler", "Zaehlt Treffer in Folge (3 s Fenster)", Category.COMBAT);
+            super("combo_counter", "Combo-Zähler", "Zählt Treffer in Folge (3 s Fenster) und merkt sich die beste Combo",
+                    Category.COMBAT);
         }
 
         @Override
         protected void onTick(Minecraft mc) {
             if (PlayerState.I.hitThisTick) {
-                combo++;
-                lastHit = System.currentTimeMillis();
-            }
-            if (System.currentTimeMillis() - lastHit > 3000) {
-                combo = 0;
+                tracker.onHit(System.currentTimeMillis());
             }
             if (PlayerState.I.damageTaken > 0f) {
-                combo = 0;
+                tracker.onDamageTaken();
             }
         }
 
         @Override
         protected void onRender(GuiGraphics g, float td) {
+            int combo = tracker.current(System.currentTimeMillis());
             if (combo < 2) {
                 return;
             }
             String s = combo + "x COMBO";
-            Draw.rainbowText(g, s, g.guiWidth() / 2 - Draw.width(s) / 2, g.guiHeight() / 2 + 24,
-                    Draw.seconds() * 0.6f, 0.07f, 0.8f);
+            int y = g.guiHeight() / 2 + 24;
+            Draw.rainbowText(g, s, g.guiWidth() / 2 - Draw.width(s) / 2, y, Draw.seconds() * 0.6f, 0.07f, 0.8f);
+            if (showBest.get()) {
+                String b = "Beste " + tracker.best();
+                Draw.text(g, b, g.guiWidth() / 2 - Draw.width(b) / 2, y + 11, 0xFFB9ADD1);
+            }
         }
     }
 

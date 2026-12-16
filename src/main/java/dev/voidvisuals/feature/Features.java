@@ -1,6 +1,10 @@
 package dev.voidvisuals.feature;
 
+import dev.voidvisuals.fx.Clarity;
+import dev.voidvisuals.fx.CombatHud;
+import dev.voidvisuals.fx.HitSounds;
 import dev.voidvisuals.fx.KillEffects;
+import dev.voidvisuals.fx.KillEffectsPlus;
 import dev.voidvisuals.fx.ParticleFeature;
 import dev.voidvisuals.fx.ParticleFeature.Trigger;
 import dev.voidvisuals.fx.ScreenEffects;
@@ -91,6 +95,18 @@ public final class Features {
         r.register(new KillEffects.RainbowTrail());                         // 112
         r.register(new KillEffects.LevelUpEffect());                        // 113
         r.register(new KillEffects.RespawnEffect());                        // 114
+        r.register(new KillEffectsPlus());                                  // 115
+        r.register(new HitSounds());                                        // 116
+        r.register(new CombatHud.PvpHud());                                 // 117
+        r.register(new CombatHud.TotemWarning());                           // 118
+        r.register(new CombatHud.ArmorBreakAlert());                        // 119
+        r.register(new CombatHud.TotemPopCounter());                        // 120
+        r.register(new CombatHud.EnemyHud());                               // 121
+        r.register(new CombatHud.KillTracker());                            // 122
+        r.register(new Clarity.CpvpClarity());                              // 123
+        r.register(new Clarity.ParticleFilter());                           // 124
+        r.register(new Clarity.Brightness());                               // 125
+        r.register(new Clarity.FpsBoost());                                 // 126
 
         // ---- Partikel und Welt (41-49) ----
         r.register(new ParticleFeature("walk_particles", "Lauf-Partikel", "Partikel unter deinen Fuessen beim Laufen",

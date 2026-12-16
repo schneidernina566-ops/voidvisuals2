@@ -4,7 +4,12 @@
   "package": "dev.voidvisuals.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "AvatarRendererMixin"
+    "AvatarRendererMixin",
+    "SoundManagerMixin",
+    "ParticleEngineMixin",
+    "ScreenEffectRendererMixin",
+    "GuiOverlayMixin",
+    "ClientPacketListenerMixin"
   ],
   "injectors": {
     "defaultRequire": 0

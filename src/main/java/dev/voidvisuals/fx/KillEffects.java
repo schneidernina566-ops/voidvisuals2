@@ -215,7 +215,8 @@ public final class KillEffects {
             if (!s.killThisTick) {
                 return;
             }
-            float p = Mth.clamp(pitch.get() * (1f + 0.08f * (Math.max(1, s.killMulti) - 1)), 0.5f, 2f);
+            int step = Math.max(s.killMulti, Math.min(12, s.kills.streak()));
+            float p = Mth.clamp(pitch.get() * (1f + 0.06f * (Math.max(1, step) - 1)), 0.5f, 2f);
             mc.getSoundManager().play(SimpleSoundInstance.forUI(sound(which.selected()), p, volume.get()));
         }
     }
