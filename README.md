@@ -1,0 +1,148 @@
+# Void Visuals 2.3.0 (Fabric, Minecraft 1.21.11)
+
+Lila Visual-Client mit Glas-Menü, 92 Modulen, Cosmetics Studio mit 244 Cosmetics, eigenem Konto mit Profil und Badges, HUD-Editor, VFX-Studio, Preset-Studio und Performance-Center.
+Erstellt von KINGPIGGY17. Alles passiert nur auf deinem Bildschirm (client-seitig). Alle Änderungen stehen in [CHANGELOG.md](CHANGELOG.md).
+
+![Void Visuals im Spiel](bilder/vorschau.jpg)
+
+## Herunterladen
+
+Alle Versionen sind für **Minecraft 1.21.11 mit Fabric**. Nimm die neueste.
+
+| Version | Inhalt | Download |
+| --- | --- | --- |
+| **2.3.0** (neueste) | Glas-Design, Konto, Rollen, Badges, 92 Module, 244 Cosmetics | [Release v2.3.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.3.0) |
+| 2.2.0 | 90 Module, 234 Cosmetics, VFX-Studio, Preset-Studio | [Release v2.2.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.2.0) |
+| 2.1.1 | 69 Module, 119 Cosmetics | [Release v2.1.1](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.1.1) |
+| 0.1.3 bis 0.1.9 | frühe Testversionen, nicht mehr gepflegt | [alle Releases](https://github.com/schneidernina566-ops/voidvisuals2/releases) |
+
+## Installieren
+
+| Du brauchst | Version |
+| --- | --- |
+| Minecraft Java Edition | **1.21.11** (keine andere) |
+| Fabric Loader | 0.20.1 oder neuer |
+| Fabric API | eine Version für 1.21.11 |
+| Java | 21 (bringt der Minecraft-Launcher mit) |
+
+1. Fabric Loader für Minecraft 1.21.11 installieren.
+2. `void-visuals-2.3.0.jar` und die Fabric API für 1.21.11 in den `mods`-Ordner legen.
+3. **Alle alten Void-Visuals-Dateien dort löschen.** Zwei Versionen gleichzeitig startet das Spiel nicht.
+
+Deine Einstellungen, Cosmetics und Outfits bleiben. Vor der ersten Änderung legt die Mod eine Sicherung in `config/voidvisuals/backups` an.
+
+## Bedienen
+
+* **K** öffnet das Menü. **Linksklick** schaltet ein Modul, **Rechtsklick** (oder der Pfeil) öffnet seine Einstellungen. Esc geht zurück.
+* **Linke Alt-Taste** halten = Freelook (wenn das Modul an ist).
+* Weitere Tasten (Wegpunkt setzen, HUD verschieben, Fullbright, Konto, Zoom) unter Optionen > Steuerung > Void Visuals.
+* Die Suche findet auch Einstellungen, auf Deutsch und Englisch. Sprache: Einstellungen > Sprache.
+
+## Menü
+
+* **Dashboard**: Leistung, aktives Preset, dein Badge und die zuletzt verwendeten Module auf einen Blick.
+* **PvP, HUD, Welt, Items, Werkzeuge**: alle 92 Module.
+* **Studios**: VFX-Studio, Cosmetics Studio, Badges, Design, Hintergrund, Resource-Pack-Mixer.
+* **System**: Konto, Presets, Performance-Center, Einstellungen, Info (Version, Updates, Credits).
+
+* **Glas-Design**: durchsichtige Flächen, die Welt ist unscharf dahinter zu sehen. Unter Design > Transparenz stellst du Transparenz,
+  Unschärfe, Ränder, Leuchten und Tönung ein, nimmst einen fertigen Look oder speicherst eigene. „Nur Symbole“ macht die Seitenleiste schmal.
+
+## Konto
+
+* Beim ersten Start fragt die Mod nach einem Konto. Es ist **freiwillig**: „Ohne Konto weiter“ lässt alles wie bisher.
+* Das Konto liegt nur auf deinem Computer (`config/voidvisuals/accounts`). Es gibt keinen Server und keine Datenbank im Internet.
+* Dein Passwort wird nie gespeichert, nur ein Argon2id-Hash davon. Beim Erstellen bekommst du **einmal** einen Wiederherstellungscode. Schreib
+  ihn auf, ohne ihn kann dir niemand ein vergessenes Passwort zurücksetzen.
+* Profil: Bild (Skin, eigenes Bild oder Vorlage), Rahmen, zwei Farben, Beschreibung und welche Badges zu sehen sind.
+* Sicherheit: Passwort ändern, neuer Wiederherstellungscode, andere Sitzungen beenden, letzte Ereignisse, Konto löschen.
+* **Meldungen**: Fehler oder schlechte Inhalte melden. Die Mod macht daraus einen Text, den du dem Team schickst.
+
+### Rollen
+
+| Rolle | Was sie bekommt |
+| --- | --- |
+| Nutzer | alles aus den bisherigen Versionen |
+| Early Access | Testmodule (Zoom, Chat-Uhrzeit), Test-Cosmetics, Beta-Änderungen |
+| Premium | 5 Premium-Cosmetics, 3 HUD-Themes, 3 Effekt-Presets, 2 Profilrahmen, 20 statt 10 Outfit-Plätze |
+| Partner | 3 Partner-Cosmetics, Effekt-Preset, 2 Presets für Aufnahmen, 2 Profilrahmen |
+| Moderator | Meldungen bearbeiten, geteilte Designs sperren |
+| Entwickler | Debug-Konsole, Modul-, Effekt- und HUD-Test, Diagnose, Fehlerberichte |
+| Admin | Nutzer verwalten, normale Rollen und Badges vergeben |
+| Owner | nur KINGPIGGY17 |
+
+Rollen kommen aus Dateien mit digitaler Unterschrift (Ed25519) von KINGPIGGY17. Eine veränderte, abgelaufene oder fremde Datei wird
+abgelehnt. Man kann sich eine Rolle auch nicht geben, indem man Dateien im `config`-Ordner ändert.
+
+## Badges
+
+* **Offizielle Badges** (Void Creator, Entwickler, Administrator, Moderator, Premium, Supporter, Partner, Early Access, Verifiziert) vergibt nur
+  das Team. Sie sind unterschrieben. Fehlt die richtige Unterschrift, zeigt die Mod sie nicht.
+* Das **Creator-Badge** ist fest an die Account-Nummer (UUID) von KINGPIGGY17 gebunden, nicht an den Namen. Es steht in keiner Einstellung und
+  lässt sich nicht vergeben.
+* **Eigene Badges** kann jeder gestalten: Name, Symbol, zwei Farben, Animation. Namen wie „Creator“ oder „Admin“ sind dort gesperrt.
+* Badges erscheinen neben Namen, in der Spielerliste, im Ziel-HUD und als HUD-Karte. Sehen kann sie nur, wer die Mod hat. Eigene Badges siehst nur du.
+* Grenze: Wer die Mod-Datei selbst umbaut, kann auf seinem eigenen Bildschirm alles anzeigen. Bei anderen erscheint davon nichts.
+
+## Cosmetics Studio
+
+Klick auf eine Karte = anziehen, Rechtsklick = Optionen, Herz = Favorit. Fährst du mit der Maus über eine Karte, probiert deine Figur sie
+rechts an. Die Figur drehst du mit der Maus, das Mausrad zoomt.
+
+* **244 Cosmetics**: 51 Capes (28 animiert), 42 Hüte, 25 Flügel, 12 Rücken-Items, 25 Schulter-Pets, 9 Kopf-Accessoires, 23 Masken,
+  8 Bandanas, 28 Trails, 21 Auren. Pro Platz eins, also bis zu zehn gleichzeitig. 234 sind für alle, 10 gehören zu Premium, Partner und Early
+  Access.
+* **Optionen je Cosmetic**: Größe, Position, Drehung, Farben (Original, eigene, Theme, Regenbogen, **eigener Farbverlauf** mit drei Farben),
+  Deckkraft, Leuchten, Tempo, Effekte. Capes haben dazu Form, Breite, Länge, Weichheit und Wind.
+* **Outfits**: zehn Plätze (Premium: zwanzig) zum Speichern, Umbenennen, Duplizieren, Löschen, Exportieren und Importieren (Text oder Datei).
+* **Cosmetic Creator**: Capes malen (Stift, Füllen, Stempel, Muster, Verlauf, bewegtes Licht) und Hüte zusammenbauen.
+* **Import**: PNG- und JSON-Dateien auf das Fenster ziehen oder in `config/voidvisuals/import` legen. Capes im Format des Spiels, hochkante
+  Bilder, animierte Streifen, Block- und Item-Modelle (Blockbench) und das eigene Format. Fehlerhafte Dateien werden mit Grund abgelehnt.
+* **Andere Spieler**: aus, dein Look auf allen oder Outfits für ausgewählte Spieler. Das siehst nur du.
+
+## HUD, Presets und Leistung
+
+* **HUD-Editor**: ziehen = bewegen, Mausrad = Größe, Rechtsklick = Aussehen (Deckkraft, Farben, Schrift, Schatten, Glow, Ein- und Ausblenden).
+  Ganze HUDs lassen sich speichern. Eigene Schriften: `.ttf` in `config/voidvisuals/fonts`.
+* **Preset-Studio**: erstellen, umbenennen, duplizieren, löschen, teilen (Text oder Datei), automatisch speichern. Fertige Vorlagen für PvP,
+  Performance, Minimal, Cinematic, Purple und Competitive.
+* **Performance-Center**: misst Bildrate und Bildzeiten, drei Stufen, Grenzen für Partikel und Reichweiten, Render-Optimierung.
+* **Sicherungen**: jeden Tag, vor jedem Update und vor jedem Zurücksetzen. Zurückholen im Preset-Studio.
+
+## Module
+
+* **PvP (16)**: Combo-Zähler, Reichweite, Ziel-HUD, Schaden, Herz-Warnung, Totem-Pops, Totem-Ringe, Treffer-Effekte, Treffer-Ringe,
+  Pfeil-Spur, Kill-Effekte, Kill-Hologramm, Streitkolben, Trefferfarbe, Hitboxen, Hand & Items
+* **HUD (27)**: FPS-Anzeige, CPS-Anzeige, Ping-Anzeige, Biom-Anzeige, Netzwerkstatus, Spielzeit, Server-Info, Server-IP,
+  Koordinaten, Kompass, Uhr, Speicher, Eigener Text, Rüstungs-HUD, Haltbarkeit, Badge-Anzeige, Totem-Zähler, Trank-Status, Schild-Status, Item-Zähler, Tasten, Minimap, Hotbar-Stil, Scoreboard, Fadenkreuz, Streamer-Modus, HUD-Panels
+* **Welt (26)**: Tageszeit, Klares Wetter, Fullbright, Kein Nebel, Farbfilter, Himmels-Effekte, Void-Staub, Lauf-Spur, Void-Aura, Lila
+  Aura, Energie-Aura, Blitz-Aura, Schatten-Aura, Regenbogen-Aura, Schwebende Partikel, Energie-Ringe, Animierte
+  Kreise, Blitz-Spur, Linien-Spur, Portal-Effekte, Sprung-Ringe, Abbau-Effekte, Eigener Effekt, TNT-Timer, Block-Umriss,
+  Wegpunkte
+* **Items (7)**: Boden-Items, Drop-Partikel, Item-Namen, Item-Marker, Shulker-Inhalt, Item-Schutz, Rüstung ausblenden
+* **Werkzeuge (16)**: Menü-Design, Mausspur, Verlassen bestätigen, Neu verbinden, Freelook, Rechner, Presets, Pack-Mixer, HUD verschieben,
+  FPS-Profil, Badges, Linien-System, Benachrichtigungen, Packs neu laden, **Zoom** (Test), **Chat-Uhrzeit** (Test)
+
+**Fett** = neu in 2.3, nur mit Early Access. Manche Server verbieten einzelne Module, zum Beispiel Freelook, Fullbright, Minimap oder Hitboxen. Schau vorher in die Regeln.
+
+## Updates
+
+Die Mod liest beim Start öffentliche Dateien auf GitHub (Branch `updates` in diesem Repo): neue Versionen, Rollen und Badges. Sie sendet nichts über
+dich und installiert nichts selbst. Abschalten: Info > Updates.
+
+## Grenzen
+
+* Alles läuft auf deinem Computer. Wer die Mod-Datei selbst umbaut, kann auf seinem eigenen Bildschirm alles freischalten. Rollen oder Badges
+  für andere kann er trotzdem nicht ausstellen, dafür fehlt ihm der Schlüssel.
+* Nicht mit anderen Mods getestet (zum Beispiel Sodium, Iris). Der Test lief ohne echte Grafikkarte, FPS-Werte gibt es deshalb nicht.
+* Cosmetics sieht nur, wer die Mod selbst hat, und zwar nur seine eigenen. Damit andere sie sehen, bräuchte es einen Server, der sie verteilt.
+* Schadenszahlen und Ziel-HUD zeigen nur, was der Server an Leben mitschickt.
+* Preset „Competitive“ lässt Module weg, die Server üblicherweise verbieten. Was erlaubt ist, entscheidet trotzdem der Server.
+
+## Lizenz
+
+© 2026 KINGPIGGY17. Alle Rechte vorbehalten. Spielen und Videos machen ist erlaubt. Verändern, weiterverbreiten, verkaufen oder Teile
+übernehmen geht nur mit schriftlicher Erlaubnis von KINGPIGGY17. Nur KINGPIGGY17 darf die Lizenz ändern. Der ganze Text steht in `LICENSE`.
+
+Nicht von KINGPIGGY17: die sechs Schriften Orbitron, Rajdhani, Exo 2, JetBrains Mono, Quicksand und Audiowide. Sie stehen unter der SIL Open
+Font License, die Texte liegen in `assets/voidvisuals/font/licenses`. Alle Bilder, Modelle, Badges und Cosmetics sind selbst gemacht.

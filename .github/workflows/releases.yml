@@ -1,0 +1,43 @@
+name: Versionen veröffentlichen
+
+# Legt für jeden Ordner in "versionen" eine Release an oder bringt ihre Beschreibung auf den neuesten Stand.
+# Neue Version: Ordner versionen/<Nummer> mit titel.txt, beschreibung.md und der JAR-Datei hochladen.
+
+on:
+  push:
+    branches: [main]
+    paths: ["versionen/**", ".github/workflows/releases.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: releases
+
+jobs:
+  releases:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Releases anlegen und beschreiben
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newest=$(ls versionen | sort -V | tail -1)
+          for v in $(ls versionen | sort -V); do
+            d="versionen/$v"
+            latest=false
+            if [ "$v" = "$newest" ]; then latest=true; fi
+            if gh release view "v$v" > /dev/null 2>&1; then
+              gh release edit "v$v" --title "$(cat "$d/titel.txt")" --notes-file "$d/beschreibung.md" --latest=$latest
+              for jar in "$d"/*.jar; do
+                if [ -f "$jar" ]; then gh release upload "v$v" "$jar" --clobber; fi
+              done
+            elif ls "$d"/*.jar > /dev/null 2>&1; then
+              gh release create "v$v" "$d"/*.jar --target "$GITHUB_SHA" --title "$(cat "$d/titel.txt")" --notes-file "$d/beschreibung.md" --latest=$latest
+            else
+              echo "Übersprungen: $v hat weder eine Release noch eine JAR-Datei"
+            fi
+          done
+          gh release list --limit 50
