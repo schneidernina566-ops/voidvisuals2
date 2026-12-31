@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "voidvisuals",
+	"version": "${version}",
+	"name": "Void Visuals",
+	"description": "Purple visual client: 69 modules for PvP, HUD, world and items, Cosmetics Studio with 119 capes, hats, wings, pets and auras, cape physics, cape painter and hat builder, VFX studio with own particles, 10 themes, animated backgrounds, HUD editor and pack mixer. Client-side only.",
+	"authors": ["KINGPIGGY17"],
+	"license": "All Rights Reserved (KINGPIGGY17)",
+	"icon": "assets/voidvisuals/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["de.voidvisuals.client.VoidVisualsClient"]
+	},
+	"mixins": [
+		{
+			"config": "voidvisuals.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

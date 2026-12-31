@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "voidvisuals-gametest",
+	"version": "1.0.0",
+	"name": "Void Visuals game test",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": ["de.voidvisuals.gametest.VoidVisualsGameTest"]
+	},
+	"depends": { "voidvisuals": "*" }
+}

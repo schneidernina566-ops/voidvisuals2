@@ -1,0 +1,32 @@
+{
+ "required": true,
+ "package": "de.voidvisuals.client.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "client": [
+  "AvatarRendererMixin",
+  "CameraMixin",
+  "CapeLayerMixin",
+  "ClientPacketListenerMixin",
+  "ContainerScreenMixin",
+  "EntityRotationsAccess",
+  "FogRendererMixin",
+  "GameRendererAccess",
+  "GuiGraphicsAccess",
+  "GuiMixin",
+  "HumanoidArmorLayerMixin",
+  "ItemEntityRendererMixin",
+  "ItemInHandRendererMixin",
+  "ItemStackMixin",
+  "LevelMixin",
+  "LevelRendererMixin",
+  "LightTextureMixin",
+  "LivingEntityMixin",
+  "LocalPlayerMixin",
+  "MouseHandlerMixin",
+  "OverlayTextureAccess",
+  "ScreenMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}
