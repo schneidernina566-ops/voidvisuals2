@@ -20,7 +20,7 @@ public final class Importer {
 	/** Result of the check of one file. error is null when the file can be used. */
 	public static final class Entry {
 		public final Path file;
-		public final String name;
+		public String name;
 		public final boolean model;
 		public String error;
 		public String[] args = {};
@@ -29,6 +29,9 @@ public final class Importer {
 		public Slot slot;
 		/** Ready to be tried on before it is imported. */
 		public Cosmetic preview;
+		/** Exported by this mod: one file with everything, the place on the body is fixed. */
+		public boolean design;
+		private JsonObject recipe;
 		private Slot built;
 		private CapeImage cape;
 		private JsonObject json;
@@ -125,6 +128,11 @@ public final class Importer {
 		try {
 			if (e.model) {
 				e.json = Creations.json(e.file);
+				if (Creations.isDesign(e.json)) {
+					design(e);
+					e.built = e.slot;
+					return e;
+				}
 				Path t = texture(e.file, e.json);
 				if (t == null) {
 					throw new Invalid("The texture is missing: put %s next to the model", e.name + ".png");
@@ -160,6 +168,45 @@ public final class Importer {
 			e.args = new String[0];
 		}
 		return e;
+	}
+
+	/** Reads a file that was exported by this mod. */
+	private static void design(Entry e) throws Invalid {
+		JsonObject info = part(e.json, "info");
+		Slot slot = Slot.byId(Creations.text(info, "slot", ""));
+		if (slot == null || slot == Slot.AURA || slot == Slot.TRAIL) {
+			throw new Invalid("The structure of the model is wrong");
+		}
+		byte[] png;
+		try {
+			png = java.util.Base64.getDecoder().decode(Creations.text(e.json, "texture", ""));
+		} catch (IllegalArgumentException x) {
+			throw new Invalid("The picture is damaged and can't be read");
+		}
+		e.design = true;
+		e.slot = slot;
+		e.name = Creations.text(info, "name", e.name).strip();
+		e.texture = Creations.picture(png);
+		e.recipe = info.has("recipe") && info.get("recipe").isJsonObject() ? info.getAsJsonObject("recipe") : null;
+		if (slot == Slot.CAPE) {
+			e.cape = Creations.cape(info, e.texture);
+			e.info = e.texture.w() + " x " + e.texture.h();
+			e.preview = new Cosmetic("custom/import_" + e.name.hashCode(), slot, e.name, e.cape.moving(), true);
+			e.preview.image = e.cape;
+			Textures.forget(e.preview.id);
+			return;
+		}
+		ModelData m = ModelData.parse(part(e.json, "model"), slot, e.texture.px(), e.texture.w(), e.texture.h());
+		e.info = m.count / 6 + " / " + ModelData.MAX_CUBES;
+		e.preview = new Cosmetic("custom/import_" + e.name.hashCode() + "_" + slot.id, slot, e.name, false, true).model(() -> m);
+		e.preview.model();
+	}
+
+	private static JsonObject part(JsonObject o, String key) throws Invalid {
+		if (!o.has(key) || !o.get(key).isJsonObject()) {
+			throw new Invalid("The structure of the model is wrong");
+		}
+		return o.getAsJsonObject(key);
 	}
 
 	/** Seconds per picture from an optional .mcmeta file. */
@@ -201,9 +248,14 @@ public final class Importer {
 			if (!base.matches("[\\p{L}\\p{N} _.()+-]{1,120}") || base.startsWith(".")) {
 				continue;
 			}
-			Path p = model.resolveSibling(base + ".png");
-			if (Files.isRegularFile(p)) {
-				return p;
+			try {
+				Path p = model.resolveSibling(base + ".png");
+				if (Files.isRegularFile(p)) {
+					return p;
+				}
+			} catch (java.nio.file.InvalidPathException x) {
+				// this system has no such letters in file names
+				VoidVisuals.LOGGER.debug("Skipped texture name: {}", x.getMessage());
 			}
 		}
 		return null;
@@ -211,7 +263,7 @@ public final class Importer {
 
 	/** Changes the place of a model and checks it again. */
 	public static void slot(Entry e, Slot slot) {
-		if (e.model && slot.model() && slot != e.slot) {
+		if (e.model && !e.design && slot.model() && slot != e.slot) {
 			e.slot = slot;
 			check(e);
 		}
@@ -221,6 +273,9 @@ public final class Importer {
 	public static Cosmetic take(Entry e) throws IOException, Invalid {
 		if (e.error != null || e.built != e.slot) {
 			throw new Invalid("The file could not be read");
+		}
+		if (e.design) {
+			return e.slot == Slot.CAPE ? Creations.saveCape(null, e.name, e.cape, e.recipe) : Creations.saveModel(null, e.slot, e.name, part(e.json, "model"), e.texture, e.recipe);
 		}
 		String name = e.name.replace('_', ' ').replace('-', ' ').strip();
 		name = name.isEmpty() ? "Import" : Character.toUpperCase(name.charAt(0)) + name.substring(1);

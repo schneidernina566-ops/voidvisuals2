@@ -2,6 +2,7 @@ package de.voidvisuals.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import de.voidvisuals.VoidVisuals;
+import de.voidvisuals.client.badges.OfficialList;
 import de.voidvisuals.client.cosmetics.Cosmetics;
 import de.voidvisuals.client.features.Combat;
 import de.voidvisuals.client.features.Crosshair;
@@ -11,10 +12,17 @@ import de.voidvisuals.client.features.Tweaks;
 import de.voidvisuals.client.features.Waypoints;
 import de.voidvisuals.client.features.WorldFx;
 import de.voidvisuals.client.gui.VoidScreen;
-import de.voidvisuals.client.hud.HudEditorScreen;
+import de.voidvisuals.client.gui.HudEditorScreen;
+import de.voidvisuals.client.hud.HudLayout;
+import de.voidvisuals.client.hud.NetStats;
+import de.voidvisuals.client.hud.PlayTime;
 import de.voidvisuals.client.hud.HudRenderer;
+import de.voidvisuals.client.profiles.Backups;
+import de.voidvisuals.client.profiles.ProfileManager;
+import de.voidvisuals.client.ui.Fonts;
 import de.voidvisuals.client.vfx.Vfx;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
@@ -43,6 +51,9 @@ public final class VoidVisualsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		VoidConfig.load();
+		Backups.daily();
+		OfficialList.load();
+		Fonts.scan();
 		Combat.register();
 		Tweaks.register();
 		Cosmetics.register();
@@ -72,8 +83,20 @@ public final class VoidVisualsClient implements ClientModInitializer {
 				VoidConfig cfg = VoidConfig.get();
 				cfg.set("fullbright", !cfg.isOn("fullbright"));
 				VoidConfig.save();
-				message(mc, "Fullbright: " + Lang.tr(cfg.isOn("fullbright") ? "On" : "Off"));
+				if (VoidConfig.flag("notify.on") && VoidConfig.flag("notify.module")) {
+					Notify.module("Fullbright", cfg.isOn("fullbright"));
+				} else {
+					message(mc, "Fullbright: " + Lang.tr(cfg.isOn("fullbright") ? "On" : "Off"));
+				}
 			}
+			if (mc.level == null) {
+				HudLayout.clear();
+				NetStats.reset();
+			}
+			PlayTime.tick(mc);
+			PerfStats.tick(mc);
+			ProfileManager.tick();
+			Updates.tick(mc);
 			Perf.tick(mc);
 			Combat.tick(mc);
 			WorldFx.tick(mc);
@@ -102,6 +125,10 @@ public final class VoidVisualsClient implements ClientModInitializer {
 			}
 		});
 
+		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> {
+			VoidConfig.save();
+			ProfileManager.flush();
+		});
 		VoidVisuals.LOGGER.info("Void Visuals {} loaded with {} modules", VoidVisuals.VERSION, Modules.ALL.size());
 	}
 

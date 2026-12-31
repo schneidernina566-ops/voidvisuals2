@@ -33,6 +33,7 @@ public final class Catalog {
 		for (CapeArt.Design d : CapeArt.ALL) {
 			Cosmetic c = new Cosmetic("cape/" + d.id(), Slot.CAPE, d.name(), d.animated(), false);
 			c.cape = d;
+			c.fresh = CapeDesigns.NEW.contains(d);
 			ALL.put(c.id, c);
 		}
 		try (Reader in = open("index.json")) {
@@ -46,7 +47,9 @@ public final class Catalog {
 				if (id.equals("mini_ghost")) {
 					add(new Cosmetic("pet/mini_enderman", Slot.PET, "Mini Enderman", true, false).model(Catalog::enderman));
 				}
-				add(new Cosmetic(slot.id + "/" + id, slot, o.get("name").getAsString(), o.get("animated").getAsBoolean(), false).model(() -> read(slot, id)));
+				Cosmetic c = new Cosmetic(slot.id + "/" + id, slot, o.get("name").getAsString(), o.get("animated").getAsBoolean(), false).model(() -> read(slot, id));
+				c.fresh = o.has("new");
+				add(c);
 			}
 		} catch (IOException | RuntimeException e) {
 			VoidVisuals.LOGGER.error("The list of cosmetics could not be read", e);
@@ -54,11 +57,13 @@ public final class Catalog {
 		for (Auras.Def d : Auras.TRAILS) {
 			Cosmetic c = new Cosmetic("trail/" + d.id(), Slot.TRAIL, d.name(), true, false);
 			c.fx = d;
+			c.fresh = Auras.TRAILS.indexOf(d) >= 10;
 			add(c);
 		}
 		for (Auras.Def d : Auras.AURAS) {
 			Cosmetic c = new Cosmetic("aura/" + d.id(), Slot.AURA, d.name(), true, false);
 			c.fx = d;
+			c.fresh = Auras.AURAS.indexOf(d) >= 10;
 			add(c);
 		}
 	}

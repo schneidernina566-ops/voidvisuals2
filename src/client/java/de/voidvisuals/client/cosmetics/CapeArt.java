@@ -15,8 +15,9 @@ import static de.voidvisuals.client.cosmetics.Paint.step;
 
 import de.voidvisuals.client.cosmetics.Paint.Canvas;
 import java.util.List;
+import java.util.stream.Stream;
 
-/** The 20 built-in cape designs. Every design is painted by code, so colors and speed can be changed. */
+/** The built-in cape designs. Every design is painted by code, so colors and speed can be changed. */
 public final class CapeArt {
 	/** Size of the outer side in pixels: 10 x 16 model pixels, four times as fine. */
 	public static final int W = 40;
@@ -31,7 +32,8 @@ public final class CapeArt {
 	public record Design(String id, String name, boolean animated, boolean glow, int c1, int c2, String fx, Painter painter) {
 	}
 
-	public static final List<Design> ALL = List.of(
+	/** The first 20 designs. */
+	private static final List<Design> FIRST = List.of(
 		new Design("void", "Void Cape", false, false, 0x6D28D9, 0xC084FC, "ember", CapeArt::voidCape),
 		new Design("purple", "Purple Cape", false, false, 0x7C3AED, 0xE9D5FF, "sparkle", CapeArt::purple),
 		new Design("lunar", "Lunar Cape", false, false, 0x4338CA, 0xFFF3C4, "sparkle", CapeArt::lunar),
@@ -52,6 +54,9 @@ public final class CapeArt {
 		new Design("aurora_waves", "Aurora Waves", true, true, 0x34F5B5, 0xA855F7, "sparkle", CapeArt::aurora),
 		new Design("rainbow_flow", "Rainbow Flow", true, true, 0xFF5CA8, 0x5CC8FF, "sparkle", CapeArt::rainbowFlow),
 		new Design("digital_glitch", "Digital Glitch", true, true, 0xE879F9, 0x22D3EE, "square", CapeArt::glitch));
+
+	/** All designs, the ones of version 2.2 come last. */
+	public static final List<Design> ALL = Stream.concat(FIRST.stream(), CapeDesigns.NEW.stream()).toList();
 
 	private CapeArt() {
 	}

@@ -6,6 +6,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import de.voidvisuals.VoidVisuals;
+import de.voidvisuals.client.badges.Badges;
+import de.voidvisuals.client.hud.HudStyle;
+import de.voidvisuals.client.profiles.Backups;
+import de.voidvisuals.client.profiles.ProfileManager;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
@@ -32,6 +36,22 @@ public final class VoidConfig {
 	/** HUD element id -> {offsetX, offsetY, scale}. */
 	public Map<String, float[]> hud = new LinkedHashMap<>();
 
+	/** HUD element id -> own look. */
+	public Map<String, HudStyle> hudStyles = new LinkedHashMap<>();
+	/** Saved HUDs of the player. */
+	public Map<String, HudPreset> hudPresets = new LinkedHashMap<>();
+
+	/** Own badges, the one that is shown ("" = the best one, "none" = none) and badges for other players on this screen. */
+	public List<Badges.Custom> badges = new ArrayList<>();
+	public String badgeOwn = "";
+	public Map<String, String> badgeFriends = new LinkedHashMap<>();
+
+	public long playedSeconds;
+	/** Version that wrote this file. */
+	public String version = "";
+	/** Options of the game before "Render optimization" changed them. */
+	public Map<String, String> gameOptions = new LinkedHashMap<>();
+
 	public String theme = "void_purple";
 	public String language = "en";
 	public String activeProfile = "";
@@ -49,6 +69,23 @@ public final class VoidConfig {
 	public List<String> mixOrder = new ArrayList<>();
 	public Map<String, String> mixPrefs = new LinkedHashMap<>();
 	public String mixName = "";
+	/** Single file -> pack that wins, stronger than the category. */
+	public Map<String, String> mixFiles = new LinkedHashMap<>();
+	public Map<String, MixProfile> mixProfiles = new LinkedHashMap<>();
+
+	/** A saved selection of the pack mixer. */
+	public static final class MixProfile {
+		public List<String> order = new ArrayList<>();
+		public Map<String, String> prefs = new LinkedHashMap<>();
+		public Map<String, String> files = new LinkedHashMap<>();
+	}
+
+	/** Places, looks and switches of all HUD modules. */
+	public static final class HudPreset {
+		public Map<String, float[]> places = new LinkedHashMap<>();
+		public Map<String, HudStyle> styles = new LinkedHashMap<>();
+		public Map<String, Boolean> modules = new LinkedHashMap<>();
+	}
 
 	public static final class Waypoint {
 		public String name = "";
@@ -164,6 +201,23 @@ public final class VoidConfig {
 		waypoints = waypoints == null ? new ArrayList<>() : waypoints;
 		mixOrder = mixOrder == null ? new ArrayList<>() : mixOrder;
 		mixPrefs = mixPrefs == null ? new LinkedHashMap<>() : mixPrefs;
+		mixFiles = mixFiles == null ? new LinkedHashMap<>() : mixFiles;
+		mixProfiles = mixProfiles == null ? new LinkedHashMap<>() : mixProfiles;
+		hudStyles = hudStyles == null ? new LinkedHashMap<>() : hudStyles;
+		hudPresets = hudPresets == null ? new LinkedHashMap<>() : hudPresets;
+		badges = badges == null ? new ArrayList<>() : badges;
+		badgeFriends = badgeFriends == null ? new LinkedHashMap<>() : badgeFriends;
+		badgeOwn = badgeOwn == null ? "" : badgeOwn;
+		version = version == null ? "" : version;
+		gameOptions = gameOptions == null ? new LinkedHashMap<>() : gameOptions;
+		playedSeconds = Math.max(0, playedSeconds);
+		hud.values().removeIf(q -> q == null || q.length < 3 || !Float.isFinite(q[0]) || !Float.isFinite(q[1]) || !Float.isFinite(q[2]));
+		hudStyles.values().removeIf(java.util.Objects::isNull);
+		hudStyles.values().forEach(HudStyle::normalize);
+		badges.removeIf(b -> b == null || !b.valid());
+		badgeFriends.values().removeIf(java.util.Objects::isNull);
+		mixProfiles.values().removeIf(m -> m == null || m.order == null || m.prefs == null || m.files == null);
+		hudPresets.values().removeIf(q -> q == null || q.places == null || q.styles == null || q.modules == null);
 		theme = theme == null ? "void_purple" : theme;
 		language = language == null ? "en" : language;
 		activeProfile = activeProfile == null ? "" : activeProfile;
@@ -205,6 +259,41 @@ public final class VoidConfig {
 		return GSON.toJson(this);
 	}
 
+	/** Names of fields that belong to the player and not to a preset. They are never shared or replaced. */
+	private static final String[] PERSONAL = {"waypoints", "guarded", "language", "badges", "badgeOwn", "badgeFriends", "playedSeconds", "version", "gameOptions", "recent", "savedColors", "backgrounds",
+		"hudPresets", "mixOrder", "mixPrefs", "mixName", "mixFiles", "mixProfiles", "activeProfile"};
+
+	/** All settings without personal things like places, own badges or play time. */
+	public JsonObject shareable() {
+		JsonObject o = GSON.toJsonTree(this).getAsJsonObject();
+		for (String p : PERSONAL) {
+			o.remove(p);
+		}
+		return o;
+	}
+
+	/** Copies the personal things of another config into this one. */
+	public void keepPersonal(VoidConfig old) {
+		waypoints = old.waypoints;
+		guarded = old.guarded;
+		language = old.language;
+		badges = old.badges;
+		badgeOwn = old.badgeOwn;
+		badgeFriends = old.badgeFriends;
+		playedSeconds = old.playedSeconds;
+		version = old.version;
+		gameOptions = old.gameOptions;
+		recent = old.recent;
+		savedColors = old.savedColors;
+		backgrounds = old.backgrounds;
+		hudPresets = old.hudPresets;
+		mixOrder = old.mixOrder;
+		mixPrefs = old.mixPrefs;
+		mixName = old.mixName;
+		mixFiles = old.mixFiles;
+		mixProfiles = old.mixProfiles;
+	}
+
 	/** Parses a config, returns null when the text is not a valid config. */
 	public static VoidConfig fromJson(Reader reader) {
 		try {
@@ -227,9 +316,12 @@ public final class VoidConfig {
 		save();
 	}
 
-	private static Path path() {
+	public static Path path() {
 		return FabricLoader.getInstance().getConfigDir().resolve("voidvisuals.json");
 	}
+
+	/** Version that was used before this one, null when nothing changed. */
+	public static String updatedFrom;
 
 	public static void load() {
 		Path path = path();
@@ -242,6 +334,11 @@ public final class VoidConfig {
 			}
 			if (loaded != null) {
 				instance = loaded;
+				if (!loaded.version.equals(VoidVisuals.VERSION)) {
+					// the first start of a new version: keep everything as it was before
+					updatedFrom = loaded.version.isEmpty() ? "2.1" : loaded.version;
+					Backups.create("before_" + VoidVisuals.VERSION);
+				}
 			} else {
 				// keep the broken file so nothing is lost
 				VoidVisuals.LOGGER.error("{} is not valid, using defaults. The old file is kept as .broken", path);
@@ -257,22 +354,26 @@ public final class VoidConfig {
 
 	public static void save() {
 		Path path = path();
+		instance.version = VoidVisuals.VERSION;
+		ProfileManager.changed();
 		try {
 			Files.createDirectories(path.getParent());
-			try (Writer writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+			// first a second file, so that a crash while writing never damages the old one
+			Path part = path.resolveSibling("voidvisuals.json.part");
+			try (Writer writer = Files.newBufferedWriter(part, StandardCharsets.UTF_8)) {
 				GSON.toJson(instance, writer);
 			}
+			Files.move(part, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
 		} catch (IOException e) {
 			VoidVisuals.LOGGER.error("Could not save {}", path, e);
 		}
 	}
 
-	/** Back to defaults. Waypoints, language and the guard list stay. */
+	/** Back to defaults. Personal things like waypoints, badges, language and the guard list stay. */
 	public static void reset() {
+		Backups.create("before_reset");
 		VoidConfig fresh = new VoidConfig();
-		fresh.language = instance.language;
-		fresh.waypoints = instance.waypoints;
-		fresh.guarded = instance.guarded;
+		fresh.keepPersonal(instance);
 		instance = fresh;
 		save();
 	}

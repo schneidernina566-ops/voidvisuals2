@@ -359,6 +359,70 @@ abstract class Ui extends Screen {
 		zone(id, x, y, w, h, false, (mx, my) -> click.run(), null);
 	}
 
+	/** Small card with a number: icon, label and value. */
+	void stat(GuiGraphics g, float x, float y, float w, float h, String icon, String label, String value, int color) {
+		Theme.Palette p = p();
+		float hv = Fx.hover("st:" + label + Math.round(x), hover(x, y, w, h));
+		card(g, x, y, w, h, hv * 0.6f, 0.25f);
+		Draw.round(g, x + 5, y + h / 2 - 8, 16, 16, 5, Draw.c(color, 0.20f));
+		Draw.icon(g, icon, x + 7.5f, y + h / 2 - 5.5f, 11, Draw.c(Theme.mix(color, 0xFFFFFF, 0.35f), 1f));
+		float room = w - 30;
+		String l = tr(label);
+		float k = Math.max(0.6f, Math.min(0.78f, room / Math.max(1, font.width(l))));
+		Draw.text(g, Draw.fit(l, (int) (room / k)), x + 26, y + h / 2 - 8.5f, k, Draw.c(p.muted(), 1f));
+		float q = Math.max(0.65f, Math.min(1f, room / Math.max(1, font.width(value))));
+		Draw.text(g, Draw.fit(value, (int) (room / q)), x + 26, y + h / 2 + 0.5f + (1 - q) * 3, q, Draw.c(p.text(), 1f));
+	}
+
+	/** Big title of a page with an icon and one line below it. */
+	int head(GuiGraphics g, String icon, String title, String text, int x, int y, int w) {
+		Theme.Palette p = p();
+		Draw.glow(g, x + 1, y + 1, 22, 22, 9, Draw.c(p.accent(), 0.45f * Fx.pulse(0)));
+		Draw.gradV(g, x + 1, y + 1, 22, 22, 7, Draw.c(p.accent(), 0.95f), Draw.c(p.accent2(), 0.75f));
+		Draw.shine(g, x + 1, y + 1, 22, 11, 7, 0.22f);
+		Draw.icon(g, icon, x + 5.5f, y + 5.5f, 13, Draw.c(0xFFFFFF, 1f));
+		Draw.text(g, tr(title), x + 30, y + 2, 1.25f, Draw.c(p.text(), 1f));
+		String t = tr(text);
+		float k = Math.max(0.7f, Math.min(0.85f, (w - 34f) / Math.max(1, font.width(t))));
+		Draw.text(g, Draw.fit(t, (int) ((w - 34) / k)), x + 30, y + 15.5f, k, Draw.c(p.muted(), 1f));
+		return y + 31;
+	}
+
+	/** Line chart of a row of numbers. */
+	void graph(GuiGraphics g, float x, float y, float w, float h, float[] v, float max, int color, int color2) {
+		Theme.Palette p = p();
+		Draw.gradV(g, x, y, w, h, 5, Draw.c(p.top(), 0.85f), Draw.c(p.panel(), 0.85f));
+		for (int i = 1; i < 4; i++) {
+			Draw.tex(g, Draw.BAND, x + 4, y + h * i / 4f, w - 8, 0.8f, Draw.c(p.border(), 0.5f));
+		}
+		if (v.length > 1) {
+			float step = (w - 8) / (v.length - 1);
+			for (int i = 1; i < v.length; i++) {
+				float a = y + h - 4 - (h - 10) * Math.min(1f, v[i - 1] / max);
+				float b = y + h - 4 - (h - 10) * Math.min(1f, v[i] / max);
+				float k = i / (float) v.length;
+				int c = Theme.mix(color, color2, k);
+				float low = Math.max(a, b);
+				g.fillGradient(Math.round(x + 4 + (i - 1) * step), Math.round(low), Math.round(x + 4 + i * step), Math.round(y + h - 3), Draw.c(c, 0.28f), Draw.c(c, 0.02f));
+				Draw.segment(g, x + 4 + (i - 1) * step, a, x + 4 + i * step, b, 2.4f, Draw.c(c, 1f));
+			}
+			float last = y + h - 4 - (h - 10) * Math.min(1f, v[v.length - 1] / max);
+			Draw.orb(g, x + w - 4, last, 7, Draw.c(color2, 0.8f * Fx.pulse(1)));
+			Draw.tex(g, Draw.DISC, x + w - 5.5f, last - 1.5f, 3, 3, Draw.c(0xFFFFFF, 1f));
+		}
+		Draw.line(g, x, y, w, h, 5, Draw.c(p.border(), 0.9f));
+	}
+
+	/** Opens a folder of this mod on the computer. */
+	void folder(java.nio.file.Path p) {
+		try {
+			java.nio.file.Files.createDirectories(p);
+			Util.getPlatform().openPath(p);
+		} catch (java.io.IOException e) {
+			de.voidvisuals.client.Notify.error("The folder could not be opened");
+		}
+	}
+
 	void hint(GuiGraphics g, String text) {
 		g.setTooltipForNextFrame(font, font.split(Component.literal(tr(text)), 190), mouseX, mouseY);
 	}

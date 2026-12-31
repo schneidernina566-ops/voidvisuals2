@@ -3,7 +3,10 @@ package de.voidvisuals.client.gui;
 import de.voidvisuals.VoidVisuals;
 import de.voidvisuals.client.Modules;
 import de.voidvisuals.client.Setting;
+import de.voidvisuals.client.Notify;
 import de.voidvisuals.client.VoidConfig;
+import de.voidvisuals.client.badges.Badge;
+import de.voidvisuals.client.badges.Badges;
 import de.voidvisuals.client.VoidVisualsClient;
 import de.voidvisuals.client.cosmetics.Cards;
 import de.voidvisuals.client.cosmetics.Catalog;
@@ -41,8 +44,8 @@ import org.lwjgl.glfw.GLFW;
 public final class CosmeticsScreen extends Window {
 	enum Page {
 		BACK("Void Visuals", "back", null), ALL("All", "grid", null), FAVORITES("Favorites", "heart", null), CAPE(Slot.CAPE), HAT(Slot.HAT), WINGS(Slot.WINGS), BACKS(Slot.BACK), PET(Slot.PET), HEAD(Slot.HEAD),
-		MASK(Slot.MASK), BANDANA(Slot.BANDANA), TRAIL(Slot.TRAIL), AURA(Slot.AURA), ANIMATED("Animated Cosmetics", "film", null), CUSTOM("Custom Cosmetics", "logo", null),
-		OUTFITS("Outfits", "hanger", null), CREATOR("Cosmetic Creator", "brush", null), IMPORT("Import", "folder", null), SETTINGS("Settings", "gear", null), ITEM("", "", null);
+		MASK(Slot.MASK), BANDANA(Slot.BANDANA), TRAIL(Slot.TRAIL), AURA(Slot.AURA), ANIMATED("Animated Cosmetics", "film", null), NEW("New in 2.2", "sparkles", null), CUSTOM("Custom Cosmetics", "logo", null),
+		BADGES("Badges", "badge", null), OUTFITS("Outfits", "hanger", null), CREATOR("Cosmetic Creator", "brush", null), IMPORT("Import", "folder", null), SETTINGS("Settings", "gear", null), ITEM("", "", null);
 
 		final String label;
 		final String icon;
@@ -59,12 +62,12 @@ public final class CosmeticsScreen extends Window {
 		}
 
 		boolean grid() {
-			return slot != null || this == ALL || this == FAVORITES || this == ANIMATED || this == CUSTOM;
+			return slot != null || this == ALL || this == FAVORITES || this == ANIMATED || this == NEW || this == CUSTOM;
 		}
 
 		/** Small gaps group the entries of the sidebar. */
 		int gap() {
-			return this == BACK ? 0 : ordinal() < OUTFITS.ordinal() ? 5 : 10;
+			return this == BACK ? 0 : ordinal() < BADGES.ordinal() ? 5 : 10;
 		}
 	}
 
@@ -88,6 +91,7 @@ public final class CosmeticsScreen extends Window {
 	private final Map<String, Float> angles = new HashMap<>();
 	private final List<Cards.Card> cards = new ArrayList<>();
 	private final Creator creator = new Creator(this);
+	private final BadgesPage badges = new BadgesPage(this);
 	private List<Importer.Entry> files = List.of();
 	private boolean turning;
 	private double turnX;
@@ -190,8 +194,14 @@ public final class CosmeticsScreen extends Window {
 		}
 	}
 
+	/** Message about a change of the look. */
+	private static void told(String title, String text) {
+		Notify.push(Notify.Kind.COSMETICS, title, text);
+	}
+
 	private void wear(Cosmetic c, float x, float y) {
 		boolean on = Wardrobe.toggle(c);
+		told(c.name, on ? "Now worn" : "Taken off");
 		flipped(on, x, y);
 	}
 
@@ -261,6 +271,7 @@ public final class CosmeticsScreen extends Window {
 			case ALL -> true;
 			case FAVORITES -> Wardrobe.favorite(c);
 			case ANIMATED -> c.animated;
+			case NEW -> c.fresh;
 			case CUSTOM -> c.custom;
 			default -> c.slot == q.slot;
 		};
@@ -293,7 +304,7 @@ public final class CosmeticsScreen extends Window {
 				continue;
 			}
 			float y = y0 + q.ordinal() * 19 + q.gap();
-			if (q == Page.ALL || q == Page.OUTFITS) {
+			if (q == Page.ALL || q == Page.BADGES) {
 				Draw.tex(g, Draw.BAND, x + 4, y - 3.5f, w - 8, 1, Draw.c(p.accent(), 0.6f));
 			}
 			boolean sel = q == shown;
@@ -367,6 +378,7 @@ public final class CosmeticsScreen extends Window {
 		int y = top + 3 - Math.round(scroll) + Math.round((1f - in) * 14f);
 		int end = switch (page) {
 			case ITEM -> options(g, x, y, w);
+			case BADGES -> badges.draw(g, x, y, w);
 			case OUTFITS -> outfits(g, x, y, w);
 			case CREATOR -> creator.draw(g, x, y, w, bottom - top);
 			case IMPORT -> imports(g, x, y, w);
@@ -587,6 +599,8 @@ public final class CosmeticsScreen extends Window {
 			centeredFit(g, t, cx, y + 5, w - 10, p.light());
 		} else if (page == Page.ITEM && item != null) {
 			centeredFit(g, item.name, cx, y + 5, w - 10, p.text());
+		} else {
+			nameTag(g, cx, y + 5, w - 12);
 		}
 		float side = x + w - 17;
 		iconButton(g, "spin", side, low - 47, 14, "rotate", spin, () -> spin = !spin);
@@ -628,8 +642,27 @@ public final class CosmeticsScreen extends Window {
 				} else {
 					setPage(pageOf(s));
 				}
-			}, (mx, my) -> Wardrobe.takeOff(s));
+			}, (mx, my) -> {
+				if (it != null) {
+					told(it.c().name, "Taken off");
+				}
+				Wardrobe.takeOff(s);
+			});
 		}
+	}
+
+	/** Own name with the badge in front of it, as others with the mod see it. */
+	private void nameTag(GuiGraphics g, float cx, float y, float room) {
+		String name = minecraft.getUser().getName();
+		Badge b = Badges.of(minecraft.player != null ? minecraft.player.getUUID() : minecraft.getUser().getProfileId(), name);
+		if (b == null) {
+			centeredFit(g, name, cx, y, room, p().muted());
+			return;
+		}
+		String s = Draw.fit(name, (int) room - 13);
+		float left = cx - (font.width(s) + 12) / 2f;
+		Badges.draw(g, b, left + 4.5f, y + 3.5f, 10, 1f);
+		Draw.text(g, s, left + 12, y, Draw.c(p().text(), 1f));
 	}
 
 	private static Page pageOf(Slot s) {
@@ -676,7 +709,7 @@ public final class CosmeticsScreen extends Window {
 		}
 		y = rows(g, c, o, x, y, w, "Size and shape", Opt.STYLE, Opt.SHAPE, Opt.SIDE, Opt.SIZE, Opt.WIDTH, Opt.LENGTH, Opt.INTENSITY, Opt.DENSITY, Opt.LIFE, Opt.GROUND);
 		y = rows(g, c, o, x, y, w, "Position", Opt.X, Opt.Y, Opt.Z, Opt.PITCH, Opt.YAW, Opt.ROLL);
-		y = rows(g, c, o, x, y, w, "Colors", Opt.MODE, Opt.C1, Opt.C2, Opt.TINT, Opt.OPACITY, Opt.GLOW);
+		y = rows(g, c, o, x, y, w, "Colors", Opt.MODE, Opt.GRAD, Opt.C1, Opt.C2, Opt.C3, Opt.FLOW, Opt.TINT, Opt.OPACITY, Opt.GLOW);
 		y = rows(g, c, o, x, y, w, "Movement and effects", Opt.SPEED, Opt.FLAP, Opt.SPREAD, Opt.SWAY, Opt.SOFT, Opt.WIND, Opt.FX);
 		return y;
 	}
@@ -697,8 +730,20 @@ public final class CosmeticsScreen extends Window {
 				creator.edit(c);
 			});
 		}
+		button(g, "export_design", c.editable() ? x + bw + 6 : x, y, bw, 17, "Export design", "upload", () -> {
+			try {
+				say(String.format(tr("Saved as %s"), Creations.export(c).getFileName()), false);
+				folder(Wardrobe.folder().resolve("designs"));
+			} catch (IOException | ModelData.Invalid e) {
+				VoidVisuals.LOGGER.error("Design could not be exported", e);
+				say("The file could not be written", true);
+			}
+		});
+		if (c.editable()) {
+			y += 20;
+		}
 		boolean sure = confirm.equals("del" + c.id);
-		button(g, "delete", c.editable() ? x + bw + 6 : x, y, bw, 17, sure ? "Click again" : "Delete", "trash", () -> {
+		button(g, "delete", c.editable() ? x : x + bw + 6, y, bw, 17, sure ? "Click again" : "Delete", "trash", () -> {
 			if (!sure) {
 				confirm = "del" + c.id;
 				return;
@@ -752,7 +797,7 @@ public final class CosmeticsScreen extends Window {
 
 	private int outfits(GuiGraphics g, int x, int y, int w) {
 		Theme.Palette p = p();
-		y += para(g, "Save up to five looks and change between them with one click.", x + 2, y, w - 4, p.muted()) + 4;
+		y += para(g, "Save up to ten looks and change between them with one click.", x + 2, y, w - 4, p.muted()) + 4;
 		y = statusLine(g, x, y);
 		cards.clear();
 		for (int i = 0; i < Wardrobe.OUTFITS; i++) {
@@ -777,7 +822,7 @@ public final class CosmeticsScreen extends Window {
 		}
 		int at = Wardrobe.add(o, -1);
 		if (at < 0) {
-			say("All five places are full. Delete an outfit first.", true);
+			say("All ten places are full. Delete an outfit first.", true);
 		} else {
 			say(o.missing > 0 ? "Outfit added, some parts are not available here" : "Outfit added", false);
 		}
@@ -824,6 +869,7 @@ public final class CosmeticsScreen extends Window {
 		float load = Math.min(84, room - 5 * 18 - 4);
 		button(g, "load" + i, bx, y + 23, load, 16, active ? "Worn" : "Put on", load < 60 ? null : "check", () -> {
 			Wardrobe.apply(i);
+			told(o.name, "Outfit loaded");
 			say("Outfit loaded", false);
 		});
 		bx += load + 4;
@@ -847,7 +893,7 @@ public final class CosmeticsScreen extends Window {
 				Wardrobe.store(i);
 				say("Outfit saved", false);
 			}
-			case 1 -> say(Wardrobe.duplicate(i) < 0 ? "All five places are full. Delete an outfit first." : "Outfit duplicated", Wardrobe.outfit(i) == null);
+			case 1 -> say(Wardrobe.duplicate(i) < 0 ? "All ten places are full. Delete an outfit first." : "Outfit duplicated", Wardrobe.outfit(i) == null);
 			case 2 -> {
 				minecraft.keyboardHandler.setClipboard(Wardrobe.code(o));
 				say("Copied. Send the text to a friend with Void Visuals.", false);
@@ -881,15 +927,6 @@ public final class CosmeticsScreen extends Window {
 		}
 	}
 
-	private void folder(Path p) {
-		try {
-			Files.createDirectories(p);
-			Util.getPlatform().openPath(p);
-		} catch (IOException e) {
-			say("The folder could not be opened", true);
-		}
-	}
-
 	// ----- import ------------------------------------------------------------------------------------
 
 	private int imports(GuiGraphics g, int x, int y, int w) {
@@ -914,10 +951,10 @@ public final class CosmeticsScreen extends Window {
 			int h = ok ? 42 : 22 + lines * 10;
 			float hv = Fx.hover("file:" + e.file, hover(x, y, w, h));
 			card(g, x, y, w, h, hv, draft != null && draft == e.preview ? 1 : 0);
-			Draw.icon(g, ok ? e.model ? e.slot.icon : "cape" : "close", x + 6, y + 5, 13, Draw.c(ok ? p.light() : 0xFF8FA6, 1f));
+			Draw.icon(g, ok ? e.slot.icon : "close", x + 6, y + 5, 13, Draw.c(ok ? p.light() : 0xFF8FA6, 1f));
 			Draw.text(g, Draw.fit(e.name, w - 90), x + 25, y + 5, Draw.c(p.text(), 1f));
 			if (ok) {
-				String info = e.model ? tr("Cubes") + " " + e.info : e.info;
+				String info = e.model && e.slot != Slot.CAPE ? tr("Cubes") + " " + e.info : e.info;
 				Draw.text(g, info, x + w - 6 - font.width(info) * 0.8f, y + 6, 0.8f, Draw.c(p.muted(), 1f));
 				float third = (w - 31 - 8) / 3f;
 				button(g, "try_" + e.file, x + 25, y + 20, third, 16, "Try on", "eye", () -> {
@@ -926,7 +963,7 @@ public final class CosmeticsScreen extends Window {
 						focus(e.slot);
 					}
 				});
-				if (e.model) {
+				if (e.model && !e.design) {
 					button(g, "place_" + e.file, x + 25 + third + 4, y + 20, third, 16, e.slot.one, e.slot.icon, () -> {
 						Slot[] all = Slot.values();
 						Slot next = e.slot;
@@ -960,7 +997,7 @@ public final class CosmeticsScreen extends Window {
 		}
 		y = section(g, "What works", x, y + 4, w);
 		for (String s : new String[] {"Capes: PNG files like the ones of the game (64 x 32 and larger) or any upright picture.", "Animated capes: several pictures below each other in one PNG, optional with a .mcmeta file.",
-			"Hats, wings, masks and more: block or item models (JSON, for example from Blockbench) with one PNG texture of the same name.", "Limits: 4 MB per file, pictures up to 1024 pixels wide, 1024 cubes per model. Files with errors are never loaded."}) {
+			"Hats, wings, masks and more: block or item models (JSON, for example from Blockbench) with one PNG texture of the same name.", "Designs of friends: the file from \"Export design\", it contains everything.", "Limits: 4 MB per file, pictures up to 1024 pixels wide, 1024 cubes per model. Files with errors are never loaded."}) {
 			Draw.tex(g, Draw.DISC, x + 3, y + 3, 3, 3, Draw.c(p.accent2(), 1f));
 			y += para(g, s, x + 10, y, w - 14, p.muted()) + 3;
 		}

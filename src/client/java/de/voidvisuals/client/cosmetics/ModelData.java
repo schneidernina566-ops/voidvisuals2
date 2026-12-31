@@ -501,6 +501,67 @@ public final class ModelData {
 		}
 	}
 
+	private float[] spots;
+
+	/** Where every pixel of the picture lies on the model: u from left to right, v from top to bottom, both 0 to 1. */
+	synchronized float[] spots() {
+		if (spots != null) {
+			return spots;
+		}
+		float[] s = new float[texW * texH * 2];
+		java.util.Arrays.fill(s, 0.5f);
+		Matrix4f[] rest = new Matrix4f[bones.length];
+		for (int i = 0; i < bones.length; i++) {
+			Bone o = bones[i];
+			rest[i] = (o.parent >= 0 ? new Matrix4f(rest[o.parent]) : new Matrix4f()).translate(o.x, o.y, o.z).rotateZ(o.rz).rotateY(o.ry).rotateX(o.rx);
+		}
+		// wings are mirrored, so the gradient starts at the body on both sides
+		float x0 = mirror ? 0 : bounds[0];
+		float w = Math.max(0.01f, bounds[3] - x0);
+		float h = Math.max(0.01f, bounds[4] - bounds[1]);
+		float[] px = new float[4];
+		float[] py = new float[4];
+		Vector3f v = new Vector3f();
+		for (int q = 0; q < count; q++) {
+			for (int i = 0; i < 4; i++) {
+				int o = (q * 4 + i) * 5;
+				rest[owner[q * 4 + i]].transformPosition(v.set(quads[o], quads[o + 1], quads[o + 2]));
+				px[i] = (v.x - x0) / w;
+				py[i] = (v.y - bounds[1]) / h;
+			}
+			int o = q * 20;
+			float u0 = quads[o + 3] * texW;
+			float v0 = quads[o + 4] * texH;
+			float ax = quads[o + 8] * texW - u0;
+			float ay = quads[o + 9] * texH - v0;
+			float bx = quads[o + 18] * texW - u0;
+			float by = quads[o + 19] * texH - v0;
+			float det = ax * by - ay * bx;
+			if (Math.abs(det) < 0.01f) {
+				continue;
+			}
+			float u2 = quads[o + 13] * texW;
+			float v2 = quads[o + 14] * texH;
+			int xa = Math.max(0, (int) Math.floor(Math.min(u0, u2) + 0.01f));
+			int xb = Math.min(texW, (int) Math.ceil(Math.max(u0, u2) - 0.01f));
+			int ya = Math.max(0, (int) Math.floor(Math.min(v0, v2) + 0.01f));
+			int yb = Math.min(texH, (int) Math.ceil(Math.max(v0, v2) - 0.01f));
+			for (int y = ya; y < yb; y++) {
+				for (int x = xa; x < xb; x++) {
+					float du = x + 0.5f - u0;
+					float dv = y + 0.5f - v0;
+					float a = Math.max(0, Math.min(1, (du * by - dv * bx) / det));
+					float b = Math.max(0, Math.min(1, (dv * ax - du * ay) / det));
+					int at = (y * texW + x) * 2;
+					s[at] = Math.max(0, Math.min(1, px[0] + (px[1] - px[0]) * a + (px[3] - px[0]) * b));
+					s[at + 1] = Math.max(0, Math.min(1, py[0] + (py[1] - py[0]) * a + (py[3] - py[0]) * b));
+				}
+			}
+		}
+		spots = s;
+		return s;
+	}
+
 	private void grow(float x, float y, float z) {
 		bounds[0] = Math.min(bounds[0], x);
 		bounds[1] = Math.min(bounds[1], y);

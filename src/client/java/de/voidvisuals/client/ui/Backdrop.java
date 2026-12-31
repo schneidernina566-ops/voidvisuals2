@@ -27,7 +27,7 @@ public final class Backdrop {
 	}
 
 	private static int count(int base) {
-		return Math.min(MAX, Math.round(base * VoidConfig.f("backdrop.density") * Math.min(1.5f, Perf.factor())));
+		return Math.min(MAX, Math.round(base * VoidConfig.f("backdrop.density") * Math.min(1.5f, Perf.factor()) * (VoidConfig.i("perf.background") == 1 ? 0.35f : 1f)));
 	}
 
 	/** Draws the background into a rectangle. a = opacity of the whole picture. */
@@ -42,10 +42,14 @@ public final class Backdrop {
 		int bottom = shade(own ? VoidConfig.i("backdrop.bottom") : p.bottom(), bright);
 		float t = Fx.time() * VoidConfig.f("backdrop.speed");
 		float glow = VoidConfig.f("backdrop.glow") * a;
-		boolean low = Perf.low();
+		boolean low = Perf.low() || VoidConfig.i("perf.background") == 1;
 		float size = Math.max(w, h);
 
 		g.fillGradient(x, y, x + w, y + h, Theme.argb(top, a), Theme.argb(bottom, a));
+		if (VoidConfig.i("perf.background") == 2) {
+			// only the colors
+			return;
+		}
 		g.enableScissor(x, y, x + w, y + h);
 
 		int nebula = VoidConfig.i("backdrop.nebula");

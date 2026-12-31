@@ -1,6 +1,8 @@
 package de.voidvisuals.client.gui;
 
+import de.voidvisuals.client.Notify;
 import de.voidvisuals.client.Perf;
+import de.voidvisuals.client.PerfStats;
 import de.voidvisuals.client.VoidConfig;
 import de.voidvisuals.client.ui.Backdrop;
 import de.voidvisuals.client.ui.Draw;
@@ -120,6 +122,9 @@ abstract class Window extends Ui {
 	@Override
 	public void render(GuiGraphics g, int mx, int my, float partialTick) {
 		Fx.frame();
+		if (minecraft.level == null) {
+			PerfStats.frame();
+		}
 		mouseX = mx;
 		mouseY = my;
 		zones.clear();
@@ -161,6 +166,9 @@ abstract class Window extends Ui {
 		Draw.shine(g, winX, winY, winW, 40, 8, 0.05f);
 		Draw.line(g, winX, winY, winW, winH, 8, Draw.c(Theme.mix(p.accent(), p.accent2(), 0.5f + 0.5f * (float) Math.sin(Fx.time() * 0.7f * VoidConfig.f("anim.flow"))), 0.85f));
 
+		// the sidebar is a darker pane of glass inside the window
+		Draw.gradH(g, winX + 3, winY + HEAD, sideW - 3, winH - HEAD - FOOT, 7, Draw.c(0x000000, 0.22f), Draw.c(p.accent(), 0.05f));
+
 		header(g);
 		sidebar(g);
 		footer(g);
@@ -180,6 +188,7 @@ abstract class Window extends Ui {
 			picker.draw(g);
 		}
 		Draw.alpha = 1f;
+		Notify.draw(g, true);
 	}
 
 	void scrollbar(GuiGraphics g, float x, int top, int track, int max, float at, float a) {

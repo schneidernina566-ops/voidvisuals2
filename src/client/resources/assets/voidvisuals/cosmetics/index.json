@@ -132,6 +132,146 @@
 "animated": true
 },
 {
+"id": "viking_helmet",
+"slot": "hat",
+"name": "Viking Helmet",
+"animated": false,
+"new": 1
+},
+{
+"id": "knight_helmet",
+"slot": "hat",
+"name": "Knight Helmet",
+"animated": false,
+"new": 1
+},
+{
+"id": "pirate_hat",
+"slot": "hat",
+"name": "Pirate Hat",
+"animated": false,
+"new": 1
+},
+{
+"id": "chef_hat",
+"slot": "hat",
+"name": "Chef Hat",
+"animated": false,
+"new": 1
+},
+{
+"id": "graduation_cap",
+"slot": "hat",
+"name": "Graduation Cap",
+"animated": false,
+"new": 1
+},
+{
+"id": "propeller_cap",
+"slot": "hat",
+"name": "Propeller Cap",
+"animated": true,
+"new": 1
+},
+{
+"id": "baseball_cap",
+"slot": "hat",
+"name": "Baseball Cap",
+"animated": false,
+"new": 1
+},
+{
+"id": "party_hat",
+"slot": "hat",
+"name": "Party Hat",
+"animated": false,
+"new": 1
+},
+{
+"id": "jester_hat",
+"slot": "hat",
+"name": "Jester Hat",
+"animated": false,
+"new": 1
+},
+{
+"id": "glow_mushroom",
+"slot": "hat",
+"name": "Glow Mushroom",
+"animated": false,
+"new": 1
+},
+{
+"id": "frog_hat",
+"slot": "hat",
+"name": "Frog Hat",
+"animated": false,
+"new": 1
+},
+{
+"id": "unicorn_horn",
+"slot": "hat",
+"name": "Unicorn Horn",
+"animated": true,
+"new": 1
+},
+{
+"id": "deer_antlers",
+"slot": "hat",
+"name": "Deer Antlers",
+"animated": true,
+"new": 1
+},
+{
+"id": "ice_crown",
+"slot": "hat",
+"name": "Ice Crown",
+"animated": false,
+"new": 1
+},
+{
+"id": "flame_crown",
+"slot": "hat",
+"name": "Flame Crown",
+"animated": true,
+"new": 1
+},
+{
+"id": "planet_hat",
+"slot": "hat",
+"name": "Tiny Planet",
+"animated": true,
+"new": 1
+},
+{
+"id": "ufo_hat",
+"slot": "hat",
+"name": "Little UFO",
+"animated": true,
+"new": 1
+},
+{
+"id": "straw_hat",
+"slot": "hat",
+"name": "Straw Hat",
+"animated": false,
+"new": 1
+},
+{
+"id": "fox_ears",
+"slot": "hat",
+"name": "Fox Ears",
+"animated": true,
+"new": 1
+},
+{
+"id": "sprout",
+"slot": "hat",
+"name": "Happy Sprout",
+"animated": true,
+"new": 1
+},
+{
 "id": "angel_wings",
 "slot": "wings",
 "name": "Angel Wings",
@@ -190,6 +330,111 @@
 "slot": "wings",
 "name": "Phoenix Wings",
 "animated": true
+},
+{
+"id": "fairy_wings",
+"slot": "wings",
+"name": "Fairy Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "clockwork_wings",
+"slot": "wings",
+"name": "Clockwork Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "frost_wings",
+"slot": "wings",
+"name": "Frost Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "leaf_wings",
+"slot": "wings",
+"name": "Leaf Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "raven_wings",
+"slot": "wings",
+"name": "Raven Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "golden_wings",
+"slot": "wings",
+"name": "Golden Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "bat_wings",
+"slot": "wings",
+"name": "Bat Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "dragonfly_wings",
+"slot": "wings",
+"name": "Dragonfly Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "jet_wings",
+"slot": "wings",
+"name": "Jet Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "sakura_wings",
+"slot": "wings",
+"name": "Sakura Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "bone_wings",
+"slot": "wings",
+"name": "Bone Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "storm_wings",
+"slot": "wings",
+"name": "Storm Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "aurora_wings",
+"slot": "wings",
+"name": "Aurora Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "pixel_wings",
+"slot": "wings",
+"name": "Pixel Wings",
+"animated": true,
+"new": 1
+},
+{
+"id": "void_wings",
+"slot": "wings",
+"name": "Void Wings",
+"animated": true,
+"new": 1
 },
 {
 "id": "katana",
@@ -316,6 +561,111 @@
 "slot": "pet",
 "name": "Mini Panda",
 "animated": true
+},
+{
+"id": "mini_fox",
+"slot": "pet",
+"name": "Mini Fox",
+"animated": true,
+"new": 1
+},
+{
+"id": "mini_penguin",
+"slot": "pet",
+"name": "Mini Penguin",
+"animated": true,
+"new": 1
+},
+{
+"id": "mini_owl",
+"slot": "pet",
+"name": "Mini Owl",
+"animated": true,
+"new": 1
+},
+{
+"id": "baby_turtle",
+"slot": "pet",
+"name": "Baby Turtle",
+"animated": true,
+"new": 1
+},
+{
+"id": "honey_bee",
+"slot": "pet",
+"name": "Honey Bee",
+"animated": true,
+"new": 1
+},
+{
+"id": "puppy",
+"slot": "pet",
+"name": "Puppy",
+"animated": true,
+"new": 1
+},
+{
+"id": "mini_bunny",
+"slot": "pet",
+"name": "Mini Bunny",
+"animated": true,
+"new": 1
+},
+{
+"id": "jellyfish",
+"slot": "pet",
+"name": "Jellyfish",
+"animated": true,
+"new": 1
+},
+{
+"id": "mini_robot",
+"slot": "pet",
+"name": "Mini Robot",
+"animated": true,
+"new": 1
+},
+{
+"id": "mushroom_buddy",
+"slot": "pet",
+"name": "Mushroom Buddy",
+"animated": true,
+"new": 1
+},
+{
+"id": "cloud_buddy",
+"slot": "pet",
+"name": "Cloud Buddy",
+"animated": true,
+"new": 1
+},
+{
+"id": "candy_snail",
+"slot": "pet",
+"name": "Candy Snail",
+"animated": true,
+"new": 1
+},
+{
+"id": "baby_unicorn",
+"slot": "pet",
+"name": "Baby Unicorn",
+"animated": true,
+"new": 1
+},
+{
+"id": "baby_axolotl",
+"slot": "pet",
+"name": "Baby Axolotl",
+"animated": true,
+"new": 1
+},
+{
+"id": "hedgehog",
+"slot": "pet",
+"name": "Hedgehog",
+"animated": true,
+"new": 1
 },
 {
 "id": "round_glasses",
@@ -466,5 +816,110 @@
 "slot": "bandana",
 "name": "Checker Headband",
 "animated": false
+},
+{
+"id": "dragon_mask",
+"slot": "mask",
+"name": "Dragon Mask",
+"animated": true,
+"new": 1
+},
+{
+"id": "wolf_mask",
+"slot": "mask",
+"name": "Wolf Mask",
+"animated": true,
+"new": 1
+},
+{
+"id": "pumpkin_mask",
+"slot": "mask",
+"name": "Pumpkin Mask",
+"animated": true,
+"new": 1
+},
+{
+"id": "samurai_mask",
+"slot": "mask",
+"name": "Samurai Mask",
+"animated": false,
+"new": 1
+},
+{
+"id": "robot_mask",
+"slot": "mask",
+"name": "Robot Mask",
+"animated": true,
+"new": 1
+},
+{
+"id": "tiki_mask",
+"slot": "mask",
+"name": "Tiki Mask",
+"animated": false,
+"new": 1
+},
+{
+"id": "jester_mask",
+"slot": "mask",
+"name": "Jester Mask",
+"animated": false,
+"new": 1
+},
+{
+"id": "panda_mask",
+"slot": "mask",
+"name": "Panda Mask",
+"animated": true,
+"new": 1
+},
+{
+"id": "led_mask",
+"slot": "mask",
+"name": "LED Mask",
+"animated": true,
+"new": 1
+},
+{
+"id": "crystal_mask",
+"slot": "mask",
+"name": "Crystal Mask",
+"animated": false,
+"new": 1
+},
+{
+"id": "diver_mask",
+"slot": "mask",
+"name": "Diving Mask",
+"animated": false,
+"new": 1
+},
+{
+"id": "moon_mask",
+"slot": "mask",
+"name": "Half Moon Mask",
+"animated": true,
+"new": 1
+},
+{
+"id": "void_mask",
+"slot": "mask",
+"name": "Void Mask",
+"animated": true,
+"new": 1
+},
+{
+"id": "pharaoh_mask",
+"slot": "mask",
+"name": "Pharaoh Mask",
+"animated": false,
+"new": 1
+},
+{
+"id": "tiger_mask",
+"slot": "mask",
+"name": "Tiger Mask",
+"animated": true,
+"new": 1
 }
 ]

@@ -40,15 +40,35 @@ public final class Fx {
 	private Fx() {
 	}
 
+	private static long menuAt;
+
 	/** Call once at the start of every frame. */
 	public static void frame() {
+		menuAt = Util.getMillis();
+		step(menuAt);
+	}
+
+	/** The same for the HUD. Without it nothing in the HUD would move as long as no menu is open. */
+	public static void hudFrame() {
 		long now = Util.getMillis();
+		if (now - menuAt > 200) {
+			step(now);
+		}
+	}
+
+	private static void step(long now) {
 		dt = Mth.clamp((now - last) / 1000f, 0f, 0.1f);
 		last = now;
 	}
 
+	/** Starts value of a key, for things that come from somewhere. */
+	public static void set(String key, float v) {
+		VALUES.put(key, v);
+	}
+
+	/** Everything of the menu starts fresh. Values of the HUD stay, so it does not flicker. */
 	public static void clear() {
-		VALUES.clear();
+		VALUES.keySet().removeIf(k -> !k.startsWith("H:"));
 		STARTED.clear();
 		RIPPLES.clear();
 		SPARKS.clear();

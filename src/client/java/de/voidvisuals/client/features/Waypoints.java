@@ -2,6 +2,7 @@ package de.voidvisuals.client.features;
 
 import de.voidvisuals.client.VoidConfig;
 import de.voidvisuals.client.ui.Theme;
+import de.voidvisuals.client.vfx.Lines;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -74,7 +75,7 @@ public final class Waypoints {
 			float scale = (float) Math.max(0.4, shown * 0.085) * VoidConfig.f("waypoints.size");
 			Gizmos.billboardText(w.name + " " + Math.round(dist) + "m", pos, TextGizmo.Style.forColorAndCentered(Theme.argb(w.color, 1f)).withScale(scale)).setAlwaysOnTop();
 			if (VoidConfig.flag("waypoints.beam")) {
-				Gizmos.line(pos.add(0, scale * 0.9, 0), pos.add(0, scale * 0.9 + 14, 0), Theme.argb(w.color, 0.65f), 4f).setAlwaysOnTop();
+				Lines.beam(pos.add(0, scale * 0.9, 0), pos.add(0, scale * 0.9 + 14, 0), w.color, 0.65f, 4f);
 			}
 		}
 	}

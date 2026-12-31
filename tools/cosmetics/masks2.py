@@ -1,0 +1,95 @@
+"""Masks that came with version 2.2."""
+from shapes import *
+from face import F
+SHEET = dict(cols=5, size=(190, 190), views=[(30, -10)])
+K = 0x120B1C
+def M(id, name): return Model(id, 'mask', name, density=3)
+def strap(r, mat, ys=(4.4,), h=.7): [r.box(e * 4.75 - .2, y - h / 2, F, .4, h, 9.4, mat) for y in ys for e in (-1, 1)]; [r.cbox(0, y, 4.75, 9.9, h, .4, mat) for y in ys]
+def eye(r, x, y, w, h, back, glow, tilt=0, z=.82, core=.5):
+    for e in (-1, 1): r.cbox(e * x, y, F - z, w, h, .12, plain(back), (0, 0, e * tilt)); r.cbox(e * x, y, F - z - .08, w * core, h * core, .12, neon(glow), (0, 0, e * tilt))
+def ear(r, x, y, sizes, mat, inner, tilt, z=F + .1, a=14, name='ear'):
+    for e in (-1, 1):
+        q = r.bone(f'{name}{e}', (e * x, y, z), (0, 0, e * -tilt), [dict(d='twitch', x='z', a=e * -a, s=.18 + .05 * e)]); yy = 0
+        for i, (w, h) in enumerate(sizes): q.cbox(0, yy + h / 2, 0, w, h + .08, 1.0 - .1 * i, mat); yy += h
+        if inner is not None: q.cbox(0, yy * .36, -.52, sizes[0][0] * .55, yy * .58, .1, inner)
+
+def dragon_mask():
+    m = M('dragon_mask', 'Dragon Mask'); s = scales(0x2F8F5B, 0x6FD08A, 3); d = scales(0x1F5E40, 0x3E9A63, 3); g = metal(0xEBB53C); i = plain(0xFFF6DF); r = m.root; r.cbox(0, 5.0, F - .4, 8.8, 5.4, .9, s); r.cbox(0, 7.9, F - .3, 7.0, .9, .8, d); r.cbox(0, 3.0, F - 1.5, 5.4, 2.4, 2.4, s); r.cbox(0, 4.2, F - 1.3, 3.0, .8, 2.2, d); r.cbox(0, .95, F - 1.1, 4.8, 1.0, 1.8, d); r.cbox(0, 1.6, F - 1.2, 4.6, .6, 2.2, plain(0x3A0F18)); eye(r, 2.4, 5.4, 1.9, 1.2, K, 0xFFC93D, -16, .92)
+    for e in (-1, 1): r.cbox(e * 2.4, 6.35, F - 1.0, 2.9, .7, .8, d, (0, 0, e * 18)); r.cbox(e * 1.2, 3.9, F - 2.75, .5, .4, .2, plain(K)); r.horn((e * 2.6, 7.8, F - .3), (34, 0, e * -20), 5.2, 1.3, .35, 6, (-22, 0, e * 16), g); [r.cbox(e * (.6 + .75 * k), 1.7, F - 2.72 + .05 * k, .42, .8, .3, i) for k in range(3)]; r.horn((e * 4.3, 4.0, F), (10, 0, e * -70), 2.6, 1.0, .3, 4, (0, 0, e * 24), g); q = r.bone(f'w{e}', (e * 2.3, 3.4, F - 2.6), (-20, e * 20, e * -70), [SW(.4), SIN('z', e * 10, .4)]); q.chain((0, 0, 0), (0, 0, 0), [(.32, 1.6, .32, (0, 0, 0)), (.26, 1.4, .26, (0, 0, e * -20)), (.18, 1.2, .18, (0, 0, e * -20))], g)
+    for k in range(3): r.horn((0, 6.4 + .9 * k, F - .8 + .1 * k), (-30 + 14 * k, 0, 0), 1.5, .7, .25, 3, (0, 0, 0), g)
+    m.effect(t='smoke', c=['C9F2D6', '6FD08A'], n=4, box=[-2, 2, -9, 2, 4, -7]); strap(r, leather(0x3A2A1C)); return m
+def wolf_mask():
+    m = M('wolf_mask', 'Wolf Mask'); g = fur(0x7C8094, .16); l = fur(0xE6E8F2, .1); d = fur(0x4A4D60, .14); r = m.root; r.cbox(0, 4.9, F - .3, 8.6, 5.8, .8, g); r.cbox(0, 6.4, F - .7, 1.6, 3.0, .3, d); r.cbox(0, 2.6, F - 1.4, 3.6, 2.0, 2.4, l); r.cbox(0, 3.6, F - 1.3, 2.4, 1.0, 2.2, g); r.cbox(0, 3.7, F - 2.55, 1.3, .9, .6, plain(K)); r.cbox(0, 1.35, F - 1.1, 2.9, .7, 1.7, l); eye(r, 2.2, 5.1, 1.9, 1.15, K, 0x7CD9FF, 18)
+    for e in (-1, 1): r.cbox(e * 3.5, 3.2, F - .5, 2.0, 2.2, .7, l, (0, 0, e * -24)); r.cbox(e * 4.2, 2.3, F - .3, 1.6, 1.6, .6, g, (0, 0, e * -34)); r.cbox(e * 2.2, 6.2, F - .75, 2.4, .7, .4, d, (0, 0, e * 20)); r.cbox(e * 1.1, 1.75, F - 2.4, .4, .8, .3, plain(0xFFFFFF))
+    ear(r, 2.9, 7.5, ((2.4, 1.0), (1.8, .9), (1.1, .8), (.5, .6)), g, cloth(0xF2C6D6, .05), 8); strap(r, leather(0x3B2F4A)); return m
+def pumpkin_mask():
+    m = M('pumpkin_mask', 'Pumpkin Mask'); o = leather(0xF08422); d = leather(0xC9601A); fl = fxmat('flame', 0xFF8A1E, 0xFFE36B); r = m.root
+    for i, (x, h) in enumerate(((-3.6, 6.4), (-1.9, 7.4), (0, 7.8), (1.9, 7.4), (3.6, 6.4))): r.cbox(x, 4.1, F - .4 - .06 * (i % 2 == 0) - .1 * (i == 2), 2.1, h, 1.0, o if i % 2 == 0 else d)
+    face = pic(["..##......##..", ".####....####.", "######..######", "..............", "......##......", ".....####.....", "..............", "##..#..#..#..#", "##############", ".####..#######", "..##....####..", ".............."], {'#': 0xFFFFFF}); r.cbox(0, 4.0, F - 1.06, 7.0, 6.0, .02, fxmat('flame', 0xFF8A1E, 0xFFE36B, image(face)), faces='n', glow=1); q = r.bone('stem', (0, 8.0, F - .3), (-10, 0, 8)); q.chain((0, 0, 0), (0, 0, 0), [(1.3, .9, 1.1, (0, 0, 0)), (1.0, .9, .9, (0, 0, 16))], wood(0x5E7A2E)); leaf(r, (1.0, 8.0, F - .4), (-10, 0, -70), 2.4, 1.6, cloth(0x4E9A3A, .12)); m.effect(t='glow', c=['FFB03D'], r=5, at=[0, 4, -6], a=.32); m.effect(t='ember', c=['FFD34D', 'FF8A1E'], n=4, box=[-3, 4, -6, 3, 9, -5]); strap(r, leather(0x5A3D26)); return m
+def samurai_mask():
+    m = M('samurai_mask', 'Samurai Mask'); k = metal(0x7E1626, .4); d = metal(0x3A1420, .3); g = metal(0xEBB53C); r = m.root; r.cbox(0, 2.3, F - .4, 8.6, 3.4, .9, k); r.cbox(0, .4, F - .3, 6.4, .8, .8, d); r.cbox(0, 3.9, F - .5, 2.2, 2.0, 1.0, k); r.cbox(0, 3.5, F - 1.2, 1.7, 1.2, .9, k); r.cbox(0, 1.75, F - .9, 4.4, 1.0, .1, plain(K)); [r.cbox(-1.5 + .6 * i, 2.05, F - .96, .44, .5, .1, g) for i in range(6)]
+    for e in (-1, 1): r.cbox(e * 2.6, 3.6, F - .85, 2.8, .6, .5, k, (0, 0, e * 16)); r.cbox(e * 3.0, 2.4, F - .9, 1.6, .5, .4, d, (0, 0, e * -30)); r.cbox(e * 4.75, 2.6, F + 1.4, .5, 3.4, 3.4, k); r.cbox(e * 4.9, 2.6, F + 1.4, .4, .5, 3.6, g); ball(r, e * 4.95, 3.6, F + 2.4, .5, g); q = r.bone(f'mu{e}', (e * .8, 2.7, F - 1.0), (-8, 0, e * -112), [SW(.3)]); q.chain((0, 0, 0), (0, 0, 0), [(.7, 1.6, .5, (0, 0, 0)), (.55, 1.4, .45, (0, 0, e * -18)), (.3, 1.1, .35, (0, 0, e * -16))], fur(0xF3ECFF, .14))
+    b = r.bone('beard', (0, .2, F - .7), (6, 0, 0), [SW(.6)]); [b.cbox(.6 * (i - 2), -.9 + .18 * abs(i - 2), 0, .62, 2.0 - .36 * abs(i - 2), .4, fur(0xF3ECFF, .14)) for i in range(5)]; strap(r, cloth(0xEBB53C, .1), (2.8,)); return m
+def robot_mask():
+    m = M('robot_mask', 'Robot Mask'); s = metal(0xAFAAC8, .45); d = metal(0x453C62, .3); c = neon(0x5CE0F0, .5); r = m.root; r.cbox(0, 4.1, F - .45, 9.2, 7.6, 1.0, s); r.cbox(0, 5.2, F - .98, 7.6, 2.4, .2, d); r.cbox(0, 1.8, F - .98, 5.2, 1.6, .2, d); [r.cbox(-2.0 + .8 * i, 1.8, F - 1.1, .34, 1.1, .1, c) for i in range(6)]
+    q = r.bone('eyes', (0, 5.2, F - 1.1), (0, 0, 0), [dict(d='blink', s=.2)])
+    for e in (-1, 1): q.cbox(e * 1.9, 0, 0, 1.9, 1.3, .16, c); q.cbox(e * 1.9, 0, -.08, .8, .8, .12, plain(0xFFFFFF)); [r.cbox(e * 4.0, y, F - 1.0, .6, .6, .2, d, (0, 0, 45)) for y in (.9, 7.3)]; r.cbox(e * 4.85, 4.4, F + 1.0, .6, 2.6, 2.8, d); q2 = r.bone(f'b{e}', (e * 5.0, 4.4, F + 1.0), (0, 0, 90), [SPIN('y', .2 * e)]); disc(q2, 0, 0, 0, 1.0, .9, s)
+    a = r.bone('ant', (2.6, 7.9, F), (0, 0, -8), [SW(.4)]); a.cbox(0, 1.1, 0, .3, 2.2, .3, d); ball(a, 0, 2.4, 0, .55, neon(0xFF5C8A)); r.cbox(0, 3.5, F - 1.0, 1.0, .7, .3, s); strap(r, d); m.effect(t='glow', c=['5CE0F0'], r=4.5, at=[0, 5, -6], a=.28); return m
+def tiki_mask():
+    m = M('tiki_mask', 'Tiki Mask'); w = wood(0x9A6236); d = wood(0x5F3A20); t = plain(0xF4E6C4, .05); cy = plain(0x34C6B4, .05); rd = plain(0xE2553A, .05); r = m.root; r.cbox(0, 4.4, F - .5, 7.8, 10.4, 1.0, w); r.cbox(0, 4.4, F - .4, 9.0, 7.6, .8, w); r.cbox(0, 9.1, F - .9, 6.6, .7, .4, cy); r.cbox(0, 7.9, F - .95, 7.6, .7, .5, d); r.cbox(0, 4.6, F - 1.3, 1.5, 3.6, 1.0, d); r.cbox(0, 3.0, F - 1.35, 2.4, .9, 1.0, d); r.cbox(0, 1.1, F - 1.02, 5.6, 2.1, .1, plain(K)); [r.cbox(-2.1 + .84 * i, 1.7, F - 1.12, .62, .8, .2, t) for i in range(6)]; [r.cbox(-1.7 + .84 * i, .4, F - 1.12, .62, .6, .2, t) for i in range(5)]
+    for e in (-1, 1): r.cbox(e * 2.2, 6.0, F - 1.0, 2.4, 1.9, .3, t); r.cbox(e * 2.2, 6.0, F - 1.18, 1.2, 1.2, .1, plain(K)); r.cbox(e * 2.2, 6.0, F - 1.26, .5, .5, .1, neon(0xFFC93D)); r.cbox(e * 2.4, 7.2, F - 1.1, 2.8, .6, .4, rd, (0, 0, e * -8)); [r.cbox(e * 3.4, 3.8 - .8 * k, F - .95, 1.4, .4, .2, (cy, rd, t)[k], (0, 0, e * -14)) for k in range(3)]; r.cbox(e * 4.7, 5.0, F - .3, .8, 2.2, .7, d)
+    for i, (a, c) in enumerate(((-50, 0xE2553A), (-26, 0xFFC93D), (0, 0x34C6B4), (26, 0xFFC93D), (50, 0xE2553A))): q = r.bone(f'f{i}', (2.4 * math.sin(math.radians(a)) * 1.2, 9.4, F - .3), (0, 0, -a * .7), [SW(.3)]); q.cbox(0, 1.3, 0, .9, 2.6, .24, cloth(c, .08)); q.cbox(0, 2.9, 0, .5, .8, .2, cloth(c, .08)); q.cbox(0, 1.3, -.15, .16, 2.8, .06, plain(0xFFF6DF))
+    strap(r, leather(0x5A3D26)); return m
+def jester_mask():
+    m = M('jester_mask', 'Jester Mask'); w = plain(0xFBF7FF, .03); r = m.root; rows = ["...wwwwwwwwwwwwwwww...", "..wwwwwwwwwwwwwwwwww..", ".wwwppwwwwwwwwwwyywww.", ".wwppppwwwwwwwwyyyyww.", "wwwwppwwwwwwwwwwyywwww", "wwkkkkkwwwwwwwkkkkkwww", "wkkkkkkkwwwwwkkkkkkkww", "wwkkkkkwwwwwwwkkkkkwww", "wwwppwwwwwwwwwwyywwwww", "wwwwpwwwwggwwwwywwwwww", "wrrwwwwwwggwwwwwwwrrww", "wrkrwwwwwwwwwwwwwrkrww", "wwrkrrwwwwwwwwwrrkrwww", ".wwrkkrrrrrrrrrkkrwww.", ".wwwrkkkkkkkkkkkrwwww.", "..wwwrrkkkkkkkrrwwww..", "...wwwwrrrrrrrwwwww...", ".....wwwwwwwwwwww....."]; arr = pic(rows, {'w': 0xFBF7FF, 'p': 0x7C3AED, 'y': 0xF3BE3C, 'k': 0x1C1230, 'r': 0xC2185B, 'g': 0xE4DAF5}); r.cbox(0, 3.9, F - .45, 8.8, 7.2, 0, image(arr), faces='ns'); r.cbox(0, 3.9, F - .1, 8.0, 5.6, .66, w); r.cbox(0, 3.9, F - .1, 6.0, 7.0, .66, w)
+    for i, (e, c, c2) in enumerate(((-1, 0x7C3AED, 0xF3BE3C), (1, 0xF3BE3C, 0x7C3AED), (0, 0xC2185B, 0xC2185B))):
+        cur = r.bone(f'h{i}', (e * 2.4, 7.2, F), (0, 0, e * -30), [SW(.2)]); mt = cloth(c, .1)
+        for k, ww in enumerate((2.6, 2.1, 1.6, 1.0)): cur = cur.bone(f'h{i}{k}', (0, 0 if k == 0 else 1.3, 0), (-8 if e == 0 else 0, 0, e * (-6 - 20 * k)), [SW(.2 + .1 * k)]); cur.cbox(0, .7, 0, ww, 1.6, ww * .8, mt)
+        ball(cur, 0, 1.9, 0, .7, metal(0xFFE07A))
+    r.cbox(0, 7.0, F - .1, 8.4, 1.0, 1.0, cloth(0x4A1F9E, .06)); [ball(r, -3.4 + 1.7 * i, 7.0, F - .7, .34, metal(0xFFE07A)) for i in range(5)]; strap(r, cloth(0x4A1F9E)); return m
+def panda_mask():
+    m = M('panda_mask', 'Panda Mask'); w = fur(0xF7F4FB, .08); k = fur(0x2A2233, .14); r = m.root; r.cbox(0, 4.0, F - .4, 8.8, 6.8, .9, w); r.cbox(0, 4.0, F - .35, 9.4, 5.0, .8, w); r.cbox(0, 2.4, F - 1.0, 3.8, 2.4, .9, w); r.cbox(0, 3.2, F - 1.5, 1.3, .8, .3, plain(K)); r.cbox(0, 2.4, F - 1.46, .24, .9, .1, plain(K)); r.cbox(0, 1.9, F - 1.46, 1.4, .24, .1, plain(K))
+    for e in (-1, 1): r.cbox(e * 2.3, 4.8, F - .86, 2.5, 2.6, .1, k, (0, 0, e * -24)); r.cbox(e * 2.1, 4.9, F - .96, 1.1, 1.1, .1, plain(0xFFFFFF)); r.cbox(e * 2.05, 4.85, F - 1.04, .6, .75, .08, plain(K)); r.cbox(e * 3.5, 2.9, F - .88, 1.2, .7, .1, plain(0xFFA6C8)); q = r.bone(f'ear{e}', (e * 3.4, 7.2, F), (0, 0, e * -28), [dict(d='twitch', x='z', a=e * -12, s=.17 + .04 * e)]); q.cbox(0, .9, 0, 2.4, 2.0, 1.0, k); q.cbox(0, 1.9, 0, 1.6, .6, .9, k)
+    leaf(r, (3.6, 7.0, F - .6), (-10, 0, -50), 2.4, 1.0, cloth(0x6FBF4F)); strap(r, k); return m
+def led_mask():
+    m = M('led_mask', 'LED Mask'); k = plain(0x171022, .04); r = m.root; r.cbox(0, 4.1, F - .4, 9.0, 7.6, .8, k); r.cbox(0, 4.1, F - .3, 9.6, 5.8, .7, k); a = np.zeros((26, 30, 4)); y, x = grid(30, 26); dot = (x % 2 == 0) & (y % 2 == 0); a[dot] = [*rgb(0x33244E), 1]
+    on = ["...............", "...............", "..###.....###..", ".#...#...#...#.", ".#...#...#...#.", "...............", "...............", "..#.........#..", "..##.......##..", "...##.....##...", "....#######....", "...............", "..............."]; lit = np.zeros((26, 30, 4))
+    for j, row in enumerate(on):
+        for i, ch in enumerate(row):
+            if ch == '#': lit[2 * j:2 * j + 2, 2 * i:2 * i + 2] = 1
+    r.cbox(0, 4.1, F - .82, 7.8, 6.8, 0, image(a), faces='n'); r.cbox(0, 4.1, F - .86, 7.8, 6.8, 0, fxmat('neon', 0xFF3DF2, 0x35E0FF, image(lit)), faces='n', glow=1)
+    for e in (-1, 1): r.cbox(e * 4.7, 4.1, F - .1, .3, 6.2, .9, neon(0xD946EF if e < 0 else 0x35E0FF))
+    r.cbox(0, 8.0, F - .4, 7.0, .3, .9, neon(0x9B5CFF)); m.effect(t='glow', c=['D946EF'], r=6, at=[0, 4, -6.4], a=.28); strap(r, plain(0x2A2142), (6.0, 2.6)); return m
+def crystal_mask():
+    m = M('crystal_mask', 'Crystal Mask'); c = shard(0x9F6BFF, 1, 0xF3E8FF); c2 = shard(0x7FB4FF, 1, 0xFFFFFF); r = m.root
+    for x, y, w, h, z, a, mt in ((0, 6.6, 3.2, 3.0, .7, 0, c), (-2.9, 6.4, 3.4, 2.4, .5, 14, c2), (2.9, 6.4, 3.4, 2.4, .5, -14, c), (0, 4.2, 1.7, 3.2, 1.1, 0, c2), (-3.6, 3.2, 2.4, 2.8, .5, -16, c), (3.6, 3.2, 2.4, 2.8, .5, 16, c2), (-1.7, 1.9, 2.6, 2.6, .7, 20, c2), (1.7, 1.9, 2.6, 2.6, .7, -20, c), (0, .9, 1.9, 2.0, .9, 0, c)): r.cbox(x, y, F - z / 2, w, h, z + .5, mt, (0, 0, a), glow=.25)
+    eye(r, 2.1, 4.7, 1.9, .9, 0x1B0F33, 0xF0ABFC, 12, .55, .6)
+    for i, (x, h, a) in enumerate(((0, 4.6, 0), (-1.8, 3.6, 14), (1.8, 3.6, -14), (-3.4, 2.6, 28), (3.4, 2.6, -28))): q = r.bone(f's{i}', (x, 7.6, F - .1), (8, 0, a)); q.cbox(0, h * .3, 0, 1.3, h * .6, 1.0, c if i % 2 == 0 else c2, (0, 30, 0), glow=.4); q.cbox(0, h * .75, 0, .8, h * .4, .6, c if i % 2 == 0 else c2, (0, 30, 0), glow=.5)
+    m.effect(t='sparkle', c=['FFFFFF', 'E9D5FF', 'BFDBFE'], n=8, box=[-5, 0, -7, 5, 12, -4]); m.effect(t='glow', c=['A78BFA'], r=5.5, at=[0, 5, -6], a=.26); strap(r, metal(0xB9A6F0)); return m
+def diver_mask():
+    m = M('diver_mask', 'Diving Mask'); k = plain(0x1E3A5F, .05); y = plain(0xFFC93D, .05); gl = np.zeros((14, 34, 4)); gl[..., :3] = rgb(0x8AE6FF); gl[..., 3] = .42
+    for i in range(14): gl[i, max(0, 9 - i):max(0, 12 - i), :] = 1; gl[i, max(0, 26 - i):max(0, 28 - i), :] = 1
+    r = m.root; r.cbox(0, 6.4, F - .5, 9.4, .7, 1.4, y); r.cbox(0, 3.0, F - .5, 9.4, .7, 1.4, y); r.cbox(0, 4.7, F - .8, 8.2, 2.9, .1, image(gl), faces='ns'); r.cbox(0, 4.5, F - .7, .5, 2.6, 1.1, y); r.cbox(0, 3.2, F - 1.0, 1.9, 1.4, 1.2, k)
+    for e in (-1, 1): r.cbox(e * 4.5, 4.7, F - .5, .7, 3.6, 1.4, y)
+    strap(r, k, (4.7,), 1.4); r.cbox(0, 1.3, F - .7, 2.2, 1.0, 1.2, k); r.cbox(2.7, 1.3, F - .7, 3.8, .8, .8, k); q = r.bone('tube', (5.4, 1.2, F - .4), (6, 0, -4)); q.chain((-.6, 0, -.3), (0, 0, -40), [(.9, 1.2, .9, (0, 0, 0)), (.9, 5.2, .9, (0, 0, 40)), (.9, 2.2, .9, (0, 0, 6)), (1.0, 1.6, 1.0, (0, 0, 10))], k); q.cbox(.7, 8.0, -.3, 1.2, 1.0, 1.2, neon(0xFF7A3D), (0, 0, -8)); m.effect(t='bubble', c=['BAE6FD', 'FFFFFF'], n=6, box=[4, 8, -6, 7, 15, -3]); return m
+def moon_mask():
+    m = M('moon_mask', 'Half Moon Mask'); r = m.root; h = w = 40; y, x = grid(h, w); X, Y = (x - 19.5) / 19.5, (y - 19.5) / 19.5; a = (np.hypot(X, Y) < 1) & (np.hypot(X - .52, Y) > .80); rng = np.random.default_rng(4); k = (noise(w, h, rng, 4) - .5) * .2; col = tones(rgb(0xF6EBC4), k + .04); rim = (np.hypot(X, Y) > .92) | (np.hypot(X - .52, Y) < .87); col[rim] = rgb(0xD9B45A)
+    for cx, cy, q in ((-.62, -.35, .09), (-.45, .52, .11), (-.78, .12, .07)): col[np.hypot(X - cx, Y - cy) < q] = rgb(0xD8C894)
+    arr = rgba(np.clip(col, 0, 1), a.astype(float)); [r.cbox(-.2, 4.2, F - .3 - z, 10.4, 10.4, 0, {'n': image(arr), 's': image(arr[:, ::-1])}, faces='ns', glow=.45) for z in (0, .22, .44)]; r.cbox(-2.1, 4.8, F - .82, 1.9, .5, .1, plain(0x3A2A5C), (0, 0, 10)); [r.cbox(-2.1 + .55 * i, 4.35 - .05 * (i == 0), F - .82, .2, .5, .1, plain(0x3A2A5C), (0, 0, 14 * i)) for i in (-1, 0, 1)]
+    for i, (px, py, l) in enumerate(((1.5, 7.9, 1.6), (2.6, 7.0, 2.8), (1.9, .6, 1.2))): q = r.bone(f's{i}', (px, py, F - .4), (0, 0, 0), [SIN('z', 12, .4, .2 * i), SW(.5)]); q.cbox(0, -l / 2, 0, .14, l, .14, metal(0xF3BE3C)); star3(q, 0, -l - .8, 0, .9 - .12 * i, 0xFFE36B, t=.3, glow=.9, px=10)
+    m.effect(t='sparkle', c=['FFF6D0', 'E9D5FF'], n=8, box=[-6, -1, -7, 5, 10, -5]); m.effect(t='glow', c=['FFE9A0'], r=6, at=[-2, 4, -6], a=.24); strap(r, cloth(0x3A2A5C), (4.2,), .5); return m
+def void_mask():
+    m = M('void_mask', 'Void Mask'); k = plain(0x0A0614, .02); e1 = fxmat('energy', 0x8B35FF, 0xF0ABFC); r = m.root; r.cbox(0, 4.2, F - .4, 8.6, 7.4, .8, k); r.cbox(0, 4.2, F - .3, 9.3, 5.4, .7, k); r.cbox(0, .3, F - .3, 5.0, .9, .7, k)
+    for e in (-1, 1): r.cbox(e * 2.2, 4.8, F - .84, 2.4, .9, .1, e1, (0, 0, e * 18)); r.cbox(e * 2.2, 4.8, F - .9, .9, .5, .1, plain(0xFFFFFF), (0, 0, e * 18), glow=1); r.cbox(e * 1.1, 2.2, F - .84, .24, 2.4, .1, e1, (0, 0, e * -30)); r.cbox(e * 3.4, 2.4, F - .84, .24, 2.6, .1, e1, (0, 0, e * 26)); r.horn((e * 3.3, 7.6, F), (6, 0, e * -10), 4.4, 1.2, .3, 6, (-8, 0, e * 40), k)
+    r.cbox(0, 6.9, F - .86, 1.3, 1.3, .12, e1, (0, 0, 45)); r.cbox(0, 6.9, F - .92, .6, .6, .12, k, (0, 0, 45)); m.effect(t='smoke', c=['0B0616', '3B1A78'], n=9, box=[-4, -1, -7, 4, 8, -4]); m.effect(t='ember', c=['A855F7', 'F0ABFC'], n=5, box=[-4, 2, -7, 4, 10, -5]); m.effect(t='glow', c=['7C3AED'], r=6, at=[0, 4.5, -6], a=.3); strap(r, k); return m
+def pharaoh_mask():
+    m = M('pharaoh_mask', 'Pharaoh Mask'); g = metal(0xF3BE3C, .45); b = plain(0x2B4FA8, .05); b2 = plain(0x3FC6C0, .05); r = m.root; r.cbox(0, 3.9, F - .35, 7.6, 7.4, .8, g); r.cbox(0, 3.2, F - .95, 1.4, 2.6, .8, g); r.cbox(0, 1.35, F - .85, 2.4, .5, .4, metal(0xD18A24)); eye(r, 1.95, 4.7, 1.9, .85, 0xFFFFFF, 0x2B4FA8, 0, .8, .42)
+    for e in (-1, 1): r.cbox(e * 2.0, 5.7, F - .85, 2.4, .4, .2, b, (0, 0, e * 6)); r.cbox(e * 3.2, 4.4, F - .82, 1.1, .34, .14, b, (0, 0, e * -20)); r.cbox(e * 2.0, 5.2, F - .84, 2.2, .26, .14, b)
+    for e in (-1, 1):
+        for i in range(6): r.cbox(e * (4.5 + .42 * i), 7.0 - 1.5 * i, F + .3 + .05 * i, 1.7 + .34 * i, 1.55, 1.2, g if i % 2 == 0 else b)
+    r.cbox(0, 8.0, F - .2, 9.0, 1.1, 1.2, g); r.cbox(0, 9.0, F + .1, 8.2, 1.0, 1.2, b); r.cbox(0, 9.8, F + .3, 6.6, .8, 1.2, g); r.chain((0, 8.2, F - 1.0), (-14, 0, 0), [(1.0, 1.2, .5, (0, 0, 0)), (1.4, 1.0, .6, (10, 0, 0)), (.8, .7, .7, (20, 0, 0))], b2); r.cbox(0, 8.0, F - 1.0, 1.4, .8, .5, gem(0xE0244E), glow=.5); t = r.bone('beard', (0, .3, F - .6), (-6, 0, 0)); [t.cbox(0, -.5 - .8 * i, 0, 1.1 + .06 * i, .84, .9, b if i % 2 else g) for i in range(4)]; m.effect(t='sparkle', c=['FFF3C4', 'FFD766'], n=6, box=[-6, 0, -7, 6, 11, -4]); strap(r, b); return m
+def tiger_mask():
+    m = M('tiger_mask', 'Tiger Mask'); rows = ["..ooookkoooookkoooo...", ".oooookkoooookkooooo..", "ooooooookkkkkoooooooo.", "kkkoooooookooooooookkk", "okkkooooookoooooookkko", "oooowwwwooooowwwwooooo", "kkowkkkkwoooowkkkkwokk", "okowkkkkkwoowkkkkkwoko", "ooooowwwwooooowwwwoooo", "kkkoooooooooooooooookk", "okkkwwwwoooooowwwwkkko", "oowwwwwwwppppwwwwwwwoo", "kkwwwwwwwwppwwwwwwwwkk", "okwwwkwwwwkkwwwwkwwwko", "oowwwwwkkkwwkkkwwwwwoo", ".owwwwwwwwwwwwwwwwwwo.", "..wwwwwwwwwwwwwwwwww..", "....wwwwwwwwwwwwww...."]; rows = [q[:22].ljust(22, '.') for q in rows]; half = [q[:11] + q[:11][::-1] for q in rows]; arr = pic(half, {'o': 0xF2902E, 'k': 0x2A1A20, 'w': 0xFFF6E9, 'p': 0xF28AA8}); o = fur(0xF2902E, .14); r = m.root; r.cbox(0, 4.0, F - .5, 8.8, 7.2, 0, image(arr), faces='ns'); r.cbox(0, 4.0, F - .1, 8.0, 5.4, .74, o); r.cbox(0, 4.0, F - .1, 6.2, 7.0, .74, o); r.cbox(0, 2.1, F - .8, 3.6, 1.7, .7, fur(0xFFF6E9, .07)); r.cbox(0, 3.0, F - 1.0, 1.4, .8, .6, plain(0xF28AA8)); r.cbox(0, 1.9, F - 1.16, .2, .9, .06, plain(0x2A1A20))
+    for e in (-1, 1): r.cbox(e * 2.05, 4.75, F - .56, .7, .7, .1, neon(0xFFE36B)); [r.cbox(e * 2.9, 1.8 + .5 * k, F - 1.0, 2.6, .1, .1, plain(0xFFFFFF), (0, e * 12, e * 8 * k)) for k in (-1, 0, 1)]
+    ear(r, 3.2, 7.2, ((2.4, 1.1), (1.7, .8)), o, plain(0xFFF6E9), 14); strap(r, leather(0x3A2230)); return m
+ALL = [dragon_mask, wolf_mask, pumpkin_mask, samurai_mask, robot_mask, tiki_mask, jester_mask, panda_mask, led_mask, crystal_mask, diver_mask, moon_mask, void_mask, pharaoh_mask, tiger_mask]

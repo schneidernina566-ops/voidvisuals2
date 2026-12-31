@@ -100,7 +100,22 @@ def gauge(c): c.new_sub_path(); c.arc(12, 14, 8.6, math.pi * .85, math.pi * 2.15
 def reset(c): c.new_sub_path(); c.arc(12, 12.5, 7.6, -math.pi * .8, math.pi * .85); c.stroke(); poly(c, [(4.6, 4), (5.2, 9), (10.2, 8.4)])
 def logo(c): star(c, 12, 12.8, 11, 4.9, 5)
 def cursor(c): poly(c, [(5, 3.5), (19, 11.5), (12.6, 13.2), (9.6, 19.4)], True)
-for name, f in dict(home=home, grid=grid, sword=sword, layout=layout, globe=globe, cube=cube, wrench=wrench, sparkles=sparkles, palette=palette, move=move, layers=layers, user=user, gear=gear, search=search, close=close, back=back, right=right, up=up, down=down, plus=plus, trash=trash, gauge=gauge, reset=reset, logo=logo, cursor=cursor).items():
+def badge(c): star(c, 12, 12, 10, 8.3, 12, fill=False); poly(c, [(8, 12.4), (11, 15.2), (16.2, 9.4)])
+def info(c): circ(c, 12, 12, 8.8); circ(c, 12, 7.8, 1.25, True); poly(c, [(12, 11.4), (12, 16.8)])
+def bell(c):
+    c.move_to(5, 17); c.curve_to(7, 15, 6.6, 12, 7, 9.6); c.curve_to(7.6, 3.6, 16.4, 3.6, 17, 9.6); c.curve_to(17.4, 12, 17, 15, 19, 17); c.close_path(); c.stroke(); c.new_sub_path(); c.arc(12, 18.4, 2.3, .15, math.pi - .15); c.stroke()
+def share(c): circ(c, 6, 12, 2.6); circ(c, 17.5, 5.8, 2.6); circ(c, 17.5, 18.2, 2.6); poly(c, [(8.3, 10.8), (15.2, 7)]); poly(c, [(8.3, 13.2), (15.2, 17)])
+def disk(c): poly(c, [(4, 4), (16.5, 4), (20, 7.5), (20, 20), (4, 20)], True); rr_(c, 7.6, 12.5, 8.8, 7.5, .6); poly(c, [(8, 4), (8, 8.4), (14.6, 8.4), (14.6, 4)])
+def clock(c): circ(c, 12, 12, 8.8); poly(c, [(12, 6.8), (12, 12), (15.8, 14)])
+def lock(c): rr_(c, 5, 10.5, 14, 10, 2); c.new_sub_path(); c.arc(12, 9.5, 4.4, math.pi, 2 * math.pi); c.stroke(); poly(c, [(12, 14), (12, 17)])
+def warn(c): poly(c, [(12, 3.6), (21, 19.6), (3, 19.6)], True); poly(c, [(12, 9.4), (12, 13.8)]); circ(c, 12, 16.7, 1.1, True)
+def chart(c): poly(c, [(4, 4), (4, 20), (20.5, 20)]); poly(c, [(7, 15.6), (10.6, 10.6), (13.8, 13.2), (19.4, 6.4)])
+def bolticon(c): poly(c, [(13.4, 3), (5.8, 13.2), (11.2, 13.2), (10, 21), (18.2, 10.4), (12.8, 10.4)], True)
+def line(c): poly(c, [(4, 18), (9, 8), (14, 14), (20, 5)]); circ(c, 4, 18, 1.5, True); circ(c, 9, 8, 1.5, True); circ(c, 14, 14, 1.5, True); circ(c, 20, 5, 1.5, True)
+def keyboard(c): rr_(c, 2.6, 6, 18.8, 12, 2); [circ(c, x, 10, .9, True) for x in (6.6, 10.2, 13.8, 17.4)]; poly(c, [(8, 14.4), (16, 14.4)])
+def image(c): rr_(c, 3.4, 4.6, 17.2, 14.8, 2); circ(c, 8.6, 9.4, 1.6); poly(c, [(4.4, 17.4), (9.6, 13), (12.4, 15.4), (15.8, 11.4), (19.8, 15.4)])
+def font(c): poly(c, [(5, 19.5), (11.6, 4.5), (12.4, 4.5), (19, 19.5)]); poly(c, [(7.6, 14), (16.4, 14)])
+for name, f in dict(badge=badge, info=info, bell=bell, share=share, disk=disk, clock=clock, lock=lock, warn=warn, chart=chart, bolt=bolticon, line=line, keyboard=keyboard, image=image, font=font, home=home, grid=grid, sword=sword, layout=layout, globe=globe, cube=cube, wrench=wrench, sparkles=sparkles, palette=palette, move=move, layers=layers, user=user, gear=gear, search=search, close=close, back=back, right=right, up=up, down=down, plus=plus, trash=trash, gauge=gauge, reset=reset, logo=logo, cursor=cursor).items():
     save(f"{ICO}/{name}.png", draw(64, f), BLUR)
 
 def soft(a, k=.35):

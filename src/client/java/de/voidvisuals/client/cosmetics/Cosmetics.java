@@ -45,6 +45,14 @@ public final class Cosmetics {
 		});
 	}
 
+	/** Reads all cosmetics and outfits again, after a backup was brought back. */
+	public static void reload() {
+		Catalog.load();
+		Creations.load();
+		Wardrobe.load();
+		MOTIONS.clear();
+	}
+
 	/** Called when the camera is placed, before the players of the new frame are collected. */
 	public static void frameStart() {
 		frame++;
@@ -227,14 +235,14 @@ public final class Cosmetics {
 		Auras.Def d = item.c().fx;
 		Options o = item.o();
 		float t = ticks / 20f;
-		boolean rainbow = d.id().equals("rainbow") && o.i(Opt.MODE) == 0 || o.i(Opt.MODE) == 3;
+		boolean rainbow = d.colorful() && o.i(Opt.MODE) == 0 || o.i(Opt.MODE) == 3;
 		double exact = Math.min(6, 0.7 + length * 3.4) * o.f(Opt.DENSITY) * Textures.Quality.amount();
 		int n = (int) exact + (mc.level.random.nextDouble() < exact - (int) exact ? 1 : 0);
 		for (int i = 0; i < n; i++) {
 			int cell = d.cells()[mc.level.random.nextInt(d.cells().length)];
 			boolean smoke = cell == Sprites.SMOKE;
-			int c = Paint.mix(o.c1(t), o.c2(t), mc.level.random.nextFloat());
-			Vfx.Look look = new Vfx.Look(name(cell), rainbow ? 3 : 2, c, Paint.mix(c, o.c2(t), 0.6f), 1, 1, (smoke ? 2.2f : cell == Sprites.EMBER ? 0.7f : 1.15f) * o.f(Opt.SIZE), smoke ? 0 : o.f(Opt.GLOW), o.f(Opt.OPACITY) * (smoke ? 0.55f : 1), 1);
+			int c = o.between(o.c1(t), o.c2(t), mc.level.random.nextFloat(), t * o.f(Opt.SPEED));
+			Vfx.Look look = new Vfx.Look(name(cell), rainbow ? 3 : 2, c, Paint.mix(c, o.c2(t), 0.6f), 1, 1, (smoke ? 2.2f : cell == Sprites.EMBER || cell == Sprites.SQUARE || cell == Sprites.DOT ? 0.7f : 1.15f) * o.f(Opt.SIZE), smoke ? 0 : o.f(Opt.GLOW), o.f(Opt.OPACITY) * (smoke ? 0.55f : 1), 1);
 			Vec3 at = from.add(way.scale(mc.level.random.nextDouble()));
 			double rx = (mc.level.random.nextDouble() - 0.5) * 0.45;
 			double rz = (mc.level.random.nextDouble() - 0.5) * 0.45;
@@ -242,6 +250,7 @@ public final class Cosmetics {
 				case "up" -> 0.028;
 				case "fall" -> -0.004;
 				case "spark" -> 0.09;
+				case "still" -> 0;
 				default -> 0.008;
 			};
 			float gravity = d.kind().equals("fall") ? 0.03f : d.kind().equals("spark") ? 0.35f : 0;
@@ -262,6 +271,19 @@ public final class Cosmetics {
 			case Sprites.BOLT -> "bolt";
 			case Sprites.NOTE -> "note";
 			case Sprites.SHARD -> "diamond";
+			case Sprites.BUBBLE -> "bubble";
+			case Sprites.LEAF -> "leaf";
+			case Sprites.FEATHER -> "feather";
+			case Sprites.SQUARE -> "square";
+			case Sprites.DOT -> "dot";
+			case Sprites.MOON -> "moon";
+			case Sprites.COMET -> "comet";
+			case Sprites.BUTTERFLY -> "butterfly";
+			case Sprites.COIN -> "coin";
+			case Sprites.CLOVER -> "clover";
+			case Sprites.PAW -> "paw";
+			case Sprites.PLANET -> "planet";
+			case Sprites.RUNE -> "rune";
 			default -> "sparkle";
 		};
 	}

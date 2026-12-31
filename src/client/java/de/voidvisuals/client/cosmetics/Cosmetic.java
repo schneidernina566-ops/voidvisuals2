@@ -22,6 +22,8 @@ public final class Cosmetic {
 	CapeImage image;
 	/** Only for auras and trails. */
 	Auras.Def fx;
+	/** Came with version 2.2. */
+	public boolean fresh;
 	/** Folder or file of an own cosmetic, null for built in ones. */
 	public Path file;
 	/** Recipe of the creator, so that it can be opened and changed again. */
@@ -95,7 +97,8 @@ public final class Cosmetic {
 		ModelData m = slot.model() ? model() : null;
 		return switch (o) {
 			case MODE -> colors();
-			case C1, C2 -> colors() && mode == 1;
+			case C1, C2 -> colors() && (mode == 1 || mode == 4);
+			case C3, GRAD, FLOW -> colors() && mode == 4;
 			case TINT -> colors() && mode != 0;
 			case FX -> m == null || m.effects.length > 0;
 			case SPEED -> slot != Slot.CAPE || animated;

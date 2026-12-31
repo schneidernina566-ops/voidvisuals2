@@ -1,6 +1,7 @@
 package de.voidvisuals.client.features;
 
 import de.voidvisuals.client.VoidConfig;
+import de.voidvisuals.client.vfx.Effects;
 import de.voidvisuals.client.vfx.Vfx;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -67,6 +68,7 @@ public final class Combat {
 		if (cfg.isOn("vfx_hit")) {
 			Vfx.burst(new Vfx.Look("vfx_hit"), target.position().add(0, target.getBbHeight() * 0.6, 0), 14, 0.17, target.getBbWidth() * 0.6);
 		}
+		Effects.hit(target);
 		if (cfg.isOn("mace_fx") && player.getMainHandItem().is(Items.MACE) && player.fallDistance > 1.5 && !player.isFallFlying()) {
 			Vfx.Look l = new Vfx.Look("mace_fx");
 			Vec3 ground = target.position().add(0, 0.15, 0);

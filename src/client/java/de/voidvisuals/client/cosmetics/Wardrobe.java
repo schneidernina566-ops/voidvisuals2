@@ -29,7 +29,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 /** What the player wears, the saved outfits, favorites and who else gets an outfit. */
 public final class Wardrobe {
-	public static final int OUTFITS = 5;
+	public static final int OUTFITS = 10;
 	private static final String CODE = "VVOUTFIT1:";
 	private static final int MAX_CODE = 200_000;
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -250,7 +250,7 @@ public final class Wardrobe {
 		Outfit o = SAVED[i];
 		Path dir = folder().resolve("outfits");
 		Files.createDirectories(dir);
-		String name = o.name.replaceAll("[^\\p{L}\\p{N} _-]", "").strip();
+		String name = de.voidvisuals.client.profiles.ProfileManager.clean(o.name);
 		Path file = dir.resolve((name.isEmpty() ? "outfit_" + (i + 1) : name) + ".json");
 		Files.writeString(file, GSON.toJson(o.save()), StandardCharsets.UTF_8);
 		return file;
@@ -281,7 +281,7 @@ public final class Wardrobe {
 		return PLAYERS.getOrDefault(name.toLowerCase(Locale.ROOT), -2);
 	}
 
-	/** outfit: -1 current look, 0-4 saved outfit, -2 remove. */
+	/** outfit: -1 current look, 0-9 saved outfit, -2 remove. */
 	public static void assign(String name, int outfit) {
 		String key = name.strip().toLowerCase(Locale.ROOT);
 		if (key.isEmpty() || key.length() > 32) {

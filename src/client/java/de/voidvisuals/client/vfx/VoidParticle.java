@@ -3,7 +3,6 @@ package de.voidvisuals.client.vfx;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import de.voidvisuals.VoidVisuals;
-import de.voidvisuals.client.ui.Theme;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SingleQuadParticle;
@@ -14,23 +13,22 @@ import net.minecraft.resources.Identifier;
 
 /** Colored particle that fades from color 1 to color 2. It only exists on your own screen. */
 final class VoidParticle extends SingleQuadParticle {
-	private final int from;
-	private final int to;
-	private final boolean rainbow;
+	private final Vfx.Look look;
+	/** Place in the rainbow or the color transition. */
+	private final float offset;
 	private final boolean bright;
 	private final float opacity;
 	private final float size;
 	private final float spin;
 
 	VoidParticle(ClientLevel level, double x, double y, double z, double vx, double vy, double vz, TextureAtlasSprite sprite,
-		int from, int to, boolean rainbow, boolean bright, float opacity, float size, int life, float gravity, float drag, boolean spinning) {
+		Vfx.Look look, float offset, boolean bright, float opacity, float size, int life, float gravity, float drag, boolean spinning) {
 		super(level, x, y, z, sprite);
 		this.xd = vx;
 		this.yd = vy;
 		this.zd = vz;
-		this.from = from;
-		this.to = to;
-		this.rainbow = rainbow;
+		this.look = look;
+		this.offset = offset;
 		this.bright = bright;
 		this.opacity = opacity;
 		this.size = size;
@@ -48,11 +46,20 @@ final class VoidParticle extends SingleQuadParticle {
 
 	private void update() {
 		float t = age / (float) lifetime;
-		int c = rainbow ? Theme.hsv(t + (from & 255) / 255f, 0.6f, 1f) : Theme.mix(from, to, t);
+		int c = look.color(look.mode >= 3 ? t * 0.6f + offset : t);
 		setColor(((c >> 16) & 255) / 255f, ((c >> 8) & 255) / 255f, (c & 255) / 255f);
 		float fade = Math.min(1f, t * 8f + 0.25f) * Math.min(1f, (1f - t) * 2.2f);
-		setAlpha(opacity * fade);
-		quadSize = size * (0.55f + 0.45f * Math.min(1f, (1f - t) * 1.8f));
+		float big = 0.55f + 0.45f * Math.min(1f, (1f - t) * 1.8f);
+		switch (look.anim) {
+			case 1 -> big *= 1f + 0.35f * (float) Math.sin(age * 0.9 + offset * 6);
+			case 2 -> fade *= (age + (int) (offset * 7)) % 4 < 2 ? 1f : 0.35f;
+			case 3 -> big = 0.25f + 1.35f * t;
+			case 4 -> big = 1.35f * (1f - t) + 0.05f;
+			default -> {
+			}
+		}
+		setAlpha(Math.min(1f, opacity * fade));
+		quadSize = size * big;
 	}
 
 	@Override

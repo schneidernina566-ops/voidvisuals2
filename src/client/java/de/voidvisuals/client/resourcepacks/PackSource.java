@@ -25,6 +25,11 @@ public final class PackSource {
 		this.folder = folder;
 	}
 
+	/** The own textures of the player, they have the same folders as a resource pack. */
+	static PackSource own(Path dir) {
+		return new PackSource(ResourcepackMixer.OWN, dir, true);
+	}
+
 	/** Finds all packs in the resourcepacks folder. */
 	public static List<PackSource> scan(Path dir) {
 		List<PackSource> result = new ArrayList<>();
@@ -53,6 +58,9 @@ public final class PackSource {
 	/** Entry names (forward slashes, no directories). Unsafe names are skipped. */
 	public List<String> entries() throws IOException {
 		List<String> names = new ArrayList<>();
+		if (folder && !Files.isDirectory(path)) {
+			return names;
+		}
 		if (folder) {
 			try (Stream<Path> stream = Files.walk(path)) {
 				stream.filter(Files::isRegularFile).forEach(p -> {

@@ -172,6 +172,18 @@ public final class Draw {
 		g.pose().popMatrix();
 	}
 
+	/** Text in any font. */
+	public static void text(GuiGraphics g, net.minecraft.network.chat.Component s, float x, float y, float scale, int argb, boolean shadow) {
+		if ((argb >>> 24) < 8) {
+			return;
+		}
+		g.pose().pushMatrix();
+		g.pose().translate(x, y);
+		g.pose().scale(scale, scale);
+		g.drawString(Minecraft.getInstance().font, s, 0, 0, argb, shadow);
+		g.pose().popMatrix();
+	}
+
 	public static int width(String s) {
 		return Minecraft.getInstance().font.width(s);
 	}

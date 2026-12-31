@@ -1,0 +1,121 @@
+{
+  "latest": "2.2.0",
+  "minecraft": "~1.21.11",
+  "loader": ">=0.20.1",
+  "java": 21,
+  "url": "https://github.com/schneidernina566-ops/voidvisuals2/tree/v2.2.0",
+  "history": [
+    {
+      "version": "2.2.0",
+      "date": "2026-12-31",
+      "en": [
+        "Badges: Creator, Developer, Administrator, Premium, Supporter, Partner, Early Access and own designs, next to names, in the player list and in the HUD",
+        "115 new cosmetics (now 234): 25 capes, 20 hats, 15 wings, 15 pets, 15 masks, 15 trails, 10 auras",
+        "Own gradients with three colors for all built-in cosmetics, ten places for outfits",
+        "HUD 2.0: size, opacity, colors, font, shadow, glow and movement for every element, seven fonts and own ones, saved HUDs",
+        "21 new modules (now 90), for example durability, biome, playtime, server info and network status",
+        "VFX Studio 2.0: five auras, energy rings, animated circles, lightning, line trails, portals, color transitions",
+        "Preset Studio with categories, ready-made presets, sharing, automatic saving and backups",
+        "Performance Center with live measurement and three levels",
+        "New menu with dashboard and clear groups, notifications, credits and version history",
+        "Resource Pack Mixer 2.0: choose every single texture, preview, checks and own textures",
+        "Fixed: key display never gets stuck and follows your key bindings",
+        "Fixed: all lines in the world, also on 2K and 4K screens"
+      ],
+      "de": [
+        "Badges: Creator, Entwickler, Administrator, Premium, Supporter, Partner, Early Access und eigene Designs, neben Namen, in der Spielerliste und im HUD",
+        "115 neue Cosmetics (jetzt 234): 25 Capes, 20 Hüte, 15 Flügel, 15 Pets, 15 Masken, 15 Trails, 10 Auren",
+        "Eigene Farbverläufe mit drei Farben für alle eingebauten Cosmetics, zehn Plätze für Outfits",
+        "HUD 2.0: Größe, Deckkraft, Farben, Schrift, Schatten, Glow und Bewegung für jedes Element, sieben Schriften und eigene, gespeicherte HUDs",
+        "21 neue Module (jetzt 90), zum Beispiel Haltbarkeit, Biom, Spielzeit, Server-Info und Netzwerkstatus",
+        "VFX-Studio 2.0: fünf Auren, Energie-Ringe, animierte Kreise, Blitze, Linien-Spuren, Portale, Farbverläufe",
+        "Preset-Studio mit Kategorien, fertigen Vorlagen, Teilen, automatischem Speichern und Sicherungen",
+        "Performance-Center mit Live-Messung und drei Stufen",
+        "Neues Menü mit Dashboard und klaren Gruppen, Benachrichtigungen, Credits und Versionsverlauf",
+        "Resource-Pack-Mixer 2.0: jede einzelne Textur wählen, Vorschau, Prüfung und eigene Texturen",
+        "Behoben: Tastenanzeige bleibt nie hängen und folgt deiner Tastenbelegung",
+        "Behoben: alle Linien in der Welt, auch auf 2K- und 4K-Bildschirmen"
+      ]
+    },
+    {
+      "version": "2.1.1",
+      "date": "2026-12-24",
+      "en": [
+        "New licence, only KINGPIGGY17 may change the mod"
+      ],
+      "de": [
+        "Neue Lizenz, nur KINGPIGGY17 darf die Mod ändern"
+      ]
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-12-24",
+      "en": [
+        "Cosmetics Studio with 119 cosmetics, cape physics, outfits, creator and import"
+      ],
+      "de": [
+        "Cosmetics Studio mit 119 Cosmetics, Cape-Physik, Outfits, Creator und Import"
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-24",
+      "en": [
+        "69 modules in five categories, ten designs, background studio and own particles"
+      ],
+      "de": [
+        "69 Module in fünf Kategorien, zehn Designs, Hintergrund-Studio und eigene Partikel"
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-24",
+      "en": [
+        "Animations for the menu and the hand"
+      ],
+      "de": [
+        "Animationen für Menü und Hand"
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-24",
+      "en": [
+        "Time, weather and dust in the world"
+      ],
+      "de": [
+        "Tageszeit, Wetter und Staub in der Welt"
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-24",
+      "en": [
+        "Crosshair studio and resource pack mixer"
+      ],
+      "de": [
+        "Fadenkreuz-Studio und Resource-Pack-Mixer"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-24",
+      "en": [
+        "HUD editor, VFX studio, profiles, German and English"
+      ],
+      "de": [
+        "HUD-Editor, VFX-Studio, Profile, Deutsch und Englisch"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "en": [
+        "First version with menu, modules and settings"
+      ],
+      "de": [
+        "Erste Version mit Menü, Modulen und Einstellungen"
+      ]
+    }
+  ]
+}

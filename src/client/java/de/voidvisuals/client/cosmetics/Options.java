@@ -69,7 +69,7 @@ public final class Options {
 	/** First color after the color mode is applied. */
 	public int c1(float time) {
 		return switch (i(Opt.MODE)) {
-			case 1 -> i(Opt.C1);
+			case 1, 4 -> i(Opt.C1);
 			case 2 -> Theme.p().accent();
 			case 3 -> Paint.rainbow(time * 0.12f);
 			default -> (int) of.def(Opt.C1);
@@ -78,10 +78,37 @@ public final class Options {
 
 	public int c2(float time) {
 		return switch (i(Opt.MODE)) {
-			case 1 -> i(Opt.C2);
+			case 1, 4 -> i(Opt.C2);
 			case 2 -> Theme.p().accent2();
 			case 3 -> Paint.rainbow(time * 0.12f + 0.22f);
 			default -> (int) of.def(Opt.C2);
+		};
+	}
+
+	/** Does the own gradient replace the colors? */
+	public boolean gradient() {
+		return i(Opt.MODE) == 4;
+	}
+
+	/** Color of the own gradient, at runs from 0 to 1. A moving gradient runs back and forth. */
+	public int grad(float at, float time) {
+		float x = Paint.fract((at + (on(Opt.FLOW) ? time * 0.22f : 0)) * 0.5f) * 2;
+		x = x > 1 ? 2 - x : x;
+		return x < 0.5f ? Paint.mix(i(Opt.C1), i(Opt.C2), x * 2) : Paint.mix(i(Opt.C2), i(Opt.C3), x * 2 - 1);
+	}
+
+	/** Color of a particle: something between both colors or a place on the gradient. */
+	int between(int c1, int c2, float at, float time) {
+		return gradient() ? grad(at, time) : Paint.mix(c1, c2, at);
+	}
+
+	/** Place on the gradient for a point of the cosmetic, u and v from 0 to 1. */
+	float place(float u, float v) {
+		return switch (i(Opt.GRAD)) {
+			case 1 -> u;
+			case 2 -> (u + v) / 2;
+			case 3 -> Math.min(1, (float) Math.hypot(u - 0.5f, v - 0.5f) * 1.5f);
+			default -> v;
 		};
 	}
 
@@ -95,6 +122,10 @@ public final class Options {
 		} else if (mode == 2) {
 			h = h * 31 + Theme.p().accent();
 			h = h * 31 + Theme.p().accent2();
+		} else if (mode == 4) {
+			for (Opt o : new Opt[] {Opt.C1, Opt.C2, Opt.C3, Opt.GRAD, Opt.FLOW}) {
+				h = h * 31 + i(o);
+			}
 		}
 		return mode == 0 ? i(Opt.SHAPE) * 97 : (h * 31 + (int) (get(Opt.TINT) * 100)) * 31 + i(Opt.SHAPE) * 97;
 	}

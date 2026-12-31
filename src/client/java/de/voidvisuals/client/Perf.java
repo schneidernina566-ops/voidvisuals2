@@ -31,6 +31,19 @@ public final class Perf {
 		return VoidConfig.i("perf.mode") == 0;
 	}
 
+	/** Most particles of this mod that may exist at the same time. */
+	public static int particleLimit() {
+		return VoidConfig.i("perf.particles");
+	}
+
+	/** 0 = few and simple animations, 1 = normal. */
+	public static float motion() {
+		return switch (VoidConfig.i("perf.animation")) {
+			case 0 -> 0.5f;
+			default -> 1f;
+		};
+	}
+
 	public static float auto() {
 		return auto;
 	}

@@ -454,7 +454,7 @@ public final class Lang {
 		A number is missing in the model = Im Modell fehlt eine Zahl
 		Accessory = Accessoire
 		Add = Hinzufügen
-		All five places are full. Delete an outfit first. = Alle fünf Plätze sind voll. Lösche zuerst ein Outfit.
+		All ten places are full. Delete an outfit first. = Alle zehn Plätze sind voll. Lösche zuerst ein Outfit.
 		Amethyst Cape = Amethyst-Cape
 		An animated area lies outside of the texture = Ein animierter Bereich liegt außerhalb der Textur
 		Angel Halo = Heiligenschein
@@ -722,7 +722,7 @@ public final class Lang {
 		Samurai Helmet = Samurai-Helm
 		Santa Hat = Weihnachtsmütze
 		Save current look = Aktuellen Look sichern
-		Save up to five looks and change between them with one click. = Speichere bis zu fünf Looks und wechsle mit einem Klick zwischen ihnen.
+		Save up to ten looks and change between them with one click. = Speichere bis zu zehn Looks und wechsle mit einem Klick zwischen ihnen.
 		Saved as %s = Gespeichert als %s
 		Saved. You find it under Custom Cosmetics. = Gespeichert. Du findest es unter Eigene Cosmetics.
 		Search again = Neu suchen
@@ -827,7 +827,7 @@ public final class Lang {
 		""";
 
 	static {
-		for (String line : TABLE.split("\n")) {
+		for (String line : (TABLE + LangNew.TABLE).split("\n")) {
 			String l = line.strip();
 			// texts can contain " = " themselves, both sides then have the same number of them
 			String[] parts = l.split(" = ", -1);

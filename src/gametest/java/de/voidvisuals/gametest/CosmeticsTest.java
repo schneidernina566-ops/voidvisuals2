@@ -107,7 +107,10 @@ final class CosmeticsTest {
 			first(ctx, server);
 		}
 		if (part("cards")) {
-			cards(ctx);
+			cards(ctx, "ALL", "cards_");
+		}
+		if (part("update")) {
+			update(ctx, server);
 		}
 		if (part("physics")) {
 			physics(ctx, server);
@@ -150,7 +153,7 @@ final class CosmeticsTest {
 			mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
 		});
 		ctx.waitTicks(20);
-		for (String id : new String[] {"star", "heart", "flame", "snow", "petal", "rainbow", "void", "electric", "notes", "crystal"}) {
+		for (String id : new String[] {"star", "heart", "flame", "snow", "petal", "rainbow", "void", "electric", "notes", "crystal", "bubble", "leaf", "feather", "pixel", "moon", "comet", "rune", "smoke", "butterfly", "coin", "clover", "confetti", "paw", "galaxy", "toxic"}) {
 			wear(ctx, "trail/" + id);
 			int before = ctx.computeOnClient(mc -> de.voidvisuals.client.vfx.Vfx.spawnedTotal());
 			ctx.waitTicks(10);
@@ -1104,13 +1107,14 @@ final class CosmeticsTest {
 	}
 
 	/** All cards of the wardrobe at a normal window size. */
-	private static void cards(ClientGameTestContext ctx) {
+	private static void cards(ClientGameTestContext ctx, String page, String shot) {
 		window(ctx, 1600, 900, 2);
 		wear(ctx, "cape/galaxy_animated", "hat/wizard_hat", "back/magic_staff", "pet/purple_bat");
 		studio(ctx);
+		page(ctx, page);
 		int n = 0;
-		for (int i = 0; i < 14; i++) {
-			ctx.takeScreenshot("cards_" + (char) ('a' + n++));
+		for (int i = 0; i < 26; i++) {
+			ctx.takeScreenshot(shot + (char) ('a' + n++));
 			move(ctx, 330, 300);
 			boolean end = ctx.computeOnClient(mc -> {
 				try {
@@ -1134,8 +1138,169 @@ final class CosmeticsTest {
 		ctx.runOnClient(mc -> mc.setScreen(null));
 	}
 
+	private static long fresh(ClientGameTestContext ctx, de.voidvisuals.client.cosmetics.Slot slot) {
+		return ctx.computeOnClient(mc -> Catalog.of(slot).stream().filter(c -> c.fresh).count());
+	}
+
+	/** Everything that came with version 2.2. */
+	private static void update(ClientGameTestContext ctx, TestServerContext server) {
+		var S = de.voidvisuals.client.cosmetics.Slot.class;
+		Object[][] wanted = {{"CAPE", 25}, {"HAT", 20}, {"WINGS", 15}, {"PET", 15}, {"MASK", 15}, {"TRAIL", 15}, {"AURA", 10}, {"BACK", 0}, {"HEAD", 0}, {"BANDANA", 0}};
+		for (Object[] q : wanted) {
+			long n = fresh(ctx, Enum.valueOf(S, (String) q[0]));
+			check(n == (Integer) q[1], "new " + q[0] + ": " + n);
+		}
+		cards(ctx, "NEW", "new_");
+		studio(ctx);
+		page(ctx, "BADGES");
+		ctx.takeScreenshot("cos_badges");
+		page(ctx, "OUTFITS");
+		ctx.takeScreenshot("cos_outfits");
+		ctx.runOnClient(mc -> {
+			for (int i = 0; i < Wardrobe.OUTFITS; i++) {
+				Wardrobe.delete(i);
+			}
+		});
+		int[] at = ctx.computeOnClient(mc -> {
+			int[] r = new int[11];
+			for (int i = 0; i < 11; i++) {
+				r[i] = Wardrobe.add(Wardrobe.now().copy("Look " + i), -1);
+			}
+			return r;
+		});
+		check(at[9] >= 0 && at[10] < 0, "ten places for outfits " + java.util.Arrays.toString(at));
+		ctx.waitTicks(5);
+		ctx.takeScreenshot("cos_outfits_full");
+		ctx.runOnClient(mc -> {
+			for (int i = 1; i < Wardrobe.OUTFITS; i++) {
+				Wardrobe.delete(i);
+			}
+		});
+		// own designs: export into one file, delete, import again
+		String[] trip = ctx.computeOnClient(mc -> {
+			try {
+				var recipe = de.voidvisuals.client.cosmetics.HatBuilder.fresh();
+				recipe.addProperty("shape", 3);
+				var b = de.voidvisuals.client.cosmetics.HatBuilder.build(recipe);
+				Cosmetic hat = Creations.saveModel(null, de.voidvisuals.client.cosmetics.Slot.HAT, "Trip H\u00fct", b.json, b.picture(), recipe);
+				int[] px = new int[40 * 64];
+				java.util.Arrays.fill(px, 0xFF336699);
+				Cosmetic cape = Creations.saveCape(null, "Trip Cape", new de.voidvisuals.client.cosmetics.CapeImage(new int[][] {px, px}, 40, 64, 0.2f, "aurora", 0x112233, 0x445566), null);
+				List<java.nio.file.Path> out = List.of(Creations.export(hat), Creations.export(cape));
+				Creations.delete(hat);
+				Creations.delete(cape);
+				boolean gone = Catalog.get(hat.id) == null && Catalog.get(cape.id) == null;
+				Importer.drop(out);
+				Cosmetic hat2 = null;
+				Cosmetic cape2 = null;
+				for (Importer.Entry e : Importer.scan()) {
+					if (e.design && e.error == null) {
+						Cosmetic c = Importer.take(e);
+						if (c.slot == de.voidvisuals.client.cosmetics.Slot.HAT) {
+							hat2 = c;
+						} else {
+							cape2 = c;
+						}
+					}
+				}
+				boolean same = hat2 != null && hat2.name.equals("Trip H\u00fct") && hat2.editable() && hat2.modelNow() != null && cape2 != null && cape2.image().frames.length == 2 && cape2.image().overlay.equals("aurora") && cape2.image().frames[1][77] == 0xFF336699;
+				java.nio.file.Path broken = Importer.folder().resolve("broken_design.json");
+				java.nio.file.Files.writeString(broken, "{\"voidvisuals\":\"design\",\"info\":{\"slot\":\"hat\"},\"texture\":\"!!\"}");
+				String error = Importer.scan().stream().filter(e -> e.name.equals("broken_design")).findFirst().map(e -> e.error).orElse(null);
+				if (hat2 != null) {
+					Creations.delete(hat2);
+				}
+				if (cape2 != null) {
+					Creations.delete(cape2);
+				}
+				try (var files = java.nio.file.Files.list(Importer.folder())) {
+					for (var f : files.toList()) {
+						java.nio.file.Files.deleteIfExists(f);
+					}
+				}
+				return new String[] {"" + gone, "" + same, "" + error};
+			} catch (java.io.IOException | de.voidvisuals.client.cosmetics.ModelData.Invalid e) {
+				return new String[] {"false", "false", e.toString()};
+			}
+		});
+		check(trip[0].equals("true") && trip[1].equals("true"), "own designs exported and imported again " + java.util.Arrays.toString(trip));
+		check(trip[2].contains("damaged"), "broken design file is refused: " + trip[2]);
+		// own gradient on a model, a cape and an aura
+		int before = ctx.computeOnClient(mc -> de.voidvisuals.client.Notify.log().size());
+		wear(ctx, "cape/plasma", "hat/crown", "wings/golden_wings", "pet/mini_fox");
+		page(ctx, "HAT");
+		click(ctx, "c_hat/viking_helmet");
+		ctx.waitTicks(4);
+		check(ctx.computeOnClient(mc -> de.voidvisuals.client.Notify.log()).stream().anyMatch(l -> l.equals("COSMETICS:Viking Helmet:Now worn")), "message after putting something on (" + before + ")");
+		String[] ids = {"cape/plasma", "hat/viking_helmet", "wings/golden_wings", "pet/mini_fox"};
+		ctx.runOnClient(mc -> {
+			for (String id : ids) {
+				var o = Wardrobe.options(Catalog.get(id));
+				o.put(de.voidvisuals.client.cosmetics.Opt.MODE, 4);
+				o.put(de.voidvisuals.client.cosmetics.Opt.C1, 0xFF3D6E);
+				o.put(de.voidvisuals.client.cosmetics.Opt.C2, 0xFFD34D);
+				o.put(de.voidvisuals.client.cosmetics.Opt.C3, 0x2DD4FF);
+				o.put(de.voidvisuals.client.cosmetics.Opt.FLOW, id.startsWith("pet") ? 0 : 1);
+			}
+			Wardrobe.save();
+		});
+		open(ctx, "wings/golden_wings");
+		ctx.waitTicks(10);
+		ctx.takeScreenshot("cos_gradient");
+		check(ctx.computeOnClient(mc -> de.voidvisuals.client.cosmetics.Outfit.class != null && Wardrobe.options(Catalog.get("hat/viking_helmet")).gradient()), "own gradient is stored");
+		int[] g = ctx.computeOnClient(mc -> {
+			var o = new de.voidvisuals.client.cosmetics.Options(Catalog.get("hat/crown"));
+			o.put(de.voidvisuals.client.cosmetics.Opt.MODE, 4);
+			o.put(de.voidvisuals.client.cosmetics.Opt.C1, 0x112233);
+			o.put(de.voidvisuals.client.cosmetics.Opt.C2, 0x445566);
+			o.put(de.voidvisuals.client.cosmetics.Opt.C3, 0x778899);
+			o.put(de.voidvisuals.client.cosmetics.Opt.FLOW, 0);
+			return new int[] {o.grad(0, 5), o.grad(0.5f, 5), o.grad(1, 5)};
+		});
+		check(g[0] == 0x112233 && g[1] == 0x445566 && g[2] == 0x778899, "three colors of the gradient " + Integer.toHexString(g[0]) + " " + Integer.toHexString(g[1]) + " " + Integer.toHexString(g[2]));
+		ctx.runOnClient(mc -> {
+			for (String id : ids) {
+				Wardrobe.options(Catalog.get(id)).reset();
+			}
+			mc.setScreen(null);
+		});
+		// in the world
+		window(ctx, 960, 720, 2);
+		server.runCommand("gamemode creative @a");
+		server.runCommand("time set noon");
+		server.runCommand("tp @a 0 -60 0 0 8");
+		int fov = ctx.computeOnClient(mc -> mc.options.fov().get());
+		ctx.runOnClient(mc -> {
+			mc.options.hideGui = true;
+			mc.options.fov().set(38);
+		});
+		String[][] looks = {{"cape/koi", "hat/pirate_hat", "pet/mini_owl"}, {"wings/void_wings", "mask/void_mask"}, {"cape/black_hole", "hat/ufo_hat", "pet/mini_robot"}, {"wings/clockwork_wings", "hat/propeller_cap", "pet/puppy"}, {"wings/sakura_wings", "mask/moon_mask", "pet/mini_bunny"},
+			{"wings/aurora_wings", "hat/ice_crown", "pet/baby_axolotl"}, {"wings/fairy_wings", "hat/unicorn_horn", "pet/baby_unicorn"}, {"wings/jet_wings", "mask/robot_mask", "pet/honey_bee"}, {"cape/neon_city", "mask/led_mask", "pet/jellyfish"}, {"wings/pixel_wings", "hat/frog_hat", "pet/baby_turtle"}};
+		for (int i = 0; i < looks.length; i++) {
+			wear(ctx, looks[i]);
+			for (boolean back : new boolean[] {true, false}) {
+				ctx.runOnClient(mc -> mc.options.setCameraType(back ? CameraType.THIRD_PERSON_BACK : CameraType.THIRD_PERSON_FRONT));
+				ctx.waitTicks(back ? 14 : 6);
+				ctx.takeScreenshot("look" + i + (back ? "_back" : "_front"));
+			}
+		}
+		server.runCommand("time set 13200");
+		for (Cosmetic c : ctx.computeOnClient(mc -> Catalog.of(de.voidvisuals.client.cosmetics.Slot.AURA))) {
+			if (c.fresh) {
+				wear(ctx, c.id);
+				ctx.waitTicks(26);
+				ctx.takeScreenshot(c.id.replace('/', '_'));
+			}
+		}
+		wear(ctx);
+		ctx.runOnClient(mc -> {
+			mc.options.hideGui = false;
+			mc.options.fov().set(fov);
+		});
+	}
+
 	private static void first(ClientGameTestContext ctx, TestServerContext server) {
-		check(ctx.computeOnClient(mc -> Catalog.all().size()) == 119, "119 built in cosmetics");
+		check(ctx.computeOnClient(mc -> Catalog.all().size()) == 234, "234 built in cosmetics");
 		List<String> broken = ctx.computeOnClient(mc -> {
 			List<String> bad = new ArrayList<>();
 			for (Cosmetic c : Catalog.all()) {

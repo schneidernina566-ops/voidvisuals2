@@ -32,6 +32,8 @@ import net.fabricmc.loader.api.FabricLoader;
  */
 public final class ResourcepackMixer {
 	public static final String OUTPUT_PREFIX = "VoidMix_";
+	/** Name of the source with textures the player imported. */
+	public static final String OWN = "@own";
 
 	/** Result of looking at the selected packs. */
 	public static final class Analysis {
@@ -41,8 +43,14 @@ public final class ResourcepackMixer {
 		/** category -> {pack file names that contain conflicting files, count as string} */
 		public final Map<String, List<String>> categoryPacks;
 		public final Map<String, Integer> categoryCounts;
+		/** Every picture and the sources that contain it. */
+		public final Map<String, List<String>> textures;
+		/** Damaged files, filled a moment later in the background. Null while it is still checked. */
+		public volatile List<PackCheck.Problem> problems;
+		public volatile List<PackCheck.Format> formats = List.of();
 
-		Analysis(List<String> packs, int totalFiles, int conflictFiles, Map<String, List<String>> categoryPacks, Map<String, Integer> categoryCounts) {
+		Analysis(List<String> packs, int totalFiles, int conflictFiles, Map<String, List<String>> categoryPacks, Map<String, Integer> categoryCounts, Map<String, List<String>> textures) {
+			this.textures = textures;
 			this.packs = packs;
 			this.totalFiles = totalFiles;
 			this.conflictFiles = conflictFiles;
@@ -56,6 +64,7 @@ public final class ResourcepackMixer {
 	private static volatile String status = "";
 	private static volatile boolean busy;
 	private static volatile int generation;
+	private static volatile String lastBuilt;
 
 	private ResourcepackMixer() {
 	}
@@ -88,6 +97,7 @@ public final class ResourcepackMixer {
 			names.add(s.fileName);
 		}
 		cfg.mixOrder.removeIf(n -> !names.contains(n));
+		lastBuilt = lastBuilt != null && Files.exists(packDir().resolve(lastBuilt)) ? lastBuilt : null;
 		analyzeAsync();
 	}
 
@@ -122,9 +132,9 @@ public final class ResourcepackMixer {
 	public static void analyzeAsync() {
 		List<PackSource> selected = selected();
 		int gen = ++generation;
-		if (selected.size() < 2) {
+		if (selected.isEmpty()) {
 			analysis = null;
-			status = selected.isEmpty() ? "" : "Select at least two packs.";
+			status = "";
 			return;
 		}
 		status = "Analyzing ...";
@@ -135,6 +145,21 @@ public final class ResourcepackMixer {
 					analysis = result;
 					status = "";
 				}
+				List<PackCheck.Format> formats = new ArrayList<>();
+				List<PackCheck.Problem> problems = new ArrayList<>();
+				for (PackSource p : selected) {
+					if (!p.fileName.equals(OWN)) {
+						formats.add(PackCheck.format(p));
+					}
+				}
+				result.formats = formats;
+				for (PackSource p : selected) {
+					if (gen != generation) {
+						return;
+					}
+					problems.addAll(PackCheck.problems(p));
+				}
+				result.problems = problems;
 			} catch (Exception e) {
 				VoidVisuals.LOGGER.error("Pack analysis failed", e);
 				if (gen == generation) {
@@ -147,8 +172,21 @@ public final class ResourcepackMixer {
 		t.start();
 	}
 
+	/** Folder with the textures the player imported. */
+	public static Path ownDir() {
+		return FabricLoader.getInstance().getConfigDir().resolve("voidvisuals").resolve("textures");
+	}
+
+	public static Path exportDir() {
+		return ProfileManager.exports().resolve("textures");
+	}
+
+	/** Everything that takes part: own textures first, then the packs in their order. */
 	public static List<PackSource> selected() {
 		List<PackSource> list = new ArrayList<>();
+		if (hasOwn()) {
+			list.add(PackSource.own(ownDir()));
+		}
 		for (String name : VoidConfig.get().mixOrder) {
 			PackSource s = find(name);
 			if (s != null) {
@@ -156,6 +194,151 @@ public final class ResourcepackMixer {
 			}
 		}
 		return list;
+	}
+
+	private static boolean hasOwn() {
+		try {
+			return Files.isDirectory(ownDir()) && !PackSource.own(ownDir()).entries().isEmpty();
+		} catch (IOException e) {
+			return false;
+		}
+	}
+
+	/** Reads one file from a pack or from the own textures. */
+	public static byte[] bytes(String source, String entry) throws IOException {
+		if (!PackSource.safe(entry)) {
+			throw new IOException("Bad name");
+		}
+		PackSource p = source.equals(OWN) ? PackSource.own(ownDir()) : find(source);
+		if (p == null) {
+			throw new IOException("Missing pack " + source);
+		}
+		return p.read(entry);
+	}
+
+	/** The source that wins for a file with the present choices. */
+	public static String winner(String entry, List<String> sources) {
+		VoidConfig cfg = VoidConfig.get();
+		return pick(entry, sources, cfg.mixPrefs, cfg.mixFiles);
+	}
+
+	private static String pick(String entry, List<String> sources, Map<String, String> prefs, Map<String, String> files) {
+		String one = files.get(entry);
+		if (one != null && sources.contains(one)) {
+			return one;
+		}
+		String cat = prefs.get(category(entry));
+		return cat != null && sources.contains(cat) && !sources.get(0).equals(OWN) ? cat : sources.get(0);
+	}
+
+	/**
+	 * Puts an own picture in the place of a texture.
+	 *
+	 * @return null when it worked, otherwise the reason
+	 */
+	public static String importTexture(String entry, Path png) {
+		try {
+			if (!PackSource.safe(entry) || !entry.endsWith(".png")) {
+				return "Choose a texture first";
+			}
+			if (Files.size(png) > 16_000_000) {
+				return "The picture is too large";
+			}
+			byte[] data = Files.readAllBytes(png);
+			String bad = PackCheck.png(data);
+			if (bad != null) {
+				return bad;
+			}
+			Path to = ownDir().resolve(entry);
+			Files.createDirectories(to.getParent());
+			Files.write(to, data);
+			VoidConfig.get().mixFiles.put(entry, OWN);
+			VoidConfig.save();
+			return null;
+		} catch (IOException e) {
+			VoidVisuals.LOGGER.error("The texture could not be imported", e);
+			return "Could not do that";
+		}
+	}
+
+	public static void removeOwn(String entry) {
+		try {
+			if (PackSource.safe(entry)) {
+				Files.deleteIfExists(ownDir().resolve(entry));
+			}
+		} catch (IOException e) {
+			VoidVisuals.LOGGER.error("The texture could not be removed", e);
+		}
+		VoidConfig.get().mixFiles.remove(entry, OWN);
+		VoidConfig.save();
+	}
+
+	/** Writes one texture into the export folder. Returns the file or null. */
+	public static Path exportTexture(String source, String entry) {
+		try {
+			Path to = exportDir().resolve(entry.replaceFirst("^assets/", ""));
+			Files.createDirectories(to.getParent());
+			Files.write(to, bytes(source, entry));
+			return to;
+		} catch (IOException e) {
+			VoidVisuals.LOGGER.error("The texture could not be exported", e);
+			return null;
+		}
+	}
+
+	/** File name of the pack that was built last, null when there is none. */
+	public static String lastBuilt() {
+		return lastBuilt;
+	}
+
+	/** Puts the last mixed pack on top of the active resource packs and loads them. */
+	public static boolean activate(net.minecraft.client.Minecraft mc) {
+		String file = lastBuilt;
+		if (file == null) {
+			return false;
+		}
+		var repo = mc.getResourcePackRepository();
+		repo.reload();
+		String id = "file/" + file;
+		if (!repo.isAvailable(id)) {
+			return false;
+		}
+		// older mixes would lie on top of each other
+		for (String old : new ArrayList<>(repo.getSelectedIds())) {
+			if (old.startsWith("file/" + OUTPUT_PREFIX)) {
+				repo.removePack(old);
+			}
+		}
+		repo.addPack(id);
+		mc.options.updateResourcePacks(repo);
+		return true;
+	}
+
+	// ----- saved selections ------------------------------------------------------------------------
+
+	public static void saveProfile(String name) {
+		VoidConfig cfg = VoidConfig.get();
+		VoidConfig.MixProfile p = new VoidConfig.MixProfile();
+		p.order.addAll(cfg.mixOrder);
+		p.prefs.putAll(cfg.mixPrefs);
+		p.files.putAll(cfg.mixFiles);
+		cfg.mixProfiles.put(name, p);
+		VoidConfig.save();
+	}
+
+	/** Returns the number of packs that are missing by now. */
+	public static int loadProfile(String name) {
+		VoidConfig cfg = VoidConfig.get();
+		VoidConfig.MixProfile p = cfg.mixProfiles.get(name);
+		if (p == null) {
+			return -1;
+		}
+		cfg.mixOrder = new ArrayList<>(p.order);
+		cfg.mixPrefs = new LinkedHashMap<>(p.prefs);
+		cfg.mixFiles = new LinkedHashMap<>(p.files);
+		rescan();
+		VoidConfig.save();
+		return p.order.size() - cfg.mixOrder.size();
 	}
 
 	private static Analysis analyze(List<PackSource> packs) throws IOException {
@@ -167,6 +350,12 @@ public final class ResourcepackMixer {
 				}
 			}
 		}
+		Map<String, List<String>> textures = new TreeMap<>();
+		owners.forEach((entry, list) -> {
+			if (entry.endsWith(".png")) {
+				textures.put(entry, list.stream().map(i -> packs.get(i).fileName).toList());
+			}
+		});
 		int conflicts = 0;
 		Map<String, java.util.Set<String>> catPacks = new TreeMap<>();
 		Map<String, Integer> catCounts = new TreeMap<>();
@@ -189,7 +378,7 @@ public final class ResourcepackMixer {
 		for (PackSource p : packs) {
 			names.add(p.fileName);
 		}
-		return new Analysis(names, owners.size(), conflicts, catList, catCounts);
+		return new Analysis(names, owners.size(), conflicts, catList, catCounts, textures);
 	}
 
 	/** Builds the mixed pack in the background. */
@@ -200,7 +389,7 @@ public final class ResourcepackMixer {
 		List<PackSource> packs = selected();
 		String name = ProfileManager.clean(rawName);
 		if (packs.size() < 2) {
-			status = "Select at least two packs.";
+			status = "Select at least two packs or import a texture.";
 			return;
 		}
 		if (name.isEmpty()) {
@@ -208,14 +397,16 @@ public final class ResourcepackMixer {
 		}
 		String finalName = name;
 		Map<String, String> prefs = new LinkedHashMap<>(VoidConfig.get().mixPrefs);
+		Map<String, String> single = new LinkedHashMap<>(VoidConfig.get().mixFiles);
 		busy = true;
 		status = "Building ...";
 		Thread t = new Thread(() -> {
 			try {
-				status = build(packs, prefs, finalName, packDir());
+				status = build(packs, prefs, single, finalName, packDir());
 			} catch (Exception e) {
 				VoidVisuals.LOGGER.error("Pack mix failed", e);
 				status = Lang.tr("Failed") + ": " + e.getMessage();
+				net.minecraft.client.Minecraft.getInstance().execute(() -> de.voidvisuals.client.Notify.error("The pack could not be built"));
 			} finally {
 				busy = false;
 			}
@@ -233,7 +424,7 @@ public final class ResourcepackMixer {
 		return out;
 	}
 
-	static String build(List<PackSource> packs, Map<String, String> prefs, String name, Path outDir) throws IOException {
+	static String build(List<PackSource> packs, Map<String, String> prefs, Map<String, String> single, String name, Path outDir) throws IOException {
 		// winner per file
 		Map<String, List<Integer>> owners = new TreeMap<>();
 		for (int i = 0; i < packs.size(); i++) {
@@ -261,7 +452,7 @@ public final class ResourcepackMixer {
 		JsonObject packSection = meta.has("pack") && meta.get("pack").isJsonObject() ? meta.getAsJsonObject("pack") : new JsonObject();
 		StringBuilder desc = new StringBuilder("Void Visuals mix: ");
 		for (int i = 0; i < packs.size(); i++) {
-			desc.append(i > 0 ? " + " : "").append(packs.get(i).fileName.replaceAll("\\.zip$", ""));
+			desc.append(i > 0 ? " + " : "").append(packs.get(i).fileName.equals(OWN) ? Lang.tr("My textures") : packs.get(i).fileName.replaceAll("\\.zip$", ""));
 		}
 		packSection.addProperty("description", desc.toString());
 		meta.add("pack", packSection);
@@ -293,18 +484,22 @@ public final class ResourcepackMixer {
 				for (Map.Entry<String, List<Integer>> e : owners.entrySet()) {
 					String entry = e.getKey();
 					List<Integer> list = e.getValue();
-					int winner = list.get(0);
+					if (entry.endsWith(".png.mcmeta")) {
+						// an animation only fits to the picture of the same pack
+						List<Integer> pictures = owners.get(entry.substring(0, entry.length() - 7));
+						if (pictures != null) {
+							int from = winner(packs, pictures, entry.substring(0, entry.length() - 7), prefs, single);
+							if (!list.contains(from)) {
+								continue;
+							}
+							putBytes(zos, entry, read(packs, zips, from, entry));
+							files++;
+							continue;
+						}
+					}
+					int winner = winner(packs, list, entry, prefs, single);
 					if (list.size() > 1) {
 						conflicts++;
-						String prefName = prefs.get(category(entry));
-						if (prefName != null) {
-							for (int idx : list) {
-								if (packs.get(idx).fileName.equals(prefName)) {
-									winner = idx;
-									break;
-								}
-							}
-						}
 					}
 					byte[] data = null;
 					if (list.size() > 1 && mergedJson(entry)) {
@@ -321,6 +516,7 @@ public final class ResourcepackMixer {
 				}
 			}
 			Files.move(tmp, out);
+			lastBuilt = out.getFileName().toString();
 		} finally {
 			for (ZipFile z : zips) {
 				if (z != null) {
@@ -335,6 +531,16 @@ public final class ResourcepackMixer {
 		}
 		return String.format(Lang.tr("Done: %s (%d files, %d conflicts resolved, %d merged). Pack info from %s"),
 			out.getFileName(), files, conflicts, merged, metaSource.fileName);
+	}
+
+	private static int winner(List<PackSource> packs, List<Integer> list, String entry, Map<String, String> prefs, Map<String, String> single) {
+		String name = pick(entry, list.stream().map(i -> packs.get(i).fileName).toList(), prefs, single);
+		for (int i : list) {
+			if (packs.get(i).fileName.equals(name)) {
+				return i;
+			}
+		}
+		return list.get(0);
 	}
 
 	private static byte[] read(List<PackSource> packs, ZipFile[] zips, int index, String entry) throws IOException {

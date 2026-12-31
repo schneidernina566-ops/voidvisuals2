@@ -48,8 +48,8 @@ def rotate(c): c.save(); c.translate(12, 12); c.scale(1, .42); c.new_sub_path();
 icons = dict(cape=cape, hat=hat, wings=wings, backpack=backpack, paw=paw, glasses=glasses, mask=mask, bandana=bandana, trail=trail, aura=aura, film=film, brush=brush, folder=folder, hanger=hanger, heart=heart, heartline=heartline, eye=eye, play=play, pause=pause, undo=undo, redo=redo, pencil=pencil, eraser=eraser, bucket=bucket, picker=picker, mirror=mirror, copy=copy, download=download, upload=upload, check=check, stamp=stamp, rotate=rotate)
 for n, f in icons.items(): save(f"{ICO}/{n}.png", draw(64, f), BLUR)
 
-# ---- sprite sheet: 8 x 8 cells of 32 px on the left, four ground circles of 128 px on the right
-S = np.zeros((256, 512)); n = 32; u = (np.arange(n) + .5) / n * 2 - 1; X, Y = np.meshgrid(u, u); rr = np.hypot(X, Y); rng = np.random.default_rng(5)
+# ---- sprite sheet: 8 x 8 cells of 32 px on the left, four ground circles of 128 px on the right and four more below
+S = np.zeros((512, 512)); n = 32; u = (np.arange(n) + .5) / n * 2 - 1; X, Y = np.meshgrid(u, u); rr = np.hypot(X, Y); rng = np.random.default_rng(5)
 def vnoise(size, cells, seed):
     r = np.random.default_rng(seed); g = r.random((cells + 2, cells + 2)); y, x = np.mgrid[0:size, 0:size] / size * cells; a, b = x.astype(int), y.astype(int); fx, fy = x - a, y - b; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); return (g[b, a] * (1 - fx) + g[b, a + 1] * fx) * (1 - fy) + (g[b + 1, a] * (1 - fx) + g[b + 1, a + 1] * fx) * fy
 def smoke(seed):
@@ -74,6 +74,29 @@ cells = dict(glow=glow, sparkle=sm(lambda c: spark(c, 12, 12, 11)), ember=np.cli
              steam=smoke(7), star=sm(lambda c: star(c, 12, 12.8, 10.4, 4.8, 5)), bubble=np.clip(bub, 0, 1), heart=sm(heart), bolt=crackle(3), shard=sm(shard, .3), flame=sm(flame, .4), ring=np.clip(1 - np.abs(rr - .82) * 9, 0, 1),
              rune0=sm(rune(0)), rune1=sm(rune(1)), rune2=sm(rune(2)), rune3=sm(rune(3)), bolt2=crackle(11), bolt3=crackle(23), beam=beam, band=band,
              smoke2=smoke(17), smoke3=smoke(29), leaf=sm(leaf, .2), dot=np.clip((.8 - rr) * 8, 0, 1), square=np.clip((.62 - np.maximum(abs(X), abs(Y))) * 12, 0, 1), cross=sm(lambda c: (poly(c, [(12, 4), (12, 20)]), poly(c, [(4, 12), (20, 12)]))), moon=sm(lambda c: (c.arc(12, 12, 9, .35, 2 * math.pi - 1.4), c.curve_to(9, 7, 11, 16, 20.4, 15), c.close_path(), c.fill())), comet=np.clip(1 - np.hypot(X * 2.2, np.where(Y > .45, (Y - .45) * 2.2, (Y - .45) * .72)), 0, 1) ** 1.3)
+def hole(f, *cut):
+    """Shape with parts taken out, so that small details stay visible in one color."""
+    a = draw(32, f)
+    for g, k in cut: a = a * (1 - k * draw(32, g))
+    return a
+def butterfly(c):
+    for e in (1, -1):
+        X = lambda x: 12 + e * x; cv(c, (X(.6), 11), (X(3), 3, X(10), 1.6, X(10.6), 5.4), (X(11), 9.6, X(6.4), 12.4, X(.6), 12.4), close=True, fill=True); cv(c, (X(.6), 12.6), (X(6.4), 12.6, X(9), 15.6, X(7.8), 18.6), (X(6.4), 22, X(2), 19, X(.6), 14.6), close=True, fill=True)
+def clover(c):
+    for i in range(4): c.save(); c.translate(12, 11); c.rotate(i * math.pi / 2 + math.pi / 4); c.translate(-12, -11); c.move_to(12, 11); c.curve_to(5.4, 8, 7, 1.6, 10.2, 1.8); c.curve_to(11.4, 2, 12, 3, 12, 3.8); c.curve_to(12, 3, 12.6, 2, 13.8, 1.8); c.curve_to(17, 1.6, 18.6, 8, 12, 11); c.fill(); c.restore()
+    cv(c, (12, 11), (12.6, 16, 14, 19.4, 16.6, 21.6))
+def blossom(c):
+    for i in range(5): a = i * 2 * math.pi / 5 - math.pi / 2; circ(c, 12 + 5.6 * math.cos(a), 12 + 5.6 * math.sin(a), 4.5, True)
+def drop(c): cv(c, (12, 2), (13.4, 7.4, 18.4, 10.8, 18.4, 15.4), (18.4, 19.4, 15.4, 22, 12, 22), (8.6, 22, 5.6, 19.4, 5.6, 15.4), (5.6, 10.8, 10.6, 7.4, 12, 2), close=True, fill=True)
+def gear(c):
+    for i in range(8): c.save(); c.translate(12, 12); c.rotate(i * math.pi / 4); c.rectangle(-2, -10.6, 4, 5); c.fill(); c.restore()
+    circ(c, 12, 12, 7.8, True)
+def hexagon(c): poly(c, [(12 + 9.6 * math.sin(i * math.pi / 3), 12 - 9.6 * math.cos(i * math.pi / 3)) for i in range(6)], True)
+def saturn(c): circ(c, 12, 12, 6, True)
+def orbit(c): c.save(); c.translate(12, 12); c.rotate(-.35); c.scale(1, .32); c.set_line_width(2.2); circ(c, 0, 0, 10.4); c.restore()
+streak = np.exp(-(X / .22) ** 2) * np.clip((Y + 1) / 1.7, 0, 1) ** 1.5 * np.clip((1 - Y) * 5, 0, 1); planet = np.maximum(hole(saturn, (orbit, .55)), draw(32, orbit) * .9)
+cells.update(butterfly=soft(hole(butterfly, (lambda c: (circ(c, 6.6, 6.6, 1.3, True), circ(c, 17.4, 6.6, 1.3, True)), .55)), .25), coin=soft(hole(lambda c: circ(c, 12, 12, 10, True), (lambda c: circ(c, 12, 12, 7.8), .5), (lambda c: star(c, 12, 12.4, 5, 2.3, 5), .5)), .2), clover=sm(clover, .2), paw=sm(paw, .2), blossom=soft(hole(blossom, (lambda c: circ(c, 12, 12, 2.2, True), .6)), .2), drop=sm(drop, .3),
+             gear=soft(hole(gear, (lambda c: circ(c, 12, 12, 3.2, True), 1)), .2), hexagon=sm(hexagon, .5), streak=streak, planet=soft(planet, .3), rune=sm(rune(0)))
 for i, (k, a) in enumerate(cells.items()): S[i // 8 * 32:i // 8 * 32 + 32, i % 8 * 32:i % 8 * 32 + 32] = a * np.clip((1 - np.maximum(np.abs(X), np.abs(Y))) * 16, 0, 1)
 N = 128; v = (np.arange(N) + .5) / N * 2 - 1; GX, GY = np.meshgrid(v, v); R_ = np.hypot(GX, GY); A_ = np.arctan2(GY, GX); ringl = lambda r, w: np.clip(1 - np.abs(R_ - r) * N / 2 / w, 0, 1)
 def circle_rune(c):
@@ -93,7 +116,30 @@ for i in range(6):
     for q in (.42, .62, .80):
         for s in (-1, 1): a = i * math.pi / 3; px, py = q * math.cos(a), q * math.sin(a); b = a + s * .95; l = .16 * (1.25 - q); t = np.clip(((GX - px) * math.cos(b) + (GY - py) * math.sin(b)) / l, 0, 1); dd = np.hypot(GX - px - t * l * math.cos(b), GY - py - t * l * math.sin(b)); frost = np.maximum(frost, np.clip(1.3 - dd * N / 2, 0, 1))
 for (ox, oy), a in zip(((256, 0), (384, 0), (256, 128), (384, 128)), (soft(draw(N, circle_rune), .5), np.clip(swirl + ringl(.93, 1.2) * .5, 0, 1), np.clip(frost + ringl(.96, 1.0) * .4, 0, 1), soft(draw(N, circle_star), .5))): S[oy:oy + N, ox:ox + N] = a
+def circle_flower(c):
+    k = 24 / 128; c.set_line_width(1.5 * k)
+    for r in (60, 20): circ(c, 12, 12, r * k)
+    for n, r0, r1, w, off in ((8, 20, 56, 15, 0), (8, 20, 42, 10, math.pi / 8)):
+        for i in range(n):
+            c.save(); c.translate(12, 12); c.rotate(i * 2 * math.pi / n + off); c.move_to(0, -r0 * k); c.curve_to(-w * k, -(r0 + (r1 - r0) * .5) * k, -w * .6 * k, -(r1 - 4) * k, 0, -r1 * k); c.curve_to(w * .6 * k, -(r1 - 4) * k, w * k, -(r0 + (r1 - r0) * .5) * k, 0, -r0 * k); c.stroke(); c.restore()
+    for i in range(5): a = i * 2 * math.pi / 5; circ(c, 12 + 8 * k * math.cos(a), 12 + 8 * k * math.sin(a), 6 * k)
+def circle_tech(c):
+    k = 24 / 128; c.set_line_width(1.6 * k); circ(c, 12, 12, 60 * k)
+    for i in range(8): a = i * math.pi / 4; c.new_sub_path(); c.set_line_width(5 * k); c.arc(12, 12, 52 * k, a + .08, a + (.62 if i % 2 else .30)); c.stroke()
+    c.set_line_width(1.6 * k); hx = lambda r: [(12 + r * k * math.sin(i * math.pi / 3), 12 - r * k * math.cos(i * math.pi / 3)) for i in range(6)]
+    for r in (42, 24): poly(c, hx(r), True)
+    for (x0, y0), (x1, y1) in zip(hx(42), hx(24)): poly(c, [(x0, y0), (x1, y1)]); circ(c, x0, y0, 2.6 * k, True)
+    for i in range(24): a = i * math.pi / 12; poly(c, [(12 + 55 * k * math.cos(a), 12 + 55 * k * math.sin(a)), (12 + 59 * k * math.cos(a), 12 + 59 * k * math.sin(a))])
+def circle_sun(c):
+    k = 24 / 128; c.set_line_width(1.6 * k)
+    for r in (30, 26, 60): circ(c, 12, 12, r * k)
+    for i in range(24): a = i * math.pi / 12; r = 57 if i % 2 == 0 else 46; d = .075; poly(c, [(12 + 33 * k * math.cos(a - d), 12 + 33 * k * math.sin(a - d)), (12 + r * k * math.cos(a), 12 + r * k * math.sin(a)), (12 + 33 * k * math.cos(a + d), 12 + 33 * k * math.sin(a + d))], True, i % 2 == 0)
+    spark(c, 12, 12, 22 * k, .3)
+wav = R_ + .022 * np.sin(A_ * 9) + .012 * np.sin(A_ * 5 + 1); water = np.zeros((N, N))
+for r0, w0, q in ((.90, 1.6, 1), (.72, 1.3, .8), (.52, 1.2, .65), (.30, 1.0, .5)): water = np.maximum(water, np.clip(1 - np.abs(wav - r0) * N / 2 / w0, 0, 1) * q)
+caustic = np.abs(np.sin(GX * 9 + 2 * np.sin(GY * 7)) + np.sin(GY * 10 + 2 * np.sin(GX * 6 + 1))); water = np.clip(np.maximum(water, np.clip(1 - caustic * 3.4, 0, 1) * .55 * (R_ < .88)), 0, 1)
+for i, a in enumerate((soft(draw(N, circle_flower), .5), water, soft(draw(N, circle_tech), .5), soft(draw(N, circle_sun), .5))): S[256:256 + N, i * N:i * N + N] = a
 os.makedirs(f"{ROOT}/cosmetic", exist_ok=True); save(f"{ROOT}/cosmetic/fx.png", S, {"texture": {"blur": True, "clamp": True}})
 print({k: i for i, k in enumerate(cells)})
 PART_DIR = f"{ROOT}/particle"
-for k in ("flame", "note", "smoke"): save(f"{PART_DIR}/{k}.png", cells[k])
+for k in ("flame", "note", "smoke", "bubble", "leaf", "feather", "square", "comet", "dot", "butterfly", "coin", "clover", "paw", "planet", "rune"): save(f"{PART_DIR}/{k}.png", cells[k])

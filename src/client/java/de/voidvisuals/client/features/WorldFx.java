@@ -2,6 +2,8 @@ package de.voidvisuals.client.features;
 
 import de.voidvisuals.client.VoidConfig;
 import de.voidvisuals.client.ui.Theme;
+import de.voidvisuals.client.vfx.Effects;
+import de.voidvisuals.client.vfx.Lines;
 import de.voidvisuals.client.vfx.Vfx;
 import de.voidvisuals.client.vfx.VfxPreview;
 import java.util.ArrayList;
@@ -164,6 +166,7 @@ public final class WorldFx {
 		ClientLevel level = mc.level;
 		LocalPlayer p = mc.player;
 		if (level == null || p == null) {
+			Effects.tick(mc);
 			TEXTS.clear();
 			BOLTS.clear();
 			RINGS.clear();
@@ -174,6 +177,7 @@ public final class WorldFx {
 			return;
 		}
 		ticks++;
+		Effects.tick(mc);
 		VoidConfig cfg = VoidConfig.get();
 		RandomSource r = level.random;
 		double dx = p.getX() - p.xo;
@@ -359,26 +363,24 @@ public final class WorldFx {
 	public static void frame(Minecraft mc, float partial) {
 		ClientLevel level = mc.level;
 		LocalPlayer p = mc.player;
-		if (level == null || p == null || mc.options.hideGui) {
+		if (level == null || p == null) {
 			return;
 		}
 		VoidConfig cfg = VoidConfig.get();
 		long now = Util.getMillis();
 		try (Gizmos.TemporaryCollection ignored = mc.levelRenderer.collectPerFrameGizmos()) {
+			Lines.frame(mc);
+			Effects.frame(mc, partial);
+			kills(now);
+			if (mc.options.hideGui) {
+				// F1 hides names, boxes and marks, the effects stay for pictures and videos
+				return;
+			}
 			TEXTS.removeIf(t -> now - t.born > t.life);
 			for (FloatingText t : TEXTS) {
 				float u = (now - t.born) / (float) t.life;
 				float pop = Math.min(1f, u * 9f);
 				Gizmos.billboardText(t.text, t.pos.add(0, t.rise * (1 - (1 - u) * (1 - u)), 0), style(t.color, Math.min(1f, (1f - u) * 2.5f), 0.34f * t.size * pop)).setAlwaysOnTop();
-			}
-			BOLTS.removeIf(b -> now - b.born > 420);
-			for (Bolt b : BOLTS) {
-				float u = (now - b.born) / 420f;
-				float a = (1f - u) * (0.65f + 0.35f * (float) Math.sin(now * 0.09));
-				for (int i = 1; i < b.points.size(); i++) {
-					Gizmos.line(b.points.get(i - 1), b.points.get(i), Theme.argb(b.color, 0.35f * a), 14f);
-					Gizmos.line(b.points.get(i - 1), b.points.get(i), Theme.argb(Theme.mix(b.color, 0xFFFFFF, 0.7f), a), 4f);
-				}
 			}
 			AABB near = p.getBoundingBox().inflate(48);
 			if (cfg.isOn("tnt_timer")) {
@@ -409,34 +411,66 @@ public final class WorldFx {
 						int c = col == null ? 0xFFFFFF : col;
 						Vec3 at = e.getPosition(partial);
 						float k = 0.75f + 0.25f * (float) Math.sin(now * 0.005);
-						Gizmos.cuboid(new AABB(at.x - 0.3, at.y, at.z - 0.3, at.x + 0.3, at.y + 0.62, at.z + 0.3), GizmoStyle.strokeAndFill(Theme.argb(c, k), 2.5f, Theme.argb(c, 0.12f * k)));
-						Gizmos.line(at.add(0, 0.62, 0), at.add(0, 2.6, 0), Theme.argb(c, 0.55f * k), 3f);
+						// a little above the ground, otherwise fill and floor fight for the same place and flicker
+						AABB q = new AABB(at.x - 0.3, at.y + 0.01, at.z - 0.3, at.x + 0.3, at.y + 0.63, at.z + 0.3);
+						Gizmos.cuboid(q, GizmoStyle.fill(Theme.argb(c, 0.12f * k)));
+						Lines.box(q, c, k, 2.5f);
+						Lines.seg(at.add(0, 0.63, 0), at.add(0, 2.6, 0), c, 0.55f * k, 3f, 0);
 					}
 				}
 			}
 			if (cfg.isOn("hitboxes")) {
 				int who = VoidConfig.i("hitboxes.who");
 				double range = VoidConfig.num("hitboxes.range");
-				GizmoStyle st = GizmoStyle.stroke(Theme.argb(VoidConfig.i("hitboxes.color"), 1f), VoidConfig.f("hitboxes.width"));
 				for (Entity e : level.entitiesForRendering()) {
 					boolean ok = who == 0 || who == 1 && e instanceof Player || who == 2 && e instanceof LivingEntity && !(e instanceof Player) || who == 3 && e instanceof ItemEntity;
 					if (!ok || e.isInvisible() || e.distanceToSqr(p) > range * range || e == p && mc.options.getCameraType().isFirstPerson()) {
 						continue;
 					}
-					Gizmos.cuboid(e.getBoundingBox().move(e.getPosition(partial).subtract(e.position())), st);
+					Lines.box(e.getBoundingBox().move(e.getPosition(partial).subtract(e.position())), VoidConfig.i("hitboxes.color"), 1f, VoidConfig.f("hitboxes.width"));
 				}
 			}
-			float fill = cfg.isOn("block_outline") ? VoidConfig.f("block_outline.fill") : 0f;
-			if (fill > 0.01f && mc.hitResult instanceof BlockHitResult b && b.getType() == HitResult.Type.BLOCK) {
+			if (cfg.isOn("block_outline") && mc.hitResult instanceof BlockHitResult b && b.getType() == HitResult.Type.BLOCK) {
 				VoxelShape shape = level.getBlockState(b.getBlockPos()).getShape(level, b.getBlockPos());
-				if (!shape.isEmpty()) {
+				float fill = VoidConfig.f("block_outline.fill");
+				if (!shape.isEmpty() && fill > 0.01f) {
 					Gizmos.cuboid(shape.bounds().move(b.getBlockPos()).inflate(0.003), GizmoStyle.fill(Theme.argb(outlineColor(), fill)));
+				}
+				if (!shape.isEmpty() && ownOutline()) {
+					BlockPos at = b.getBlockPos();
+					double[] along = {0};
+					shape.forAllEdges((x0, y0, z0, x1, y1, z1) -> {
+						Vec3 mid = shape.bounds().getCenter();
+						Vec3 from = new Vec3(x0, y0, z0);
+						Vec3 to = new Vec3(x1, y1, z1);
+						// slightly bigger than the block, so the line never sinks into it
+						from = mid.add(from.subtract(mid).scale(1.004)).add(at.getX(), at.getY(), at.getZ());
+						to = mid.add(to.subtract(mid).scale(1.004)).add(at.getX(), at.getY(), at.getZ());
+						Lines.seg(from, to, outlineColor(), 1f, VoidConfig.f("block_outline.width"), along[0]);
+						along[0] += from.distanceTo(to);
+					});
 				}
 			}
 			if (cfg.isOn("waypoints") && !cfg.isOn("streamer")) {
 				Waypoints.frame(mc, p, partial);
 			}
 		}
+	}
+
+	/** Lightning of the kill effect. */
+	private static void kills(long now) {
+		BOLTS.removeIf(b -> now - b.born > 420);
+		for (Bolt b : BOLTS) {
+			float u = (now - b.born) / 420f;
+			float a = (1f - u) * (0.65f + 0.35f * (float) Math.sin(now * 0.09));
+			Lines.path(b.points, i -> b.color, i -> 0.4f * a, 13f);
+			Lines.path(b.points, i -> Theme.mix(b.color, 0xFFFFFF, 0.7f), i -> a, 4f);
+		}
+	}
+
+	/** Light and movement need own lines, a plain outline is still drawn by the game. */
+	public static boolean ownOutline() {
+		return VoidConfig.f("lines.glow") > 0.03f || VoidConfig.i("lines.anim") > 0 || VoidConfig.f("lines.opacity") < 0.99f;
 	}
 
 	public static int outlineColor() {

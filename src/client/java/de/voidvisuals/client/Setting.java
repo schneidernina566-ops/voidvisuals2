@@ -79,6 +79,10 @@ public final class Setting {
 	}
 
 	public String format(double v) {
+		if (unit.equals("%%")) {
+			// the value itself is already a percentage
+			return Math.round(v) + "%";
+		}
 		if (unit.equals("%")) {
 			return Math.round(v * 100) + "%";
 		}

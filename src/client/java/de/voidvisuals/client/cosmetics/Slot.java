@@ -4,16 +4,16 @@ import java.util.List;
 
 /** Place on the body. One cosmetic per place can be worn at the same time. */
 public enum Slot {
-	CAPE("cape", "Capes", "Cape", "cape", Opt.WIDTH, Opt.LENGTH, Opt.SHAPE, Opt.MODE, Opt.C1, Opt.C2, Opt.OPACITY, Opt.GLOW, Opt.SPEED, Opt.SOFT, Opt.WIND, Opt.FX),
+	CAPE("cape", "Capes", "Cape", "cape", Opt.WIDTH, Opt.LENGTH, Opt.SHAPE, Opt.MODE, Opt.GRAD, Opt.C1, Opt.C2, Opt.C3, Opt.FLOW, Opt.OPACITY, Opt.GLOW, Opt.SPEED, Opt.SOFT, Opt.WIND, Opt.FX),
 	HAT("hat", "Hats", "Hat", "hat"),
-	WINGS("wings", "Wings", "Wings", "wings", Opt.SIZE, Opt.FLAP, Opt.SPREAD, Opt.X, Opt.Y, Opt.Z, Opt.PITCH, Opt.MODE, Opt.C1, Opt.C2, Opt.TINT, Opt.OPACITY, Opt.GLOW, Opt.SPEED, Opt.FX),
+	WINGS("wings", "Wings", "Wings", "wings", Opt.SIZE, Opt.FLAP, Opt.SPREAD, Opt.X, Opt.Y, Opt.Z, Opt.PITCH, Opt.MODE, Opt.GRAD, Opt.C1, Opt.C2, Opt.C3, Opt.FLOW, Opt.TINT, Opt.OPACITY, Opt.GLOW, Opt.SPEED, Opt.FX),
 	BACK("back", "Back Accessories", "Back", "backpack"),
-	PET("pet", "Shoulder Pets", "Pet", "paw", Opt.SIDE, Opt.SIZE, Opt.X, Opt.Y, Opt.Z, Opt.YAW, Opt.MODE, Opt.C1, Opt.C2, Opt.TINT, Opt.OPACITY, Opt.GLOW, Opt.SPEED, Opt.SWAY, Opt.FX),
+	PET("pet", "Shoulder Pets", "Pet", "paw", Opt.SIDE, Opt.SIZE, Opt.X, Opt.Y, Opt.Z, Opt.YAW, Opt.MODE, Opt.GRAD, Opt.C1, Opt.C2, Opt.C3, Opt.FLOW, Opt.TINT, Opt.OPACITY, Opt.GLOW, Opt.SPEED, Opt.SWAY, Opt.FX),
 	HEAD("head", "Head Accessories", "Accessory", "glasses"),
 	MASK("mask", "Masks", "Mask", "mask"),
 	BANDANA("bandana", "Bandanas", "Bandana", "bandana"),
-	TRAIL("trail", "Trails", "Trail", "trail", Opt.SIZE, Opt.DENSITY, Opt.LIFE, Opt.SPEED, Opt.MODE, Opt.C1, Opt.C2, Opt.OPACITY, Opt.GLOW),
-	AURA("aura", "Auras", "Aura", "aura", Opt.STYLE, Opt.SIZE, Opt.INTENSITY, Opt.DENSITY, Opt.SPEED, Opt.OPACITY, Opt.GROUND, Opt.MODE, Opt.C1, Opt.C2);
+	TRAIL("trail", "Trails", "Trail", "trail", Opt.SIZE, Opt.DENSITY, Opt.LIFE, Opt.SPEED, Opt.MODE, Opt.C1, Opt.C2, Opt.C3, Opt.FLOW, Opt.OPACITY, Opt.GLOW),
+	AURA("aura", "Auras", "Aura", "aura", Opt.STYLE, Opt.SIZE, Opt.INTENSITY, Opt.DENSITY, Opt.SPEED, Opt.OPACITY, Opt.GROUND, Opt.MODE, Opt.C1, Opt.C2, Opt.C3, Opt.FLOW);
 
 	public final String id;
 	public final String title;
@@ -26,7 +26,7 @@ public enum Slot {
 		this.title = title;
 		this.one = one;
 		this.icon = icon;
-		this.opts = opts.length > 0 ? List.of(opts) : List.of(Opt.SIZE, Opt.X, Opt.Y, Opt.Z, Opt.PITCH, Opt.YAW, Opt.ROLL, Opt.MODE, Opt.C1, Opt.C2, Opt.TINT, Opt.OPACITY, Opt.GLOW, Opt.SPEED, Opt.SWAY, Opt.FX);
+		this.opts = opts.length > 0 ? List.of(opts) : List.of(Opt.SIZE, Opt.X, Opt.Y, Opt.Z, Opt.PITCH, Opt.YAW, Opt.ROLL, Opt.MODE, Opt.GRAD, Opt.C1, Opt.C2, Opt.C3, Opt.FLOW, Opt.TINT, Opt.OPACITY, Opt.GLOW, Opt.SPEED, Opt.SWAY, Opt.FX);
 	}
 
 	public boolean onHead() {

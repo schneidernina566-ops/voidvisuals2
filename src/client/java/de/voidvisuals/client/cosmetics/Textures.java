@@ -79,7 +79,8 @@ public final class Textures {
 		}
 		int mode = o.i(Opt.MODE);
 		Entry e = entry(c.id + "#" + o.look(), m.texW, m.texH);
-		boolean moving = m.regions.length > 0 || mode == 3;
+		boolean flow = mode == 4 && o.on(Opt.FLOW);
+		boolean moving = m.regions.length > 0 || mode == 3 || flow;
 		int step = moving ? (int) (time * o.f(Opt.SPEED) * rate()) : 0;
 		if (e.step == step) {
 			return e.id;
@@ -95,17 +96,19 @@ public final class Textures {
 		int c1 = o.c1(t);
 		int c2 = o.c2(t);
 		float tint = mode == 0 ? 0 : o.f(Opt.TINT);
-		if (first || mode == 3) {
+		float[] spots = mode == 4 ? m.spots() : null;
+		if (first || mode == 3 || flow) {
 			for (int y = 0; y < m.texH; y++) {
 				for (int x = 0; x < m.texW; x++) {
 					int p = m.pixels[y * m.texW + x];
-					img.setPixel(x, y, p >>> 24 == 0 ? 0 : tint > 0 ? p & 0xFF000000 | Paint.tint(p & 0xFFFFFF, c1, tint) : p);
+					int to = spots == null || p >>> 24 == 0 ? c1 : at(o, spots, y * m.texW + x, t);
+					img.setPixel(x, y, p >>> 24 == 0 ? 0 : tint > 0 ? p & 0xFF000000 | Paint.tint(p & 0xFFFFFF, to, tint) : p);
 				}
 			}
 		}
 		for (ModelData.Region r : m.regions) {
-			int a = tint > 0 ? Paint.mix(r.c1(), c1, tint) : r.c1();
-			int b = tint > 0 ? Paint.mix(r.c2(), c2, tint) : r.c2();
+			int a = tint > 0 && spots == null ? Paint.mix(r.c1(), c1, tint) : r.c1();
+			int b = tint > 0 && spots == null ? Paint.mix(r.c2(), c2, tint) : r.c2();
 			// flames and lights start at the upper edge of their area, the others flow through all areas
 			boolean local = r.fx().equals("flame") || r.fx().equals("lights") || r.fx().equals("visor");
 			for (int y = 0; y < r.h(); y++) {
@@ -113,6 +116,9 @@ public final class Textures {
 					int p = m.pixels[(r.y() + y) * m.texW + r.x() + x];
 					if (p >>> 24 != 0) {
 						int s = Paint.surface(r.fx(), local ? x : r.x() + x, local ? y : r.y() + y, r.w(), r.h(), t, a, b);
+						if (spots != null) {
+							s = Paint.tint(s, at(o, spots, (r.y() + y) * m.texW + r.x() + x, t), tint);
+						}
 						img.setPixel(r.x() + x, r.y() + y, p & 0xFF000000 | Paint.light(s, (p & 255) / 255f));
 					}
 				}
@@ -122,9 +128,14 @@ public final class Textures {
 		return e.id;
 	}
 
+	/** Color of the own gradient for one pixel. */
+	private static int at(Options o, float[] spots, int pixel, float t) {
+		return o.grad(o.place(spots[pixel * 2], spots[pixel * 2 + 1]), t);
+	}
+
 	static Identifier cape(Cosmetic c, Options o, float time) {
 		Entry e = entry(c.id + "#" + o.look(), CAPE_W, CAPE_H);
-		boolean moving = c.cape != null && c.cape.animated() || c.image != null && c.image.moving() || o.i(Opt.MODE) == 3;
+		boolean moving = c.cape != null && c.cape.animated() || c.image != null && c.image.moving() || o.i(Opt.MODE) == 3 || o.gradient() && o.on(Opt.FLOW);
 		int step = moving ? (int) (time * o.f(Opt.SPEED) * rate()) : 0;
 		if (e.step == step) {
 			return e.id;
@@ -147,6 +158,13 @@ public final class Textures {
 		if (c.cape != null) {
 			canvas = new Paint.Canvas(CapeArt.W, CapeArt.H);
 			c.cape.painter().paint(canvas, c.cape.animated() ? t : 0, c1, c2);
+		}
+		if (canvas != null && o.gradient()) {
+			// the design keeps its light and dark parts and gets the colors of the gradient
+			int[] px = canvas.px;
+			for (int i = 0; i < px.length; i++) {
+				px[i] = Paint.tint(px[i], o.grad(o.place((i % CapeArt.W + 0.5f) / CapeArt.W, (i / CapeArt.W + 0.5f) / CapeArt.H), t), 1);
+			}
 		}
 		int lining = Paint.mix(0x120A20, c1, c.image != null ? 0.18f : 0.34f);
 		int edge = c.image != null ? 0x2A1B40 : Paint.mix(c1, c2, 0.4f);

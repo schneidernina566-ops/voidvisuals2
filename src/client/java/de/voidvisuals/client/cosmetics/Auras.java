@@ -14,6 +14,10 @@ import org.joml.Vector3f;
 final class Auras {
 	/** circle: picture on the ground (-3 none). style: default animation. kind: special parts of this aura. */
 	record Def(String id, String name, int c1, int c2, int[] cells, int circle, int style, String kind) {
+		/** All colors of the rainbow as long as the colors were not changed. */
+		boolean colorful() {
+			return id.equals("rainbow") || id.equals("confetti");
+		}
 	}
 
 	static final List<Def> AURAS = List.of(
@@ -26,9 +30,19 @@ final class Auras {
 		new Def("crystal", "Crystal Aura", 0xB07BFF, 0xF1E4FF, new int[] {Sprites.SHARD, Sprites.SPARKLE}, 2, 1, "crystal"),
 		new Def("star", "Star Aura", 0xFFD86B, 0xFFF6D0, new int[] {Sprites.STAR, Sprites.SPARKLE}, 3, 2, "star"),
 		new Def("shadow", "Shadow Aura", 0x1E1030, 0x6D28D9, new int[] {Sprites.SMOKE, Sprites.SMOKE, Sprites.EMBER}, 1, 3, "shadow"),
-		new Def("rainbow", "Rainbow Aura", 0xFF5CA8, 0x5CC8FF, new int[] {Sprites.EMBER, Sprites.SPARKLE, Sprites.STAR}, 3, 2, "rainbow"));
+		new Def("rainbow", "Rainbow Aura", 0xFF5CA8, 0x5CC8FF, new int[] {Sprites.EMBER, Sprites.SPARKLE, Sprites.STAR}, 3, 2, "rainbow"),
+		new Def("sakura", "Sakura Aura", 0xFF9AC6, 0xFFE3F0, new int[] {Sprites.PETAL, Sprites.PETAL, Sprites.BLOSSOM}, 4, 0, "sakura"),
+		new Def("nature", "Nature Aura", 0x4CAF50, 0xD6F58A, new int[] {Sprites.LEAF, Sprites.EMBER}, 4, 2, "nature"),
+		new Def("water", "Water Aura", 0x2F8FE0, 0xBFF3FF, new int[] {Sprites.BUBBLE, Sprites.DROP}, 5, 3, "water"),
+		new Def("holy", "Holy Aura", 0xFFD86B, 0xFFF8DC, new int[] {Sprites.FEATHER, Sprites.SPARKLE, Sprites.EMBER}, 7, 0, "holy"),
+		new Def("blood_moon", "Blood Moon Aura", 0xB3122E, 0xFF7A6B, new int[] {Sprites.EMBER, Sprites.SMOKE}, 0, 3, "blood"),
+		new Def("music", "Music Aura", 0xC04DFF, 0x4DE8FF, new int[] {Sprites.NOTE, Sprites.NOTE, Sprites.SPARKLE}, -1, 0, "music"),
+		new Def("wind", "Wind Aura", 0x9FE8D8, 0xF4FFFC, new int[] {Sprites.FEATHER, Sprites.LEAF, Sprites.SPARKLE}, 1, 2, "wind"),
+		new Def("cyber", "Cyber Aura", 0x22D3EE, 0xF04DFF, new int[] {Sprites.SQUARE, Sprites.EMBER}, 6, 3, "cyber"),
+		new Def("toxic", "Toxic Aura", 0x59C22E, 0xD9FF5C, new int[] {Sprites.BUBBLE, Sprites.BUBBLE, Sprites.SMOKE}, -1, 3, "toxic"),
+		new Def("planets", "Planet Aura", 0x7C5CFF, 0xFFD27A, new int[] {Sprites.SPARKLE, Sprites.STAR, Sprites.EMBER}, 3, 0, "planets"));
 
-	/** Trails: kind up, fall, float or spark. cells are also the names of the particles in the world. */
+	/** Trails: kind up, fall, float, still or spark. cells are also the names of the particles in the world. */
 	static final List<Def> TRAILS = List.of(
 		new Def("star", "Star Trail", 0xFFD86B, 0xFFF1B8, new int[] {Sprites.STAR, Sprites.SPARKLE}, -3, 0, "float"),
 		new Def("heart", "Heart Trail", 0xFF6FB5, 0xFFC2DF, new int[] {Sprites.HEART}, -3, 0, "up"),
@@ -39,7 +53,22 @@ final class Auras {
 		new Def("void", "Void Trail", 0x4C1D95, 0xC026FF, new int[] {Sprites.SMOKE, Sprites.EMBER}, -3, 0, "up"),
 		new Def("electric", "Electric Trail", 0x8B8BFF, 0xF0ECFF, new int[] {Sprites.BOLT, Sprites.SPARKLE}, -3, 0, "spark"),
 		new Def("notes", "Music Trail", 0xC084FC, 0x67E8F9, new int[] {Sprites.NOTE}, -3, 0, "up"),
-		new Def("crystal", "Crystal Trail", 0xB07BFF, 0xF1E4FF, new int[] {Sprites.SHARD, Sprites.SPARKLE}, -3, 0, "fall"));
+		new Def("crystal", "Crystal Trail", 0xB07BFF, 0xF1E4FF, new int[] {Sprites.SHARD, Sprites.SPARKLE}, -3, 0, "fall"),
+		new Def("bubble", "Bubble Trail", 0x7DD3FC, 0xE0F7FF, new int[] {Sprites.BUBBLE}, -3, 0, "up"),
+		new Def("leaf", "Autumn Trail", 0xE0702A, 0xF7C948, new int[] {Sprites.LEAF}, -3, 0, "fall"),
+		new Def("feather", "Feather Trail", 0xF4EEFF, 0xC4B5FD, new int[] {Sprites.FEATHER}, -3, 0, "fall"),
+		new Def("pixel", "Pixel Trail", 0x8B35FF, 0x5CE0F0, new int[] {Sprites.SQUARE}, -3, 0, "float"),
+		new Def("moon", "Moon Trail", 0xFFF1B8, 0xA5B4FC, new int[] {Sprites.MOON, Sprites.SPARKLE}, -3, 0, "float"),
+		new Def("comet", "Comet Trail", 0x60A5FA, 0xF0F9FF, new int[] {Sprites.COMET, Sprites.EMBER}, -3, 0, "still"),
+		new Def("rune", "Rune Trail", 0xA855F7, 0xF0ABFC, new int[] {Sprites.RUNE, Sprites.EMBER}, -3, 0, "up"),
+		new Def("smoke", "Smoke Trail", 0x6B6480, 0xC9C2DE, new int[] {Sprites.SMOKE}, -3, 0, "up"),
+		new Def("butterfly", "Butterfly Trail", 0xF472B6, 0x7DD3FC, new int[] {Sprites.BUTTERFLY}, -3, 0, "up"),
+		new Def("coin", "Gold Trail", 0xF3B52C, 0xFFE9A0, new int[] {Sprites.COIN, Sprites.SPARKLE}, -3, 0, "spark"),
+		new Def("clover", "Lucky Trail", 0x3FAE4A, 0xB6F08A, new int[] {Sprites.CLOVER}, -3, 0, "fall"),
+		new Def("confetti", "Confetti Trail", 0xFF5CA8, 0x5CC8FF, new int[] {Sprites.SQUARE, Sprites.DOT, Sprites.STAR}, -3, 0, "spark"),
+		new Def("paw", "Paw Trail", 0xF9A8D4, 0xC4A1FF, new int[] {Sprites.PAW}, -3, 0, "still"),
+		new Def("galaxy", "Galaxy Trail", 0x7C3AED, 0xFF8AE2, new int[] {Sprites.SPARKLE, Sprites.EMBER, Sprites.PLANET, Sprites.STAR}, -3, 0, "float"),
+		new Def("toxic", "Toxic Trail", 0x59C22E, 0xD9FF5C, new int[] {Sprites.BUBBLE, Sprites.SMOKE}, -3, 0, "up"));
 
 	private Auras() {
 	}
@@ -65,13 +94,13 @@ final class Auras {
 				}
 				int n = Math.round(f.n() * amount * k * (f.both() ? 0.5f : 1));
 				for (int i = 0; i < n; i++) {
-					one(s, f, i + side * 50 + e * 100, flip, t, mode == 0 ? -1 : c1, c2, o.f(Opt.TINT), lag);
+					one(s, f, i + side * 50 + e * 100, flip, t, mode == 0 ? -1 : c1, c2, o, lag);
 				}
 			}
 		}
 	}
 
-	private static void one(Sprites s, ModelData.Effect f, int i, float flip, float t, int c1, int c2, float tint, Vector3f lag) {
+	private static void one(Sprites s, ModelData.Effect f, int i, float flip, float t, int c1, int c2, Options o, Vector3f lag) {
 		String type = f.type();
 		float speed = switch (type) {
 			case "sparkle" -> 0.55f;
@@ -87,7 +116,7 @@ final class Auras {
 		int r = i * 131 + turn * 7919;
 		int col = f.colors()[(int) (hash(r + 9) * f.colors().length) % f.colors().length];
 		if (c1 >= 0) {
-			col = mix(col, mix(c1, c2, hash(r + 9)), tint);
+			col = mix(col, o.between(c1, c2, hash(r + 9), t), o.f(Opt.TINT));
 		}
 		float[] b = f.box();
 		float x = (b[0] + (b[3] - b[0]) * hash(r + 3)) * flip;
@@ -151,14 +180,14 @@ final class Auras {
 			float fade = clamp(life * 5) * clamp((1 - life) * 2.5f);
 			boolean dark = type.equals("smoke");
 			float size = (type.equals("ember") || type.equals("square") ? 0.55f : dark ? 2.2f : type.equals("bolt") ? 1.9f : 0.95f) * (0.7f + 0.6f * hash(r + 2));
-			s.add(x + lag.x * life * 11 + sin(life * 5 + i) * 0.7f, y - life * (type.equals("shard") ? -4 : 3) + lag.y * life * 8, z + 0.8f + life * 1.8f + lag.z * life * 11, size * (dark ? 0.7f + life : 1 - life * 0.4f), type.equals("bolt") ? hash(r + 3) * 6 : life * 2 + i, cell, mix(c1, c2, 0.35f + 0.65f * hash(r + 4)), fade * (dark ? 0.45f : 0.95f));
+			s.add(x + lag.x * life * 11 + sin(life * 5 + i) * 0.7f, y - life * (type.equals("shard") ? -4 : 3) + lag.y * life * 8, z + 0.8f + life * 1.8f + lag.z * life * 11, size * (dark ? 0.7f + life : 1 - life * 0.4f), type.equals("bolt") ? hash(r + 3) * 6 : life * 2 + i, cell, o.between(c1, c2, 0.35f + 0.65f * hash(r + 4), t), fade * (dark ? 0.45f : 0.95f));
 		}
 	}
 
 	// ----- auras -------------------------------------------------------------------------------------
 
 	private static int color(Def d, Options o, int c1, int c2, float at, float t) {
-		return d.kind().equals("rainbow") && o.i(Opt.MODE) == 0 || o.i(Opt.MODE) == 3 ? Paint.rainbow(at + t * 0.12f) : mix(c1, c2, at);
+		return d.kind().equals("rainbow") && o.i(Opt.MODE) == 0 || o.i(Opt.MODE) == 3 ? Paint.rainbow(at + t * 0.12f) : o.between(c1, c2, at, t);
 	}
 
 	/** Origin: middle of the body, y 24 = ground. */
@@ -203,6 +232,8 @@ final class Auras {
 			crystals(s, t, size, c1, c2, power);
 		} else if (kind.equals("galaxy")) {
 			arms(s, t, size, c1, c2, power);
+		} else {
+			AuraParts.draw(s, kind, o, t, size, c1, c2, power, amount);
 		}
 		int n = Math.round((dark ? 26 : 34) * amount * o.f(Opt.DENSITY));
 		for (int i = 0; i < n; i++) {
@@ -266,7 +297,7 @@ final class Auras {
 					float k = fract(h1 + t * (0.15f + 0.12f * h2));
 					float ang = h3 * 6.2831855f + t * 0.35f * (i % 2 == 0 ? 1 : -1);
 					float r = (9.5f + 5 * h2) * size;
-					boolean falls = kind.equals("ice");
+					boolean falls = kind.equals("ice") || kind.equals("sakura") || kind.equals("holy");
 					x = cos(ang) * r;
 					z = sin(ang) * r;
 					y = falls ? -12 + k * 35 : 23 - k * 33;
@@ -279,15 +310,17 @@ final class Auras {
 			y += lag.y * drag;
 			z += lag.z * drag;
 			boolean smoke = cell == Sprites.SMOKE;
+			boolean upright = cell == Sprites.FLAME || cell == Sprites.NOTE || cell == Sprites.DROP || cell == Sprites.SQUARE || cell >= Sprites.RUNE && cell < Sprites.RUNE + 4;
 			float big = switch (cell) {
 				case Sprites.SMOKE -> 3.6f + 2 * p;
 				case Sprites.FLAME -> 1.7f * (1.2f - p * 0.7f);
 				case Sprites.EMBER -> 0.62f;
+				case Sprites.SQUARE -> 0.5f;
 				case Sprites.SHARD, Sprites.STAR -> 1.2f;
 				case Sprites.SPARKLE -> 1.25f * (0.6f + 0.4f * sin(t * 4 + i));
 				default -> 1.15f;
 			} * (0.75f + 0.5f * h3);
-			float turn = cell == Sprites.FLAME || cell >= Sprites.RUNE && cell < Sprites.RUNE + 4 ? sin(t * 2 + i) * 0.15f : t * (0.4f + h1) * (i % 2 == 0 ? 1 : -1) + i;
+			float turn = upright ? sin(t * 2 + i) * 0.15f : t * (0.4f + h1) * (i % 2 == 0 ? 1 : -1) + i;
 			int col = smoke && !dark ? mix(c1, 0x000000, 0.35f) : color(d, o, c1, c2, dark && !smoke ? 1 : h2, t);
 			s.add(x, y, z, big * (0.6f + 0.4f * size), turn, smoke && i % 2 == 0 ? 24 : cell, col, a * (smoke ? 0.42f : 0.95f) * Math.min(1.3f, power));
 		}
@@ -406,15 +439,22 @@ final class Auras {
 					x += (hash(r + 5) - 0.5f) * 8 * k;
 					y -= 9 * k * (1 - k) * 3;
 				}
+				case "still" -> y = 22.5f - 3 * hash(r + 1);
 				default -> y -= 3 * sin(k * 3.1416f);
 			}
 			x += sin(k * 6 + i) * 1.2f;
 			int cell = d.cells()[i % d.cells().length];
+			if (cell == Sprites.RUNE) {
+				cell += i / 2 % 4;
+			}
 			boolean smoke = cell == Sprites.SMOKE;
-			float size = (cell == Sprites.EMBER ? 0.7f : smoke ? 2.4f + 2.6f * k : cell == Sprites.FLAME ? 1.9f * (1 - k * 0.6f) : 1.35f) * o.f(Opt.SIZE) * (0.75f + 0.5f * hash(r + 2));
+			float size = (cell == Sprites.EMBER || cell == Sprites.SQUARE || cell == Sprites.DOT ? 0.7f : smoke ? 2.4f + 2.6f * k : cell == Sprites.FLAME ? 1.9f * (1 - k * 0.6f) : 1.35f) * o.f(Opt.SIZE) * (0.75f + 0.5f * hash(r + 2));
 			float a = clamp(k * 8) * clamp((1 - k) * 2.2f);
-			int col = d.id().equals("rainbow") && o.i(Opt.MODE) == 0 || o.i(Opt.MODE) == 3 ? Paint.rainbow(k * 0.8f + t * 0.1f) : mix(c1, c2, hash(r + 3));
-			boolean upright = cell == Sprites.FLAME || cell == Sprites.HEART || cell == Sprites.NOTE;
+			int col = d.colorful() && o.i(Opt.MODE) == 0 || o.i(Opt.MODE) == 3 ? Paint.rainbow(k * 0.8f + t * 0.1f) : o.between(c1, c2, hash(r + 3), t);
+			boolean upright = switch (cell) {
+				case Sprites.FLAME, Sprites.HEART, Sprites.NOTE, Sprites.BUTTERFLY, Sprites.COIN, Sprites.PAW, Sprites.PLANET, Sprites.BUBBLE -> true;
+				default -> cell >= Sprites.RUNE && cell < Sprites.RUNE + 4;
+			};
 			if (o.f(Opt.GLOW) > 0.05f && !smoke) {
 				s.add(x, y, z, size * 2.3f, 0, Sprites.GLOW, col, a * 0.35f * o.f(Opt.GLOW));
 			}

@@ -8,6 +8,7 @@ import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.NativeImage;
 import de.voidvisuals.VoidVisuals;
 import de.voidvisuals.client.cosmetics.ModelData.Invalid;
+import de.voidvisuals.client.profiles.ProfileManager;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -78,7 +79,10 @@ public final class Creations {
 		if (size > MAX_FILE) {
 			throw new Invalid("The file is too large (at most %s MB)", "4");
 		}
-		byte[] raw = Files.readAllBytes(file);
+		return picture(Files.readAllBytes(file));
+	}
+
+	static Picture picture(byte[] raw) throws Invalid {
 		byte[] head = {(byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n'};
 		if (raw.length < 33) {
 			throw new Invalid("This file is not a PNG picture");
@@ -111,7 +115,7 @@ public final class Creations {
 		}
 	}
 
-	private static String text(JsonObject o, String key, String def) {
+	static String text(JsonObject o, String key, String def) {
 		return o.has(key) && o.get(key).isJsonPrimitive() ? o.get(key).getAsString() : def;
 	}
 
@@ -121,6 +125,45 @@ public final class Creations {
 		} catch (NumberFormatException e) {
 			return def;
 		}
+	}
+
+	/** Pictures of a cape and how they move. */
+	static CapeImage cape(JsonObject info, Picture p) throws Invalid {
+		int frames = Math.max(1, Math.min(64, (int) number(info, "frames", 1)));
+		if (p.h % frames != 0) {
+			throw new Invalid("The picture has the wrong shape for a cape (%s x %s)", String.valueOf(p.w), String.valueOf(p.h));
+		}
+		int fh = p.h / frames;
+		int[][] f = new int[frames][];
+		for (int i = 0; i < frames; i++) {
+			f[i] = java.util.Arrays.copyOfRange(p.px, i * fh * p.w, (i + 1) * fh * p.w);
+		}
+		return new CapeImage(f, p.w, fh, (float) Math.max(0.02, number(info, "frameTime", 0.1)), overlay(text(info, "overlay", "")), (int) number(info, "c1", 0x8B35FF) & 0xFFFFFF, (int) number(info, "c2", 0xE879F9) & 0xFFFFFF);
+	}
+
+	/** Everything of one own cosmetic in a single file, so that it can be given to a friend. */
+	public static Path export(Cosmetic c) throws IOException, Invalid {
+		if (!c.custom || c.file == null) {
+			throw new IOException("not an own cosmetic");
+		}
+		JsonObject o = new JsonObject();
+		o.addProperty("voidvisuals", "design");
+		o.addProperty("format", 1);
+		o.add("info", json(c.file.resolve("info.json")));
+		o.addProperty("texture", java.util.Base64.getEncoder().encodeToString(Files.readAllBytes(c.file.resolve("texture.png"))));
+		if (Files.exists(c.file.resolve("model.json"))) {
+			o.add("model", json(c.file.resolve("model.json")));
+		}
+		Path dir = Wardrobe.folder().resolve("designs");
+		Files.createDirectories(dir);
+		String name = ProfileManager.clean(c.name);
+		Path file = dir.resolve((name.isEmpty() ? c.slot.id : name) + ".json");
+		Files.writeString(file, o.toString(), StandardCharsets.UTF_8);
+		return file;
+	}
+
+	static boolean isDesign(JsonObject o) {
+		return text(o, "voidvisuals", "").equals("design");
 	}
 
 	private static Cosmetic read(Path dir) throws IOException, Invalid {
@@ -134,16 +177,7 @@ public final class Creations {
 		Picture p = picture(dir.resolve("texture.png"));
 		Cosmetic c;
 		if (slot == Slot.CAPE) {
-			int frames = Math.max(1, Math.min(64, (int) number(info, "frames", 1)));
-			if (p.h % frames != 0) {
-				throw new Invalid("The picture has the wrong shape for a cape (%s x %s)", String.valueOf(p.w), String.valueOf(p.h));
-			}
-			int fh = p.h / frames;
-			int[][] f = new int[frames][];
-			for (int i = 0; i < frames; i++) {
-				f[i] = java.util.Arrays.copyOfRange(p.px, i * fh * p.w, (i + 1) * fh * p.w);
-			}
-			CapeImage image = new CapeImage(f, p.w, fh, (float) Math.max(0.02, number(info, "frameTime", 0.1)), overlay(text(info, "overlay", "")), (int) number(info, "c1", 0x8B35FF) & 0xFFFFFF, (int) number(info, "c2", 0xE879F9) & 0xFFFFFF);
+			CapeImage image = cape(info, p);
 			c = new Cosmetic(id, slot, name, image.moving(), true);
 			c.image = image;
 		} else {

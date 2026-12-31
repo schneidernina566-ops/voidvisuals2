@@ -26,9 +26,16 @@ public final class Vfx {
 		public final float glow;
 		public final float opacity;
 		public final int quality;
+		/** Third color, only for the color transition. */
+		public final int c3;
+		/** Index of Modules.PARTICLE_ANIMATIONS. */
+		public final int anim;
+		/** Performance mode of this effect: half the particles, no glow. */
+		public final boolean fast;
 
 		public Look(String id) {
-			shape = Modules.SHAPE_FILES[VoidConfig.i(id + ".shape")];
+			// effects made of lines have no particle options
+			shape = has(id + ".shape") ? Modules.SHAPE_FILES[VoidConfig.i(id + ".shape")] : "sparkle";
 			mode = VoidConfig.i(id + ".mode");
 			Theme.Palette p = Theme.p();
 			c1 = mode == 0 ? p.accent() : VoidConfig.i(id + ".c1");
@@ -38,7 +45,14 @@ public final class Vfx {
 			size = VoidConfig.f(id + ".size");
 			glow = VoidConfig.f(id + ".glow");
 			opacity = VoidConfig.f(id + ".opacity");
-			quality = VoidConfig.i(id + ".quality");
+			quality = has(id + ".quality") ? VoidConfig.i(id + ".quality") : 1;
+			c3 = mode == 0 ? p.light() : VoidConfig.i(id + ".c3");
+			anim = has(id + ".anim") ? VoidConfig.i(id + ".anim") : 0;
+			fast = VoidConfig.flag(id + ".fast");
+		}
+
+		private static boolean has(String id) {
+			return Modules.SETTINGS.containsKey(id);
 		}
 
 		/** Same look with bigger particles, for effects far away. */
@@ -53,6 +67,26 @@ public final class Vfx {
 			glow = o.glow;
 			opacity = o.opacity;
 			quality = o.quality;
+			c3 = o.c3;
+			anim = o.anim;
+			fast = o.fast;
+		}
+
+		/** Same look with another shape, for effects that mix several pictures. */
+		public Look(Look o, String shape, float bigger) {
+			this.shape = shape;
+			mode = o.mode;
+			c1 = o.c1;
+			c2 = o.c2;
+			amount = o.amount;
+			speed = o.speed;
+			size = o.size * bigger;
+			glow = o.glow;
+			opacity = o.opacity;
+			quality = o.quality;
+			c3 = o.c3;
+			anim = o.anim;
+			fast = o.fast;
 		}
 
 		/** Look without settings, used by the trails of the cosmetics. */
@@ -67,23 +101,45 @@ public final class Vfx {
 			this.glow = glow;
 			this.opacity = opacity;
 			this.quality = quality;
+			this.c3 = c1;
+			this.anim = 0;
+			this.fast = false;
 		}
 
 		public int color(float t) {
-			return mode == 3 ? Theme.hsv(t, 0.6f, 1f) : Theme.mix(c1, c2, t);
+			return color(mode, c1, c2, c3, t);
+		}
+
+		public static int color(int mode, int c1, int c2, int c3, float t) {
+			if (mode == 3) {
+				return Theme.hsv(t, 0.6f, 1f);
+			}
+			if (mode == 4) {
+				// all three colors in a circle, moving with the time
+				float k = t + de.voidvisuals.client.ui.Fx.time() * 0.22f;
+				k = (k - (float) Math.floor(k)) * 3f;
+				return k < 1 ? Theme.mix(c1, c2, k) : k < 2 ? Theme.mix(c2, c3, k - 1) : Theme.mix(c3, c1, k - 2);
+			}
+			return Theme.mix(c1, c2, t);
+		}
+
+		public boolean glows() {
+			return glow > 0.05f && quality > 0 && !fast && !Perf.low();
 		}
 
 		/** Number of particles for a base value, with amount, quality and performance applied. */
 		public int count(double base, RandomSource random) {
-			double exact = base * amount * Perf.factor() * (quality == 0 ? 0.5 : quality == 2 ? 1.6 : 1.0);
+			double exact = base * amount * Perf.factor() * (quality == 0 ? 0.5 : quality == 2 ? 1.6 : 1.0) * (fast ? 0.5 : 1.0);
 			int whole = (int) exact;
 			return whole + (random.nextDouble() < exact - whole ? 1 : 0);
 		}
 	}
 
 	/** Pictures that must not turn around. */
-	private static final java.util.Set<String> UPRIGHT = java.util.Set.of("heart", "bolt", "flame", "note");
+	private static final java.util.Set<String> UPRIGHT = java.util.Set.of("heart", "bolt", "flame", "note", "butterfly", "coin", "paw", "planet", "bubble", "rune");
 	private static int budget;
+	private static net.minecraft.client.multiplayer.ClientLevel lastLevel;
+	private static final java.util.Set<VoidParticle> alive = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 	private static int spawnedTotal;
 
 	private Vfx() {
@@ -91,7 +147,23 @@ public final class Vfx {
 
 	/** Limits how many particles can appear per tick. */
 	public static void tick() {
-		budget = Math.round(140 * Perf.factor());
+		budget = Math.round(Perf.particleLimit() / 20f * Math.min(1f, Perf.factor()));
+		var level = Minecraft.getInstance().level;
+		if (level != lastLevel) {
+			lastLevel = level;
+			alive.clear();
+		}
+		alive.removeIf(p -> !p.isAlive());
+	}
+
+	/** Particles of this mod that are in the world right now. */
+	public static int alive() {
+		return alive.size();
+	}
+
+	private static void add(Minecraft mc, VoidParticle p) {
+		alive.add(p);
+		mc.particleEngine.add(p);
 	}
 
 	/** For tests: number of particles spawned since the game started. */
@@ -101,25 +173,22 @@ public final class Vfx {
 
 	public static void spawn(Look look, double x, double y, double z, double vx, double vy, double vz, int life, float gravity, float drag) {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.level == null || budget <= 0) {
+		if (mc.level == null || budget <= 0 || alive.size() >= Perf.particleLimit()) {
 			return;
 		}
 		budget--;
 		spawnedTotal++;
 		RandomSource r = mc.level.random;
-		boolean rainbow = look.mode == 3;
-		int from = rainbow ? r.nextInt(256) : look.c1;
+		float offset = look.mode >= 3 ? r.nextFloat() : 0f;
 		TextureAtlas atlas = mc.getAtlasManager().getAtlasOrThrow(AtlasIds.PARTICLES);
 		int ticks = Math.max(3, Math.round(life * (0.75f + 0.5f * r.nextFloat())));
 		float size = 0.11f * look.size * (0.75f + 0.5f * r.nextFloat());
 		double s = look.speed;
-		if (look.glow > 0.05f && look.quality > 0 && !Perf.low()) {
-			mc.particleEngine.add(new VoidParticle(mc.level, x, y, z, vx * s, vy * s, vz * s, atlas.getSprite(id("soft")),
-				from, look.c2, rainbow, true, 0.42f * look.glow * look.opacity, size * 3.4f, ticks, gravity, drag, false));
+		if (look.glows()) {
+			add(mc, new VoidParticle(mc.level, x, y, z, vx * s, vy * s, vz * s, atlas.getSprite(id("soft")), look, offset, true, 0.42f * look.glow * look.opacity, size * 3.4f, ticks, gravity, drag, false));
 		}
 		boolean spinning = !UPRIGHT.contains(look.shape);
-		mc.particleEngine.add(new VoidParticle(mc.level, x, y, z, vx * s, vy * s, vz * s, atlas.getSprite(id(look.shape)),
-			from, look.c2, rainbow, look.glow > 0.05f, look.opacity, size, ticks, gravity, drag, spinning));
+		add(mc, new VoidParticle(mc.level, x, y, z, vx * s, vy * s, vz * s, atlas.getSprite(id(look.shape)), look, offset, look.glow > 0.05f, look.opacity, size, ticks, gravity, drag, spinning));
 	}
 
 	private static Identifier id(String name) {

@@ -17,13 +17,17 @@
   "ItemEntityRendererMixin",
   "ItemInHandRendererMixin",
   "ItemStackMixin",
+  "FontManagerAccess",
+  "KeyboardHandlerMixin",
   "LevelMixin",
   "LevelRendererMixin",
   "LightTextureMixin",
   "LivingEntityMixin",
   "LocalPlayerMixin",
+  "MinecraftAccess",
   "MouseHandlerMixin",
   "OverlayTextureAccess",
+  "PlayerTabOverlayMixin",
   "ScreenMixin"
  ],
  "injectors": {

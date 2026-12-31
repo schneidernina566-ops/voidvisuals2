@@ -8,8 +8,8 @@ import de.voidvisuals.client.features.Calculator;
 import de.voidvisuals.client.features.Combat;
 import de.voidvisuals.client.features.Tweaks;
 import de.voidvisuals.client.features.Waypoints;
+import de.voidvisuals.client.gui.HudEditorScreen;
 import de.voidvisuals.client.gui.VoidScreen;
-import de.voidvisuals.client.hud.HudEditorScreen;
 import de.voidvisuals.client.profiles.ProfileManager;
 import de.voidvisuals.client.resourcepacks.ResourcepackMixer;
 import de.voidvisuals.client.ui.Theme;
@@ -34,7 +34,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** Starts the real game, uses every module and every menu page and takes screenshots. */
 public final class VoidVisualsGameTest implements FabricClientGameTest {
-	private static final String[] PAGES = {"HOME", "ALL", "PVP", "HUD", "WORLD", "ITEMS", "TOOLS", "VFX", "THEME", "BACKGROUND", "MIXER", "PROFILES", "SETTINGS"};
+	private static final String[] PAGES = {"HOME", "ALL", "PVP", "HUD", "WORLD", "ITEMS", "TOOLS", "VFX", "THEME", "BACKGROUND", "MIXER", "PROFILES", "SETTINGS", "BADGES", "PERFORMANCE", "ABOUT", "LINES", "NOTIFY"};
 	private static final List<String> FAILURES = new ArrayList<>();
 
 	static void log(String s) {
@@ -76,7 +76,7 @@ public final class VoidVisualsGameTest implements FabricClientGameTest {
 	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
-	private static void page(ClientGameTestContext ctx, String name) {
+	static void page(ClientGameTestContext ctx, String name) {
 		ctx.runOnClient(mc -> {
 			try {
 				Class type = Class.forName("de.voidvisuals.client.gui.VoidScreen$Page");
@@ -88,7 +88,7 @@ public final class VoidVisualsGameTest implements FabricClientGameTest {
 		ctx.waitTicks(9);
 	}
 
-	private static void open(ClientGameTestContext ctx, String id) {
+	static void open(ClientGameTestContext ctx, String id) {
 		ctx.runOnClient(mc -> call(mc.screen, "open", Module.class, Modules.get(id)));
 		ctx.waitTicks(9);
 	}
@@ -437,7 +437,7 @@ public final class VoidVisualsGameTest implements FabricClientGameTest {
 		javax.imageio.ImageIO.write(img, "png", file.toFile());
 	}
 
-	private static void makePacks(Path dir) throws java.io.IOException {
+	static void makePacks(Path dir) throws java.io.IOException {
 		int[] colors = {0xFF2020, 0x20FF20};
 		String[] lang = {"{\"block.minecraft.stone\":\"A-Stone\"}", "{\"block.minecraft.dirt\":\"B-Dirt\"}"};
 		Files.createDirectories(dir);
@@ -514,7 +514,7 @@ public final class VoidVisualsGameTest implements FabricClientGameTest {
 		// search
 		page(ctx, "ALL");
 		z = zone(ctx, "m_combo");
-		move(ctx, z[2] + 40, z[1] - 25);
+		move(ctx, z[2] + 40, z[4] - 12);
 		in.pressMouse(0);
 		in.typeChars("nebel");
 		ctx.waitTicks(3);
@@ -582,9 +582,10 @@ public final class VoidVisualsGameTest implements FabricClientGameTest {
 		} catch (java.io.IOException e) {
 			throw new IllegalStateException(e);
 		}
-		cfg(ctx, q -> { q.mixOrder.clear(); q.mixPrefs.clear(); q.mixName = ""; });
+		cfg(ctx, q -> { q.mixOrder.clear(); q.mixPrefs.clear(); q.mixFiles.clear(); q.mixName = ""; });
 		ctx.waitTicks(5);
 		page(ctx, "MIXER");
+		click(ctx, "mxtab_0");
 		click(ctx, "mxadd_PackA");
 		click(ctx, "mxadd_PackB");
 		ctx.waitTicks(20);
@@ -705,11 +706,19 @@ public final class VoidVisualsGameTest implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext ctx) {
 		ctx.waitTicks(20);
 		logic();
+		UpdateTest.logic();
 		cfg(ctx, c -> { VoidConfig.reset(); VoidConfig.get().waypoints.clear(); VoidConfig.get().guarded.clear(); VoidConfig.get().language = "en"; });
 		cfg(ctx, c -> VoidConfig.put("perf.auto", 0));
 		ctx.takeScreenshot("title");
 		try (TestSingleplayerContext world = ctx.worldBuilder().create()) {
 			world.getClientWorld().waitForChunksRender();
+			if (part("v22")) {
+				UpdateTest.hud(ctx, world.getServer());
+				UpdateTest.effects(ctx, world.getServer());
+				UpdateTest.badges(ctx, world.getServer());
+				UpdateTest.pages(ctx);
+				UpdateTest.mixer(ctx);
+			}
 			if (part("world")) {
 				world(ctx, world.getServer());
 				combat(ctx, world.getServer());
