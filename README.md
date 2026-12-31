@@ -1,6 +1,6 @@
-# Void Visuals 2.3.0 (Fabric, Minecraft 1.21.11)
+# Void Visuals 2.4.0 (Fabric, Minecraft 1.21.11)
 
-Lila Visual-Client mit Glas-Menü, 92 Modulen, Cosmetics Studio mit 244 Cosmetics, eigenem Konto mit Profil und Badges, HUD-Editor, VFX-Studio, Preset-Studio und Performance-Center.
+Lila Visual-Client mit Glas-Menü, 93 Modulen, 18 eigenen Anime Kill-Effekten, Cosmetics Studio mit 244 Cosmetics, eigenem Konto mit Profil und Badges, HUD-Editor, VFX-Studio, Preset-Studio und Performance-Center.
 Erstellt von KINGPIGGY17. Alles passiert nur auf deinem Bildschirm (client-seitig). Alle Änderungen stehen in [CHANGELOG.md](CHANGELOG.md).
 
 ![Void Visuals im Spiel](bilder/vorschau.jpg)
@@ -11,7 +11,8 @@ Alle Versionen sind für **Minecraft 1.21.11 mit Fabric**. Nimm die neueste.
 
 | Version | Inhalt | Download |
 | --- | --- | --- |
-| **2.3.0** (neueste) | Glas-Design, Konto, Rollen, Badges, 92 Module, 244 Cosmetics | [Release v2.3.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.3.0) |
+| **2.4.0** (neueste) | 18 Anime Kill-Effekte mit Live-Vorschau, 93 Module, 244 Cosmetics | [Release v2.4.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.4.0) |
+| 2.3.0 | Glas-Design, Konto, Rollen, Badges, 92 Module, 244 Cosmetics | [Release v2.3.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.3.0) |
 | 2.2.0 | 90 Module, 234 Cosmetics, VFX-Studio, Preset-Studio | [Release v2.2.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.2.0) |
 | 2.1.1 | 69 Module, 119 Cosmetics | [Release v2.1.1](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.1.1) |
 | 0.1.3 bis 0.1.9 | frühe Testversionen, nicht mehr gepflegt | [alle Releases](https://github.com/schneidernina566-ops/voidvisuals2/releases) |
@@ -26,7 +27,7 @@ Alle Versionen sind für **Minecraft 1.21.11 mit Fabric**. Nimm die neueste.
 | Java | 21 (bringt der Minecraft-Launcher mit) |
 
 1. Fabric Loader für Minecraft 1.21.11 installieren.
-2. `void-visuals-2.3.0.jar` und die Fabric API für 1.21.11 in den `mods`-Ordner legen.
+2. `void-visuals-2.4.0.jar` und die Fabric API für 1.21.11 in den `mods`-Ordner legen.
 3. **Alle alten Void-Visuals-Dateien dort löschen.** Zwei Versionen gleichzeitig startet das Spiel nicht.
 
 Deine Einstellungen, Cosmetics und Outfits bleiben. Vor der ersten Änderung legt die Mod eine Sicherung in `config/voidvisuals/backups` an.
@@ -41,7 +42,8 @@ Deine Einstellungen, Cosmetics und Outfits bleiben. Vor der ersten Änderung leg
 ## Menü
 
 * **Dashboard**: Leistung, aktives Preset, dein Badge und die zuletzt verwendeten Module auf einen Blick.
-* **PvP, HUD, Welt, Items, Werkzeuge**: alle 92 Module.
+* **PvP, HUD, Welt, Items, Werkzeuge**: die Module nach Bereichen.
+* **Anime Kill-Effekte**: 18 animierte Szenen mit Live-Vorschau, eigene Kategorie im Menü.
 * **Studios**: VFX-Studio, Cosmetics Studio, Badges, Design, Hintergrund, Resource-Pack-Mixer.
 * **System**: Konto, Presets, Performance-Center, Einstellungen, Info (Version, Updates, Credits).
 
@@ -100,6 +102,29 @@ rechts an. Die Figur drehst du mit der Maus, das Mausrad zoomt.
   Bilder, animierte Streifen, Block- und Item-Modelle (Blockbench) und das eigene Format. Fehlerhafte Dateien werden mit Grund abgelehnt.
 * **Andere Spieler**: aus, dein Look auf allen oder Outfits für ausgewählte Spieler. Das siehst nur du.
 
+## Anime Kill-Effekte
+
+![Alle 18 Anime Kill-Effekte](bilder/anime-kill-effekte.jpg)
+
+Besiegst du einen Spieler, spielt an der Stelle eine animierte Szene. Am Anfang ist nur **Lunaria, Hüterin der Falter** an.
+
+| Seltenheit | Effekte |
+| --- | --- |
+| Exklusiv | Void-Stern |
+| Legendär | **Lunaria, Hüterin der Falter**, Nebeldrache, Sternenfall |
+| Mythisch | Sonnenlotus, Kristallgarten, Sturmkrone, Tuschekreis |
+| Episch | Quallenmeer, Blütensturm, Laternennacht, Winterschwingen, Comic-Knall |
+| Selten | Papierkraniche, Pixelzerfall, Klangwelle |
+| Gewöhnlich | Runenkreis, Funkenkranz |
+
+* Jede Karte zeigt eine Live-Vorschau. Schalter = an oder aus, Herz = Favorit, Klick = große Vorschau und Einstellungen.
+* Suche und Filter nach Seltenheit, Motiv, Favoriten und eingeschalteten Effekten. „In der Welt zeigen“ spielt den Effekt vor dir ab.
+* Je Effekt: Größe, Tempo, Partikeldichte, Glow, Deckkraft und eigene Farbe.
+* Für alle: zufällig oder der Reihe nach, nur Spieler oder auch Mobs, Umgebung abdunkeln, Zahl gleichzeitig (1 bis 6), Sichtweite, freie Sicht im
+  Nahkampf und Mindest-Bildrate. Darunter pausieren sie und der normale Kill-Effekt spielt.
+* Die Seltenheit ist nur eine Einordnung, alle 18 sind für alle frei. Es sind keine Wesen im Spiel, sehen kannst nur du sie.
+* Figur, Szenen und Bilder sind eigene Entwürfe von Void Visuals und stammen aus keiner Serie.
+
 ## HUD, Presets und Leistung
 
 * **HUD-Editor**: ziehen = bewegen, Mausrad = Größe, Rechtsklick = Aussehen (Deckkraft, Farben, Schrift, Schatten, Glow, Ein- und Ausblenden).
@@ -122,8 +147,9 @@ rechts an. Die Figur drehst du mit der Maus, das Mausrad zoomt.
 * **Items (7)**: Boden-Items, Drop-Partikel, Item-Namen, Item-Marker, Shulker-Inhalt, Item-Schutz, Rüstung ausblenden
 * **Werkzeuge (16)**: Menü-Design, Mausspur, Verlassen bestätigen, Neu verbinden, Freelook, Rechner, Presets, Pack-Mixer, HUD verschieben,
   FPS-Profil, Badges, Linien-System, Benachrichtigungen, Packs neu laden, **Zoom** (Test), **Chat-Uhrzeit** (Test)
+* **Anime Kill-Effekte (1)**: ein Modul mit 18 Effekten auf eigener Seite
 
-**Fett** = neu in 2.3, nur mit Early Access. Manche Server verbieten einzelne Module, zum Beispiel Freelook, Fullbright, Minimap oder Hitboxen. Schau vorher in die Regeln.
+**Fett** = mit Early Access. Manche Server verbieten einzelne Module, zum Beispiel Freelook, Fullbright, Minimap oder Hitboxen. Schau vorher in die Regeln.
 
 ## Updates
 

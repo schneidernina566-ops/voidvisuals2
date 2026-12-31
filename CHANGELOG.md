@@ -2,6 +2,35 @@
 
 Alle Versionen von Void Visuals. Creator: KINGPIGGY17. © 2026 KINGPIGGY17, alle Rechte vorbehalten.
 
+## 2.4.0 (31.12.2026)
+
+Für Minecraft 1.21.11. Alle 92 Module und 244 Cosmetics aus 2.3.0 sind noch da. Einstellungen, Outfits, Presets und Konten werden übernommen,
+vorher legt die Mod eine Sicherung an.
+
+### Neu
+
+**Anime Kill-Effekte**
+* Eigene Kategorie im Menü mit 18 animierten Szenen in sechs Seltenheiten, von Gewöhnlich bis Exklusiv. Alle sind für alle frei.
+* Haupteffekt „Lunaria, Hüterin der Falter“ (Legendär, 5 Sekunden): Ein Mond geht auf, die Figur öffnet ihre Flügel und hebt die Laterne, darunter
+  dreht sich ein Lichtkreis. Am Ende zerbricht der Mond und sie verschwindet als Schwarm aus Faltern.
+* Dazu Void-Stern, Nebeldrache, Sternenfall, Sonnenlotus, Kristallgarten, Sturmkrone, Tuschekreis, Quallenmeer, Blütensturm, Laternennacht,
+  Winterschwingen, Comic-Knall, Papierkraniche, Pixelzerfall, Klangwelle, Runenkreis und Funkenkranz.
+* Alle Figuren, Szenen und Bilder sind eigene Entwürfe, mit eigenem Shader für Licht und Glow.
+
+**Menü dazu**
+* Live-Vorschau auf jeder Karte und groß auf der Detailseite, „In der Welt zeigen“, Suche, Favoriten, Filter nach Seltenheit und Motiv.
+* Je Effekt einstellbar: Größe, Tempo, Partikeldichte, Glow, Deckkraft und eigene Farbe.
+
+**Leistung**
+* Keine Entitys, Zahl gleichzeitiger Effekte begrenzt, weniger Partikel in der Ferne und bei mehreren Kills auf einmal.
+* Unter einer einstellbaren Mindest-Bildrate pausieren die Effekte und der normale Kill-Effekt spielt.
+* Im Nahkampf rückt die Szene ein Stück nach hinten, damit sie den nächsten Gegner nicht verdeckt.
+
+**Gut zu wissen**
+* Der normale Kill-Effekt bleibt mit allen Einstellungen da. Er spielt, wenn die Anime-Effekte aus sind, pausieren oder „Normalen Kill-Effekt dabei
+  ausblenden“ aus ist.
+* Die Presets Performance, Minimal und Competitive schalten die Anime-Effekte aus.
+
 ## 2.3.0 (31.12.2026)
 
 Für Minecraft 1.21.11. Alle 90 Module und 234 Cosmetics aus 2.2.0 sind noch da und bleiben für alle frei. Einstellungen, Outfits, Presets und
