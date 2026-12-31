@@ -1,10 +1,28 @@
 {
-  "latest": "2.3.0",
+  "latest": "2.4.0",
   "minecraft": "~1.21.11",
   "loader": ">=0.20.1",
   "java": 21,
   "url": "https://github.com/schneidernina566-ops/voidvisuals2/releases",
   "history": [
+    {
+      "version": "2.4.0",
+      "date": "2026-12-31",
+      "en": [
+        "New category Anime Kill Effects: 18 own animated scenes, from Common to Exclusive",
+        "Main effect Lunaria, Keeper of the Moths: own figure with wings and lantern, rising moon, circle of light, darkened surroundings",
+        "Live preview of every effect, search, favorites, filter by rarity and motif",
+        "Size, speed, particles, glow, opacity and own color for every single effect",
+        "Pauses by itself at a low frame rate, keeps the view free in close fights, makes no entities"
+      ],
+      "de": [
+        "Neue Kategorie Anime Kill-Effekte: 18 eigene animierte Szenen, von Gewöhnlich bis Exklusiv",
+        "Haupteffekt Lunaria, Hüterin der Falter: eigene Figur mit Flügeln und Laterne, aufgehender Mond, Lichtkreis, abgedunkelte Umgebung",
+        "Live-Vorschau für jeden Effekt, Suche, Favoriten, Filter nach Seltenheit und Motiv",
+        "Größe, Tempo, Partikel, Glow, Deckkraft und eigene Farbe für jeden einzelnen Effekt",
+        "Pausiert von selbst bei niedriger Bildrate, hält im Nahkampf die Sicht frei, erzeugt keine Entitys"
+      ]
+    },
     {
       "version": "2.3.0",
       "date": "2026-12-31",
