@@ -1,10 +1,34 @@
 {
-  "latest": "2.2.0",
+  "latest": "2.3.0",
   "minecraft": "~1.21.11",
   "loader": ">=0.20.1",
   "java": 21,
-  "url": "https://github.com/schneidernina566-ops/voidvisuals2/tree/v2.2.0",
+  "url": "https://github.com/schneidernina566-ops/voidvisuals2/releases",
   "history": [
+    {
+      "version": "2.3.0",
+      "date": "2026-12-31",
+      "en": [
+        "Glass design: transparent menus with blur, own transparency page, saved looks, small sidebar",
+        "Accounts: only on your computer, with profile, picture, frames, colors and recovery code. Without an account everything works as before",
+        "Roles: Premium, Partner, Early Access, Moderator, Developer, Admin and Owner from signed files",
+        "Dashboards for the creator, administrators, developers and moderators",
+        "New official badges Moderator and Verified",
+        "10 exclusive cosmetics, 3 HUD themes, official effect presets, twenty places for outfits with Premium",
+        "Test modules Zoom and Chat Time for Early Access",
+        "Reports: tell the team about mistakes or bad content"
+      ],
+      "de": [
+        "Glas-Design: durchsichtige Menüs mit Unschärfe, eigene Seite für Transparenz, gespeicherte Looks, schmale Seitenleiste",
+        "Konten: nur auf deinem Computer, mit Profil, Bild, Rahmen, Farben und Wiederherstellungscode. Ohne Konto geht alles wie bisher",
+        "Rollen: Premium, Partner, Early Access, Moderator, Entwickler, Admin und Owner aus signierten Dateien",
+        "Dashboards für Creator, Admins, Entwickler und Moderatoren",
+        "Neue offizielle Badges Moderator und Verifiziert",
+        "10 exklusive Cosmetics, 3 HUD-Themes, offizielle Effekt-Presets, zwanzig Outfit-Plätze mit Premium",
+        "Testmodule Zoom und Chat-Uhrzeit für Early Access",
+        "Meldungen: sag dem Team Bescheid über Fehler oder schlechte Inhalte"
+      ]
+    },
     {
       "version": "2.2.0",
       "date": "2026-12-31",
