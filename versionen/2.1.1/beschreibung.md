@@ -21,3 +21,9 @@
 * Cosmetics Studio mit 119 Cosmetics, Cape-Physik, Outfits, Creator und Import
 * HUD-Editor, VFX-Studio, Profile, Fadenkreuz-Studio und Resource-Pack-Mixer
 * Neue Lizenz: Nur KINGPIGGY17 darf die Mod ändern
+
+## Prüfsumme
+
+SHA-256 von `void-visuals-2.1.1.jar`:
+
+    27d4017129a4ba5d421ca6bf7f4736ce4dab90321cb9425c0475acec09a995f9

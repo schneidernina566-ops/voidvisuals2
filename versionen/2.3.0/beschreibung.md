@@ -60,3 +60,9 @@ Für Minecraft 1.21.11. Alle 90 Module und 234 Cosmetics aus 2.2.0 sind noch da 
 **Für alle**
 
 * Zwei neue Effekt-Presets (Violett klassisch, Ruhig), Meldungen schreiben, Konto-Karte im Dashboard.
+
+## Prüfsumme
+
+SHA-256 von `void-visuals-2.3.0.jar`:
+
+    bfea175244ee229e82498ce2b11267145590ade1d48e9415c00121dab5c3719d

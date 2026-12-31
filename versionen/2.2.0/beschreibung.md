@@ -102,3 +102,9 @@ Alle 69 Module und 119 Cosmetics aus 2.1.1 sind noch da. Einstellungen, Outfits 
 * **Masken (15)**: Drachen-Maske, Wolf-Maske, Kürbis-Maske, Samurai-Maske, Roboter-Maske, Tiki-Maske, Narren-Maske, Panda-Maske, LED-Maske, Kristall-Maske, Taucherbrille, Halbmond-Maske, Void-Maske, Pharao-Maske, Tiger-Maske
 * **Trails (15)**: Blasen-Trail, Herbst-Trail, Feder-Trail, Pixel-Trail, Mond-Trail, Kometen-Trail, Runen-Trail, Rauch-Trail, Schmetterlings-Trail, Gold-Trail, Glücks-Trail, Konfetti-Trail, Pfoten-Trail, Galaxie-Trail, Gift-Trail
 * **Auren (10)**: Kirschblüten-Aura, Natur-Aura, Wasser-Aura, Heilige Aura, Blutmond-Aura, Musik-Aura, Wind-Aura, Cyber-Aura, Gift-Aura, Planeten-Aura
+
+## Prüfsumme
+
+SHA-256 von `void-visuals-2.2.0.jar`:
+
+    09b1e382680891000addc6e8bab2be1baca760daa71ab73977d23392ab7bee74
