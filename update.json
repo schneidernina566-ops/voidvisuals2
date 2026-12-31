@@ -1,10 +1,60 @@
 {
-  "latest": "2.4.0",
+  "latest": "2.7.0",
   "minecraft": "~1.21.11",
   "loader": ">=0.20.1",
   "java": 21,
   "url": "https://github.com/schneidernina566-ops/voidvisuals2/releases",
   "history": [
+    {
+      "version": "2.7.0",
+      "date": "2026-12-31",
+      "en": [
+        "Updates in the game: install a new version with one click, or always automatically",
+        "It is loaded in the background and installed when you close the game. Settings and cosmetics stay",
+        "Only versions signed by KINGPIGGY17 are installed",
+        "This is the last version you have to put into the mods folder yourself"
+      ],
+      "de": [
+        "Updates im Spiel: neue Versionen mit einem Klick installieren oder immer automatisch",
+        "Geladen wird im Hintergrund, installiert beim Schließen des Spiels. Einstellungen und Cosmetics bleiben",
+        "Installiert werden nur Versionen mit der Unterschrift von KINGPIGGY17",
+        "Das ist die letzte Version, die du selbst in den mods-Ordner legen musst"
+      ]
+    },
+    {
+      "version": "2.6.0",
+      "date": "2026-12-31",
+      "en": [
+        "Players with Void Visuals recognize each other: golden star in the player list and next to the name",
+        "See the cosmetics of others and show them yours, on every server. Only after you have said yes",
+        "New page Other Players: who is here, hide single players, switch everything on and off",
+        "The first 10 players can take a place for Premium forever",
+        "New golden star as icon of the mod",
+        "For the creator: online service, plugin for the own Paper server, confirm the first players with one click"
+      ],
+      "de": [
+        "Spieler mit Void Visuals erkennen sich: goldener Stern in der Spielerliste und neben dem Namen",
+        "Sieh die Cosmetics der anderen und zeig ihnen deine, auf jedem Server. Erst wenn du zugestimmt hast",
+        "Neue Seite Mitspieler: wer da ist, einzelne Spieler ausblenden, alles ein- und ausschalten",
+        "Die ersten 10 Spieler können sich einen Platz für Premium für immer holen",
+        "Neuer goldener Stern als Icon der Mod",
+        "Für den Creator: Online-Dienst, Plugin für den eigenen Paper-Server, die ersten Spieler mit einem Klick bestätigen"
+      ]
+    },
+    {
+      "version": "2.5.0",
+      "date": "2026-12-31",
+      "en": [
+        "For the creator: sign roles, badges and other changes and publish them with one click from the dashboard",
+        "The dashboard tells when a signed list has not reached the other players yet",
+        "For everybody else nothing changes: all modules, cosmetics and kill effects of 2.4.0 are there"
+      ],
+      "de": [
+        "Für den Creator: Rollen, Badges und andere Änderungen aus dem Dashboard mit einem Klick unterschreiben und veröffentlichen",
+        "Das Dashboard zeigt, wenn eine unterschriebene Liste noch nicht bei den anderen Spielern ist",
+        "Für alle anderen ändert sich nichts: alle Module, Cosmetics und Kill-Effekte aus 2.4.0 sind da"
+      ]
+    },
     {
       "version": "2.4.0",
       "date": "2026-12-31",
