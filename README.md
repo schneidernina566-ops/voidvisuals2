@@ -1,11 +1,11 @@
-# Void Visuals 2.4.0 (Fabric, Minecraft 1.21.11)
+# Void Visuals 2.7.0 (Fabric, Minecraft 1.21.11)
 
 Lila Visual-Client mit Glas-Menü, 93 Modulen, 18 eigenen Anime Kill-Effekten, Cosmetics Studio mit 244 Cosmetics, eigenem Konto mit Profil und Badges, HUD-Editor, VFX-Studio, Preset-Studio und Performance-Center.
-Erstellt von KINGPIGGY17. Alles passiert nur auf deinem Bildschirm (client-seitig). Alle Änderungen stehen in [CHANGELOG.md](CHANGELOG.md).
+Erstellt von KINGPIGGY17. Alle Effekte laufen auf deinem Computer, und wenn du willst, sehen andere Spieler mit der Mod deinen Look. Alle Änderungen stehen in [CHANGELOG.md](CHANGELOG.md).
 
 ![Void Visuals im Spiel](bilder/vorschau.jpg)
 
-**[Alle 36 Bilder ansehen](GALERIE.md)**
+**[Alle Bilder ansehen](GALERIE.md)**
 
 ## Herunterladen
 
@@ -13,7 +13,10 @@ Alle Versionen sind für **Minecraft 1.21.11 mit Fabric**. Nimm die neueste.
 
 | Version | Inhalt | Download |
 | --- | --- | --- |
-| **2.4.0** (neueste) | 18 Anime Kill-Effekte mit Live-Vorschau, 93 Module, 244 Cosmetics | [Release v2.4.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.4.0) |
+| **2.7.0** (neueste) | Updates mit einem Klick im Spiel oder immer automatisch | [Release v2.7.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.7.0) |
+| 2.6.0 | Goldener Stern für Spieler mit der Mod, Cosmetics der anderen sehen, Premium für die ersten 10 Spieler | [Release v2.6.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.6.0) |
+| 2.5.0 | Veröffentlichen mit einem Klick für den Creator, sonst wie 2.4.0 | [Release v2.5.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.5.0) |
+| 2.4.0 | 18 Anime Kill-Effekte mit Live-Vorschau, 93 Module, 244 Cosmetics | [Release v2.4.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.4.0) |
 | 2.3.0 | Glas-Design, Konto, Rollen, Badges, 92 Module, 244 Cosmetics | [Release v2.3.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.3.0) |
 | 2.2.0 | 90 Module, 234 Cosmetics, VFX-Studio, Preset-Studio | [Release v2.2.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.2.0) |
 | 2.1.1 | 69 Module, 119 Cosmetics | [Release v2.1.1](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.1.1) |
@@ -28,8 +31,10 @@ Alle Versionen sind für **Minecraft 1.21.11 mit Fabric**. Nimm die neueste.
 | Java | 21 (bringt der Minecraft-Launcher mit) |
 
 1. Fabric Loader für Minecraft 1.21.11 installieren.
-2. `void-visuals-2.4.0.jar` und die Fabric API für 1.21.11 in den `mods`-Ordner legen.
+2. `void-visuals-2.7.0.jar` und die Fabric API für 1.21.11 in den `mods`-Ordner legen.
 3. **Alle alten Void-Visuals-Dateien dort löschen.** Zwei Versionen gleichzeitig startet das Spiel nicht.
+
+Ab 2.7.0 musst du das nur einmal machen, danach aktualisiert sich die Mod auf Wunsch selbst (siehe [Updates](#updates)).
 
 Deine Einstellungen, Cosmetics und Outfits bleiben. Vor der ersten Änderung legt die Mod eine Sicherung in `config/voidvisuals/backups` an.
 
@@ -50,7 +55,7 @@ Deine Einstellungen, Cosmetics und Outfits bleiben. Vor der ersten Änderung leg
 * **PvP, HUD, Welt, Items, Werkzeuge**: die Module nach Bereichen.
 * **Anime Kill-Effekte**: 18 animierte Szenen mit Live-Vorschau, eigene Kategorie im Menü.
 * **Studios**: VFX-Studio, Cosmetics Studio, Badges, Design, Hintergrund, Resource-Pack-Mixer.
-* **System**: Konto, Presets, Performance-Center, Einstellungen, Info (Version, Updates, Credits).
+* **System**: Konto, Mitspieler, Presets, Performance-Center, Einstellungen, Info (Version, Updates, Credits).
 
 * **Glas-Design**: durchsichtige Flächen, die Welt ist unscharf dahinter zu sehen. Unter Design > Transparenz stellst du Transparenz,
   Unschärfe, Ränder, Leuchten und Tönung ein, nimmst einen fertigen Look oder speicherst eigene. „Nur Symbole“ macht die Seitenleiste schmal.
@@ -58,12 +63,23 @@ Deine Einstellungen, Cosmetics und Outfits bleiben. Vor der ersten Änderung leg
 ## Konto
 
 * Beim ersten Start fragt die Mod nach einem Konto. Es ist **freiwillig**: „Ohne Konto weiter“ lässt alles wie bisher.
-* Das Konto liegt nur auf deinem Computer (`config/voidvisuals/accounts`). Es gibt keinen Server und keine Datenbank im Internet.
+* Das Konto liegt nur auf deinem Computer (`config/voidvisuals/accounts`). Es wird nirgends hochgeladen.
 * Dein Passwort wird nie gespeichert, nur ein Argon2id-Hash davon. Beim Erstellen bekommst du **einmal** einen Wiederherstellungscode. Schreib
   ihn auf, ohne ihn kann dir niemand ein vergessenes Passwort zurücksetzen.
 * Profil: Bild (Skin, eigenes Bild oder Vorlage), Rahmen, zwei Farben, Beschreibung und welche Badges zu sehen sind.
 * Sicherheit: Passwort ändern, neuer Wiederherstellungscode, andere Sitzungen beenden, letzte Ereignisse, Konto löschen.
 * **Meldungen**: Fehler oder schlechte Inhalte melden. Die Mod macht daraus einen Text, den du dem Team schickst.
+
+### Mitspieler
+
+* Ein **goldener Stern** in der Spielerliste (TAB) und neben dem Namen zeigt, wer auch mit Void Visuals spielt. Du siehst die Cosmetics dieser
+  Spieler und sie sehen deine.
+* Die Mod fragt vorher **einmal um Erlaubnis**. Ohne dein Ja wird nichts gesendet. Mit Ja sind es Spielername, Konto-ID und Look, an den Server, auf
+  dem du spielst, und an den Online-Dienst von KINGPIGGY17. Er sieht auch deine Internet-Adresse und vergisst dich kurz nach dem Verlassen. Eigene Designs mit deinen Bildern werden nie verschickt.
+* Auf Servern mit dem Plugin von Void Visuals siehst du auch die Anime Kill-Effekte der anderen. Überall sonst hilft der Online-Dienst, sobald
+  KINGPIGGY17 ihn eingeschaltet hat.
+* Auf der Seite **Mitspieler** blendest du einzelne Spieler aus oder schaltest alles ab.
+* **Die ersten 10 Spieler** können sich dort einen Platz für Premium für immer holen. Es gilt, sobald KINGPIGGY17 es bestätigt hat.
 
 ### Rollen
 
@@ -172,15 +188,23 @@ Besiegst du einen Spieler, spielt an der Stelle eine animierte Szene. Am Anfang 
 
 ## Updates
 
-Die Mod liest beim Start öffentliche Dateien auf GitHub (Branch `updates` in diesem Repo): neue Versionen, Rollen und Badges. Sie sendet nichts über
-dich und installiert nichts selbst. Abschalten: Info > Updates.
+Gibt es eine neue Version, zeigt das Dashboard eine Karte mit zwei Knöpfen:
+
+* **Jetzt aktualisieren**: Die Mod lädt die neue Version im Hintergrund und installiert sie, wenn du das Spiel schließt.
+* **Immer automatisch**: ab dann passiert das von selbst. Abschalten geht unter Info > Updates.
+
+Installiert wird nur, was KINGPIGGY17 digital unterschrieben hat. Die vorige Version bleibt in `config/voidvisuals/update/old`. Das geht ab
+Version 2.7.0 und nur, wenn die Mod im normalen `mods`-Ordner liegt.
+
+Für die Suche liest die Mod beim Start öffentliche Dateien auf GitHub (Branch `updates` in diesem Repo): neue Versionen, Rollen und Badges. Auch
+das kannst du unter Info > Updates abschalten. Über dich sendet sie nur etwas, wenn du bei „Mitspieler“ zugestimmt hast.
 
 ## Grenzen
 
 * Alles läuft auf deinem Computer. Wer die Mod-Datei selbst umbaut, kann auf seinem eigenen Bildschirm alles freischalten. Rollen oder Badges
   für andere kann er trotzdem nicht ausstellen, dafür fehlt ihm der Schlüssel.
 * Nicht mit anderen Mods getestet (zum Beispiel Sodium, Iris). Der Test lief ohne echte Grafikkarte, FPS-Werte gibt es deshalb nicht.
-* Cosmetics sieht nur, wer die Mod selbst hat, und zwar nur seine eigenen. Damit andere sie sehen, bräuchte es einen Server, der sie verteilt.
+* Cosmetics und Sterne sieht nur, wer die Mod selbst hat. Beide Spieler müssen „Meinen Look anderen zeigen“ eingeschaltet haben.
 * Schadenszahlen und Ziel-HUD zeigen nur, was der Server an Leben mitschickt.
 * Preset „Competitive“ lässt Module weg, die Server üblicherweise verbieten. Was erlaubt ist, entscheidet trotzdem der Server.
 

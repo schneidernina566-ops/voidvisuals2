@@ -1,4 +1,4 @@
-# Bilder aus Void Visuals 2.4.0
+# Bilder aus Void Visuals 2.7.0
 
 Alle Bilder sind direkt im Spiel aufgenommen (Minecraft 1.21.11). Antippen macht sie groß.
 
@@ -19,7 +19,7 @@ Jede Szene spielt dort, wo dein Ziel stirbt. 12 der 18 Effekte:
 
 ## Cosmetics
 
-Capes, Hüte, Flügel, Pets, Masken und Auren im Spiel. Sehen kannst nur du sie.
+Capes, Hüte, Flügel, Pets, Masken und Auren im Spiel. Andere Spieler mit der Mod sehen sie auch, wenn ihr beide zustimmt.
 
 | | |
 | --- | --- |
@@ -27,6 +27,15 @@ Capes, Hüte, Flügel, Pets, Masken und Auren im Spiel. Sehen kannst nur du sie.
 | ![Void-Cape, lila Krone, Mini-Drache](bilder/galerie/cosmetics-void-hinten.jpg)<br>Void-Cape, lila Krone, Mini-Drache | ![Derselbe Look von vorne](bilder/galerie/cosmetics-void-vorne.jpg)<br>Derselbe Look von vorne |
 | ![Kristallflügel, Galaxie-Krone, Sternen-Aura](bilder/galerie/cosmetics-kristall.jpg)<br>Kristallflügel, Galaxie-Krone, Sternen-Aura | ![Engelsflügel, Heiligenschein, Mini-Geist](bilder/galerie/cosmetics-engel.jpg)<br>Engelsflügel, Heiligenschein, Mini-Geist |
 | ![Neonflügel, Kopfhörer, Cyber-Visier, Blitz-Aura](bilder/galerie/cosmetics-neon.jpg)<br>Neonflügel, Kopfhörer, Cyber-Visier, Blitz-Aura | ![Phönix von vorne](bilder/galerie/cosmetics-phoenix-vorne.jpg)<br>Phönix von vorne |
+
+## Mitspieler
+
+Der goldene Stern zeigt, wer auch mit Void Visuals spielt. Ihr seht gegenseitig eure Cosmetics.
+
+| | |
+| --- | --- |
+| ![Stern in der Spielerliste und am Namen](bilder/galerie/mitspieler-stern.jpg)<br>Stern in der Spielerliste und am Namen | ![Seite Mitspieler und die ersten 10 Plätze](bilder/galerie/mitspieler-seite.jpg)<br>Seite Mitspieler und die ersten 10 Plätze |
+| ![Cosmetics von anderen Spielern](bilder/galerie/mitspieler-welt.jpg)<br>Cosmetics von anderen Spielern | ![Updates mit einem Klick](bilder/galerie/update-karte.jpg)<br>Updates mit einem Klick |
 
 ## Effekte
 

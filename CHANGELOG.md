@@ -2,6 +2,76 @@
 
 Alle Versionen von Void Visuals. Creator: KINGPIGGY17. © 2026 KINGPIGGY17, alle Rechte vorbehalten.
 
+## 2.7.0 (31.12.2026)
+
+Für Minecraft 1.21.11. Alle 93 Module, 244 Cosmetics und 18 Kill-Effekte aus 2.6.0 sind noch da. Einstellungen, Outfits, Presets und Konten werden
+übernommen, vorher legt die Mod eine Sicherung an.
+
+### Neu
+
+**Updates im Spiel**
+* Gibt es eine neue Version, zeigt das Dashboard eine Karte. „Jetzt aktualisieren“ lädt sie im Hintergrund, installiert wird beim Schließen des
+  Spiels. Danach startest du wie immer.
+* „Immer automatisch“ macht das künftig von selbst. Den Schalter findest du auch unter Info > Updates.
+* Die alte Version bleibt als Reserve in `config/voidvisuals/update/old`. Einstellungen und Cosmetics bleiben, wie sie sind.
+* Installiert wird nur, was KINGPIGGY17 digital unterschrieben hat und Byte für Byte passt. Braucht die neue Version ein anderes Minecraft oder
+  einen neueren Fabric Loader, sagt die Karte das und lässt die alte Version in Ruhe.
+
+**Für den Creator**
+* Das Creator-Werkzeug gibt neue Versionen für das Auto-Update frei: Seite Hochladen > „Neue Version der Mod freigeben“.
+
+**Gut zu wissen**
+* 2.7.0 musst du noch einmal selbst in den `mods`-Ordner legen. Ältere Versionen können sich nicht selbst aktualisieren.
+
+## 2.6.0 (31.12.2026)
+
+Für Minecraft 1.21.11. Alle 93 Module, 244 Cosmetics und 18 Kill-Effekte aus 2.5.0 sind noch da. Einstellungen, Outfits, Presets und Konten werden
+übernommen, vorher legt die Mod eine Sicherung an.
+
+### Neu
+
+**Mitspieler mit Void Visuals**
+* Ein goldener Stern in der Spielerliste (TAB) und neben dem Namen zeigt, wer auch mit Void Visuals spielt.
+* Du siehst die Cosmetics dieser Spieler, und sie sehen deine. Auf Servern mit dem Plugin von Void Visuals auch die Anime Kill-Effekte.
+* Neue Seite „Mitspieler“: wer gerade da ist, einzelne Spieler ausblenden, Stern in der Liste und am Namen, Spieler mit Mod nach oben sortieren.
+* Premium-, Partner- und Test-Cosmetics erscheinen bei anderen nur, wenn sie die passende Rolle wirklich haben.
+
+**Nur mit deinem Ja**
+* Beim ersten Öffnen fragt die Mod einmal. Vorher und nach einem Nein wird nichts gesendet.
+* Mit Ja gehen Spielername, Konto-ID und Look an den Server, auf dem du spielst, und an den Online-Dienst von KINGPIGGY17. Beide vergessen das
+  kurz nach dem Verlassen. Eigene Designs mit deinen Bildern werden nie verschickt.
+* Der Zugang zu deinem Minecraft-Konto bleibt auf deinem Computer. Der Dienst fragt wie jeder Server nur bei Mojang nach, ob das Konto echt ist.
+
+**Premium für die ersten 10 Spieler**
+* Wer mit einem Konto von Void Visuals angemeldet ist, kann sich mit einem Klick einen der ersten 10 Plätze holen. Ein Platz pro Minecraft-Konto.
+* KINGPIGGY17 bestätigt die Plätze mit seiner Unterschrift. Danach gilt Premium mit allen Premium-Funktionen für immer.
+
+**Neues Icon**
+* Eigener goldener Stern als Zeichen der Mod: Menü, Login, Mod-Liste, Creator-Werkzeug und Sterne im Spiel.
+
+**Für den Creator**
+* Neue Seite „Online-Dienst“ im Creator-Dashboard: Adresse eintragen, für alle abschalten, die ersten Spieler sehen und Premium vorbereiten.
+* Eigenes Plugin für Paper-Server 1.21.11 mit eingebautem Online-Dienst. Er läuft auch ohne Minecraft-Server als eigenes Programm.
+
+**Gut zu wissen**
+* Sterne und Looks auf fremden Servern gibt es erst, wenn der Online-Dienst läuft. Bis dahin zeigt die Seite „noch keiner eingerichtet“.
+* Wen du selbst unter „Bestimmte Spieler“ mit einem Outfit versehen hast, der behält bei dir dieses Outfit.
+
+## 2.5.0 (31.12.2026)
+
+Für Minecraft 1.21.11. Alle 93 Module, 244 Cosmetics und 18 Kill-Effekte aus 2.4.0 sind noch da. Einstellungen, Outfits, Presets und Konten werden
+übernommen, vorher legt die Mod eine Sicherung an.
+
+### Neu
+
+**Für den Creator: veröffentlichen mit einem Klick**
+* Im Creator-Dashboard gibt es den Knopf „Unterschreiben und veröffentlichen“. Er öffnet das Creator-Werkzeug mit allen wartenden Änderungen.
+  Passwort eingeben, klicken, fertig: Das Werkzeug unterschreibt und lädt die Liste selbst hoch.
+* Das Dashboard zeigt, wenn eine unterschriebene Liste noch nicht bei den anderen Spielern ist.
+* Der geheime Schlüssel und der Zugang zu GitHub bleiben im Werkzeug, die Mod bekommt sie nie.
+
+Für alle anderen Spieler ändert sich nichts.
+
 ## 2.4.0 (31.12.2026)
 
 Für Minecraft 1.21.11. Alle 92 Module und 244 Cosmetics aus 2.3.0 sind noch da. Einstellungen, Outfits, Presets und Konten werden übernommen,
