@@ -1,6 +1,8 @@
 18 eigene Anime Kill-Effekte mit Live-Vorschau und eigener Kategorie im Menü.
 
-![Alle 18 Anime Kill-Effekte](https://raw.githubusercontent.com/schneidernina566-ops/voidvisuals2/main/bilder/anime-kill-effekte.jpg)
+![Void Visuals 2.4.0 im Spiel](https://raw.githubusercontent.com/schneidernina566-ops/voidvisuals2/main/bilder/vorschau.jpg)
+
+**[Alle 36 Bilder ansehen](https://github.com/schneidernina566-ops/voidvisuals2/blob/main/GALERIE.md)** · [Alle 18 Kill-Effekte auf einem Bild](https://raw.githubusercontent.com/schneidernina566-ops/voidvisuals2/main/bilder/anime-kill-effekte.jpg)
 
 ## Das brauchst du
 

@@ -5,6 +5,8 @@ Erstellt von KINGPIGGY17. Alles passiert nur auf deinem Bildschirm (client-seiti
 
 ![Void Visuals im Spiel](bilder/vorschau.jpg)
 
+**[Alle 36 Bilder ansehen](GALERIE.md)**
+
 ## Herunterladen
 
 Alle Versionen sind für **Minecraft 1.21.11 mit Fabric**. Nimm die neueste.
@@ -15,7 +17,6 @@ Alle Versionen sind für **Minecraft 1.21.11 mit Fabric**. Nimm die neueste.
 | 2.3.0 | Glas-Design, Konto, Rollen, Badges, 92 Module, 244 Cosmetics | [Release v2.3.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.3.0) |
 | 2.2.0 | 90 Module, 234 Cosmetics, VFX-Studio, Preset-Studio | [Release v2.2.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.2.0) |
 | 2.1.1 | 69 Module, 119 Cosmetics | [Release v2.1.1](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.1.1) |
-| 0.1.3 bis 0.1.9 | frühe Testversionen, nicht mehr gepflegt | [alle Releases](https://github.com/schneidernina566-ops/voidvisuals2/releases) |
 
 ## Installieren
 
@@ -40,6 +41,10 @@ Deine Einstellungen, Cosmetics und Outfits bleiben. Vor der ersten Änderung leg
 * Die Suche findet auch Einstellungen, auf Deutsch und Englisch. Sprache: Einstellungen > Sprache.
 
 ## Menü
+
+| | |
+| --- | --- |
+| ![PvP-Module](bilder/galerie/menue-pvp.jpg)<br>PvP-Module | ![Anime Kill-Effekte](bilder/galerie/menue-anime.jpg)<br>Anime Kill-Effekte |
 
 * **Dashboard**: Leistung, aktives Preset, dein Badge und die zuletzt verwendeten Module auf einen Blick.
 * **PvP, HUD, Welt, Items, Werkzeuge**: die Module nach Bereichen.
@@ -88,6 +93,11 @@ abgelehnt. Man kann sich eine Rolle auch nicht geben, indem man Dateien im `conf
 
 ## Cosmetics Studio
 
+| | |
+| --- | --- |
+| ![Galaxieflügel und Zaubererhut](bilder/galerie/cosmetics-galaxie.jpg)<br>Galaxieflügel und Zaubererhut | ![Kristallflügel und Galaxie-Krone](bilder/galerie/cosmetics-kristall.jpg)<br>Kristallflügel und Galaxie-Krone |
+| ![Void-Cape und Mini-Drache](bilder/galerie/cosmetics-void-hinten.jpg)<br>Void-Cape und Mini-Drache | ![Cosmetics Studio](bilder/galerie/menue-cosmetics.jpg)<br>Cosmetics Studio |
+
 Klick auf eine Karte = anziehen, Rechtsklick = Optionen, Herz = Favorit. Fährst du mit der Maus über eine Karte, probiert deine Figur sie
 rechts an. Die Figur drehst du mit der Maus, das Mausrad zoomt.
 
@@ -104,7 +114,12 @@ rechts an. Die Figur drehst du mit der Maus, das Mausrad zoomt.
 
 ## Anime Kill-Effekte
 
-![Alle 18 Anime Kill-Effekte](bilder/anime-kill-effekte.jpg)
+| | |
+| --- | --- |
+| ![Lunaria, Hüterin der Falter](bilder/galerie/kill-lunaria.jpg)<br>Lunaria, Hüterin der Falter | ![Void-Stern](bilder/galerie/kill-void-stern.jpg)<br>Void-Stern |
+| ![Sonnenlotus](bilder/galerie/kill-sonnenlotus.jpg)<br>Sonnenlotus | ![Nebeldrache](bilder/galerie/kill-nebeldrache.jpg)<br>Nebeldrache |
+
+[Alle 18 auf einem Bild](bilder/anime-kill-effekte.jpg)
 
 Besiegst du einen Spieler, spielt an der Stelle eine animierte Szene. Am Anfang ist nur **Lunaria, Hüterin der Falter** an.
 
@@ -126,6 +141,10 @@ Besiegst du einen Spieler, spielt an der Stelle eine animierte Szene. Am Anfang 
 * Figur, Szenen und Bilder sind eigene Entwürfe von Void Visuals und stammen aus keiner Serie.
 
 ## HUD, Presets und Leistung
+
+| | |
+| --- | --- |
+| ![HUD im Kampf](bilder/galerie/hud.jpg)<br>HUD im Kampf | ![HUD-Editor](bilder/galerie/hud-editor.jpg)<br>HUD-Editor |
 
 * **HUD-Editor**: ziehen = bewegen, Mausrad = Größe, Rechtsklick = Aussehen (Deckkraft, Farben, Schrift, Schatten, Glow, Ein- und Ausblenden).
   Ganze HUDs lassen sich speichern. Eigene Schriften: `.ttf` in `config/voidvisuals/fonts`.
