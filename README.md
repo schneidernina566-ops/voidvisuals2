@@ -1,4 +1,4 @@
-# Void Visuals 2.7.0 (Fabric, Minecraft 1.21.11)
+# Void Visuals 2.8.0 (Fabric, Minecraft 1.21.11)
 
 Lila Visual-Client mit Glas-Menü, 93 Modulen, 18 eigenen Anime Kill-Effekten, Cosmetics Studio mit 244 Cosmetics, eigenem Konto mit Profil und Badges, HUD-Editor, VFX-Studio, Preset-Studio und Performance-Center.
 Erstellt von KINGPIGGY17. Alle Effekte laufen auf deinem Computer, und wenn du willst, sehen andere Spieler mit der Mod deinen Look. Alle Änderungen stehen in [CHANGELOG.md](CHANGELOG.md).
@@ -13,7 +13,8 @@ Alle Versionen sind für **Minecraft 1.21.11 mit Fabric**. Nimm die neueste.
 
 | Version | Inhalt | Download |
 | --- | --- | --- |
-| **2.7.0** (neueste) | Updates mit einem Klick im Spiel oder immer automatisch | [Release v2.7.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.7.0) |
+| **2.8.0** (neueste) | Stern und Cosmetics der anderen auf normalen Servern sehen, ohne etwas einzurichten | [Release v2.8.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.8.0) |
+| 2.7.0 | Updates mit einem Klick im Spiel oder immer automatisch | [Release v2.7.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.7.0) |
 | 2.6.0 | Goldener Stern für Spieler mit der Mod, Cosmetics der anderen sehen, Premium für die ersten 10 Spieler | [Release v2.6.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.6.0) |
 | 2.5.0 | Veröffentlichen mit einem Klick für den Creator, sonst wie 2.4.0 | [Release v2.5.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.5.0) |
 | 2.4.0 | 18 Anime Kill-Effekte mit Live-Vorschau, 93 Module, 244 Cosmetics | [Release v2.4.0](https://github.com/schneidernina566-ops/voidvisuals2/releases/tag/v2.4.0) |
@@ -31,7 +32,7 @@ Alle Versionen sind für **Minecraft 1.21.11 mit Fabric**. Nimm die neueste.
 | Java | 21 (bringt der Minecraft-Launcher mit) |
 
 1. Fabric Loader für Minecraft 1.21.11 installieren.
-2. `void-visuals-2.7.0.jar` und die Fabric API für 1.21.11 in den `mods`-Ordner legen.
+2. `void-visuals-2.8.0.jar` und die Fabric API für 1.21.11 in den `mods`-Ordner legen.
 3. **Alle alten Void-Visuals-Dateien dort löschen.** Zwei Versionen gleichzeitig startet das Spiel nicht.
 
 Ab 2.7.0 musst du das nur einmal machen, danach aktualisiert sich die Mod auf Wunsch selbst (siehe [Updates](#updates)).
@@ -74,10 +75,13 @@ Deine Einstellungen, Cosmetics und Outfits bleiben. Vor der ersten Änderung leg
 
 * Ein **goldener Stern** in der Spielerliste (TAB) und neben dem Namen zeigt, wer auch mit Void Visuals spielt. Du siehst die Cosmetics dieser
   Spieler und sie sehen deine.
-* Die Mod fragt vorher **einmal um Erlaubnis**. Ohne dein Ja wird nichts gesendet. Mit Ja sind es Spielername, Konto-ID und Look, an den Server, auf
-  dem du spielst, und an den Online-Dienst von KINGPIGGY17. Er sieht auch deine Internet-Adresse und vergisst dich kurz nach dem Verlassen. Eigene Designs mit deinen Bildern werden nie verschickt.
-* Auf Servern mit dem Plugin von Void Visuals siehst du auch die Anime Kill-Effekte der anderen. Überall sonst hilft der Online-Dienst, sobald
-  KINGPIGGY17 ihn eingeschaltet hat.
+* Das geht auf den meisten Servern **ohne Plugin und ohne etwas einzurichten**. Die Mod versteckt deinen Look in der Chat-Kennung, die Minecraft
+  beim Verbinden sowieso verschickt und die der Server an alle weitergibt. Ein grüner Punkt auf der Seite **Mitspieler** zeigt, ob der Server mitmacht.
+* Die Mod fragt vorher **einmal um Erlaubnis**. Ohne dein Ja wird nichts gesendet. Eigene Designs mit deinen Bildern werden nie verschickt.
+* Auf diesem Weg sehen andere die Standardfarben, und einen neuen Look erst nach dem nächsten Beitreten.
+* Manche Server geben die Kennung nicht weiter. Dort hilft das Plugin von Void Visuals (dann siehst du auch die Anime Kill-Effekte der anderen) oder
+  der Online-Dienst von KINGPIGGY17, falls er einen betreibt. An den Online-Dienst gehen dann auch Spielername und Konto-ID, er sieht deine
+  Internet-Adresse und vergisst dich kurz nach dem Verlassen.
 * Auf der Seite **Mitspieler** blendest du einzelne Spieler aus oder schaltest alles ab.
 * **Die ersten 10 Spieler** können sich dort einen Platz für Premium für immer holen. Es gilt, sobald KINGPIGGY17 es bestätigt hat.
 

@@ -2,6 +2,27 @@
 
 Alle Versionen von Void Visuals. Creator: KINGPIGGY17. © 2026 KINGPIGGY17, alle Rechte vorbehalten.
 
+## 2.8.0 (01.01.2027)
+
+Für Minecraft 1.21.11. Alle 93 Module, 244 Cosmetics und 18 Kill-Effekte aus 2.7.0 sind noch da. Einstellungen, Outfits, Presets und Konten werden
+übernommen, vorher legt die Mod eine Sicherung an.
+
+### Neu
+
+**Mitspieler erkennen, ohne etwas einzurichten**
+* Stern und Cosmetics funktionieren jetzt auch auf normalen Servern, ohne Plugin, ohne Port und ohne Online-Dienst. Beide Spieler brauchen nur
+  Void Visuals ab 2.8.0 und ein „Ja“ bei „Deinen Look anderen zeigen?“.
+* So geht es: Minecraft gibt jedem Spieler beim Verbinden eine zufällige Chat-Kennung, und der Server verteilt sie an alle. Darin steht jetzt, was
+  du trägst. Der Chat selbst funktioniert wie vorher.
+* Niemand kann sich als jemand anderes ausgeben, und Premium-Cosmetics erscheinen nur bei Spielern, die Premium wirklich haben.
+* Die Seite „Mitspieler“ zeigt mit einem grünen Punkt, ob der Server deinen Stern weitergibt.
+* Die Mod fragt beim Start einmal, ob sie deinen Look zeigen darf. Ohne Ja wird nichts gesendet.
+
+**Gut zu wissen**
+* Auf diesem Weg sehen andere die Standardfarben deiner Cosmetics, und einen neuen Look erst, wenn du dem Server neu beitrittst.
+* Manche Server geben die Chat-Kennung nicht weiter, zum Beispiel mit alter Server-Version oder ohne Konto-Prüfung. Dann helfen nur das Plugin oder
+  der Online-Dienst. Beides gibt es weiterhin.
+
 ## 2.7.0 (31.12.2026)
 
 Für Minecraft 1.21.11. Alle 93 Module, 244 Cosmetics und 18 Kill-Effekte aus 2.6.0 sind noch da. Einstellungen, Outfits, Presets und Konten werden
