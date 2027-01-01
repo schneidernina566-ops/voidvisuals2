@@ -1,10 +1,24 @@
 {
-  "latest": "2.7.0",
+  "latest": "2.8.0",
   "minecraft": "~1.21.11",
   "loader": ">=0.20.1",
   "java": 21,
   "url": "https://github.com/schneidernina566-ops/voidvisuals2/releases",
   "history": [
+    {
+      "version": "2.8.0",
+      "date": "2027-01-01",
+      "en": [
+        "See other players with Void Visuals on normal servers: star, badge and cosmetics, without a plugin and without setting anything up",
+        "The mod asks once at the start whether it may show your look to others",
+        "The page Other Players tells you whether the server you are on passes your star on"
+      ],
+      "de": [
+        "Andere Spieler mit Void Visuals auf normalen Servern sehen: Stern, Badge und Cosmetics, ohne Plugin und ohne etwas einzurichten",
+        "Die Mod fragt beim Start einmal, ob sie deinen Look anderen zeigen darf",
+        "Die Seite Mitspieler zeigt dir, ob der Server deinen Stern weitergibt"
+      ]
+    },
     {
       "version": "2.7.0",
       "date": "2026-12-31",
