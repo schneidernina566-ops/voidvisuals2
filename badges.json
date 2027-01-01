@@ -1,4 +1,8 @@
 {
-  "serial": 1,
-  "players": {}
+  "serial": 4,
+  "players": {
+    "065d0b2e-f152-491f-8ca8-5b968d888742": [
+      "admin"
+    ]
+  }
 }
