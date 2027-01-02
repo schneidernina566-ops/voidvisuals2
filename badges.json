@@ -1,6 +1,9 @@
 {
-  "serial": 4,
+  "serial": 5,
   "players": {
+    "db8bd1ef-664c-42f8-9d47-cbf8037a0aa2": [
+      "premium"
+    ],
     "065d0b2e-f152-491f-8ca8-5b968d888742": [
       "admin"
     ]
